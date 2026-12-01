@@ -2532,6 +2532,17 @@ body.in-album .searchbar{ margin-top:12px; }
 /* v257: Okreni i iseci */
 #modalBg .modal-cap-row .modal-crop{ position:absolute; left:0; right:auto; top:50%; transform:translateY(-50%); width:40px; height:40px; }
 .modal-bg.is-file .modal-crop{ display:none !important; }
+/* v357: Označi — ikonica desno od „Okreni i iseci“; naziv ostaje u sredini */
+#modalBg .modal-cap-row .modal-mark{ position:absolute; left:48px; right:auto; top:50%; transform:translateY(-50%); width:40px; height:40px; }
+.modal-bg.is-file .modal-mark{ display:none !important; }
+#modalBg:not(.is-file) .modal-cap-row{ padding:0 96px; }
+#mkCv{ position:absolute; }
+.mk-ur{ display:flex; justify-content:flex-end; gap:4px; min-width:72px; }
+.mk-ur .ce-undo{ min-width:0; padding:8px 7px; }
+.mk-tool.on{ color:var(--brass); }
+.mk-tool.on .ce-i{ box-shadow:inset 0 0 0 2px var(--brass); }
+#mkSave.dim{ opacity:.4; }
+.ce-mode.vh{ visibility:hidden; }
 /* v306: pretraga u otvorenom dokumentu — lupa levo od naziva (na mestu „iseci“, koje dokument nema), traka ispod dugmadi */
 #modalBg .modal-cap-row .modal-find{ position:absolute; left:0; right:auto; top:50%; transform:translateY(-50%); width:40px; height:40px; }
 .modal-find{ display:none !important; }
@@ -3122,7 +3133,7 @@ window.pdfLibP.catch(function(e){ window.__pdfLibErr = true; console.error('pdf.
     <div class="modal-frame" id="modalFrame"><img id="modalImg" src=""><div class="df-ov" id="dfOv" hidden aria-hidden="true"></div><video id="modalVideo" controls playsinline preload="metadata" hidden></video><div class="modal-load" id="modalLoad" hidden></div><div class="modal-doc" id="modalDoc" hidden><div class="dr-tabs" id="drTabs" hidden></div><div class="dr-body" id="drBody"></div></div><div class="modal-file" id="modalFile" hidden><div class="mf-ico" id="mfIco"></div><div class="mf-kind" id="mfKind"></div><div class="mf-meta" id="mfMeta"></div><div class="mf-note" id="mfNote"></div><button class="mf-open" id="mfOpen" type="button"></button></div></div>
     <div class="modal-info">
       <div class="modal-count-row"><div class="modal-position" id="modalPosition"></div><span class="modal-date" id="modalDate"></span><span class="modal-page-no" id="modalPageNo"></span></div>
-      <div class="modal-cap-row"><button class="modal-ren modal-find" id="modalFind" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg></button><button class="modal-ren modal-crop" id="modalCrop" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"></path><path d="M18 22V8a2 2 0 0 0-2-2H2"></path></svg></button><div class="modal-caption" id="modalCaption"></div><button class="modal-ren" id="modalRename" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"></path></svg></button></div>
+      <div class="modal-cap-row"><button class="modal-ren modal-find" id="modalFind" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg></button><button class="modal-ren modal-crop" id="modalCrop" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"></path><path d="M18 22V8a2 2 0 0 0-2-2H2"></path></svg></button><button class="modal-ren modal-mark" id="modalMark" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L15 9"></path><path d="M15 9H9.5M15 9v5.5"></path><ellipse cx="17" cy="6.5" rx="4" ry="3"></ellipse></svg></button><div class="modal-caption" id="modalCaption"></div><button class="modal-ren" id="modalRename" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"></path></svg></button></div>
       <div class="modal-exp-row is-empty" id="modalExpRow"><span class="modal-exp-line" id="modalExpLine" role="button"></span><button class="modal-ren modal-exp-edit" id="modalExpEdit" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"></path></svg></button></div>
       <div class="modal-exp-note" id="modalExpNote"></div>
     </div>
@@ -3236,6 +3247,18 @@ window.pdfLibP.catch(function(e){ window.__pdfLibErr = true; console.error('pdf.
     <button type="button" class="ce-b" id="ceRight"><span class="ce-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"></path><polyline points="21 3 21 9 15 9"></polyline></svg></span><span id="ceRightL"></span></button>
     <button type="button" class="ce-b" id="ceOrig" hidden><span class="ce-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><circle cx="9" cy="9" r="1.6"></circle><path d="M20 15l-5-5L5 20"></path></svg></span><span id="ceOrigL"></span></button>
     <button type="button" class="ce-b ce-ok" id="ceSave"><span class="ce-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span id="ceSaveL"></span></button>
+  </div>
+</div>
+<div class="ce-screen" id="mkScr">   <!-- v357: Označi -->
+  <div class="ce-head"><button type="button" class="ce-cancel" id="mkCancel"></button><b id="mkTitle"></b><div class="mk-ur"><button type="button" class="ce-undo" id="mkUndo" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"></path><path d="M4 9h11a5 5 0 0 1 0 10h-3"></path></svg></button><button type="button" class="ce-undo" id="mkRedo" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"></path><path d="M20 9H9a5 5 0 0 0 0 10h3"></path></svg></button></div></div>
+  <div class="ce-stage" id="mkStage"><canvas id="mkCv"></canvas><div class="ce-h on" id="mkKnob" hidden></div></div>
+  <div class="ce-mid"><button type="button" class="ce-mode vh" id="mkDel"></button></div>
+  <div class="ce-hint" id="mkHint"></div>
+  <div class="ce-bar">
+    <button type="button" class="ce-b mk-tool" data-t="a"><span class="ce-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L18 6"></path><path d="M18 6h-7M18 6v7"></path></svg></span><span id="mkArrowL"></span></button>
+    <button type="button" class="ce-b mk-tool" data-t="k"><span class="ce-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="9" ry="6.5"></ellipse></svg></span><span id="mkCircleL"></span></button>
+    <button type="button" class="ce-b mk-tool" data-t="m"><span class="ce-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h6"></path><path d="M8 16l-2-2 9-9 4 4-9 9z"></path><path d="M13 7l4 4"></path></svg></span><span id="mkMarkerL"></span></button>
+    <button type="button" class="ce-b ce-ok" id="mkSave"><span class="ce-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span id="mkSaveL"></span></button>
   </div>
 </div>
 <div class="sheet-bg" id="pvToSheet">
@@ -3977,6 +4000,19 @@ const I18N = {
     pgEmpty: 'Još nema stranica. Slikaj prvu stranicu ili izaberi slike iz galerije.',
     pgHint: 'Lupa u uglu (ili dodir na stranicu) otvara stranicu preko celog ekrana: tamo je čitaš i pomeraš (Ranije, Na mesto…, Kasnije). Redosled menjaš i prevlačenjem ručke u uglu, a ✕ uklanja stranicu. Sve se čuva tek na „Sačuvaj“.',
     dfFind: 'Pronađi u dokumentu', dfPh: 'Pronađi u dokumentu', dfPrev: 'Prethodni', dfNext: 'Sledeći', dfClose: 'Zatvori pretragu',
+    mkTitle: 'Označi',
+    mkArrow: 'Strelica',
+    mkCircle: 'Krug',
+    mkMarker: 'Marker',
+    mkDel: 'Ukloni oznaku',
+    mkHint0: 'Izaberi alat dole, pa dodirni mesto na slici.',
+    mkHint1: 'Prevuci oznaku da je pomeriš, a kružić da je okreneš ili promeniš veličinu.',
+    mkRedo: 'Ponovi',
+    mkWork: 'Pravim novu sliku…',
+    mkSaved: 'Sačuvano kao nova slika. Original je nepromenjen.',
+    mkErr: 'Slika nije sačuvana. Pokušaj ponovo.',
+    mkDiscardTitle: 'Odbaciti oznake?',
+    mkDiscardText: 'Dodate oznake neće biti sačuvane.',
     ceTitle: 'Okreni i iseci', ceCancel: 'Otkaži', ceHint: 'Prevuci uglove na ivice papira — Life Archive ga ispravi u pravougaonik.', ceHintOrig: 'Prikazan je original. „Sačuvaj“ ga vraća (ili ga prvo iseci).',
     ceUndo: 'Poništi', ceModeQuad: 'Ispravi iskošen papir', ceModeRect: 'Običan pravougaonik', ceHintRect: 'Povuci ugao, ili pomeri ceo okvir prstom.',
     ceLeft: 'Levo', ceRight: 'Desno', ceOrig: 'Original', ceSave: 'Sačuvaj', ceWork: 'Ispravljam sliku…', ceSaved: 'Slika je sačuvana. Original se čuva.', ceRestored: 'Vraćen je original.',
@@ -4454,6 +4490,7 @@ const I18N = {
       ['Datum i lokacija', 'Pri uvozu Life Archive čita iz fajla kad je slika ili video snimljen, odnosno kad je dokument napravljen, i po tom datumu ga stavlja među dane. Zato stara slika uvezena danas ide na svoj stari dan; da vidiš šta si upravo dodao, izaberi Sortiraj → „Nedavno dodato“.', 'Lokacija (samo u Android aplikaciji): Podešavanja → Lokacija → „Sačuvaj lokaciju“. Kad je uključeno, Life Archive uz sliku i video sačuva gde su snimljeni i prikaže mesto pored datuma, npr. „6. jul · Kalamici, Grčka“; po mestu radi i pretraga. Za to telefon jednom traži dozvolu (pri prvom dodavanju). Kad je isključeno, nove slike se uvoze bez lokacije, a postojeće ostaju.'],
       ['Dokument od više stranica', 'U meniju za dodavanje izaberi „Dokument od više stranica“. Slikaj stranicu po stranicu ili izaberi više slika iz galerije, upiši naziv i dodirni „Sačuvaj“.', 'U Android aplikaciji dugme „Skeniraj stranicu“ otvara Google-ov skener: sam nađe ivice papira, ispravi ugao i ukloni senke, a možeš skenirati više stranica zaredom. Sve se radi na telefonu, bez interneta. Najbrže: u meniju „Dodaj“ izaberi „Skeniraj dokument“ i skener se odmah otvara.', 'Lupa u uglu stranice (ili dodir na stranicu) otvara je preko celog ekrana, da vidiš šta piše (dva prsta uvećavaju, prevlačenje levo-desno lista stranice). Dole su „Ranije“ i „Kasnije“, koji pomeraju tu stranicu za jedno mesto, i „Na mesto…“, koje je jednim dodirom na broj premešta na bilo koje mesto. Krupan broj na vrhu slike (npr. „3 / 8“) pokazuje na kom je mestu stranica i zatreperi posle svakog pomeranja; ⓘ gore desno objašnjava ekran. „Ukloni“ prvo traži potvrdu, a „Izdvoji“ se vidi samo kod već sačuvanog dokumenta. Redosled menjaš i prevlačenjem ručke u uglu, a ✕ uklanja stranicu. Sve se čuva tek na „Sačuvaj“. U mreži se vidi prva stranica sa oznakom broja stranica.'],
       ['Pregled i listanje', 'Dodir na bilo koju stavku (sliku, PDF, Word, Excel) otvara isti pregled. Prevlačenjem levo i desno ili strelicama listaš stranice, a posle poslednje stranice prelaziš na sledeću stavku, istim redom kao u albumu. Kod slike i PDF-a jedan dodir sakriva ili vraća dugmad.', 'Dva prsta uvećavaju sliku ili stranicu PDF-a (do 5 puta), a uvećanu pomeraš jednim prstom. Dvostruki dodir uvećava na tom mestu ili vraća ceo prikaz.', 'PDF se prikazuje stranicu po stranicu. Word i Excel se prikazuju odmah u pregledu: tekst listaš gore-dole, a dva prsta menjaju veličinu slova. Excel tabelu (sa listovima) prstom pomeraš u svim pravcima, a na sledeću stavku prelaziš strelicama. Za zaključan PDF i ostale vrste fajlova kartica sa dugmetom „Otvori“ nudi deljenje ili čuvanje na telefon.', 'Gornji red dugmadi je isti za sve: ✨ (AI), zvonce (podsetnik), PDF ili deljenje, korpa. Dugme sa stranicama (samo kod slika) dodaje nove stranice ili menja njihov redosled. Olovka pored naziva menja naziv; isto radi i „Preimenuj“ u donjem redu albuma.', 'Fajlove prepoznaješ po boji oznake na ikonici: PDF je crven, Word plav, Excel zelen, ostale vrste sive.', 'Na tabletu i drugom širokom ekranu Life Archive koristi celu širinu: u red stane onoliko sličica koliko ima mesta.', 'Kad je tablet položen, stavka se otvara desno, a spisak ostaje levo: dodir na drugu sličicu levo odmah je otvara desno, a „Nazad“ zatvara desnu stranu. Dugme „Ceo ekran“ u pregledu širi stavku preko celog ekrana, a „Pored spiska“ je vraća; Life Archive pamti tvoj izbor. Uspravan tablet i telefon uvek prikazuju stavku preko celog ekrana.'],
+      ['Označavanje (strelica, krug, marker)', 'U pregledu slike dodirni ikonicu sa strelicom (desno od „Okreni i iseci“). Izaberi alat dole — Strelica, Krug ili Marker — i dodirni mesto na slici. Možeš dodati više oznaka.', 'Dodir na oznaku je izabere: prevlačenjem je pomeraš, a kružićem je okrećeš ili menjaš veličinu. „Ukloni oznaku“ briše izabranu, a ↶ ↷ gore vraćaju korak po korak.', '„Sačuvaj“ pravi novu sliku „… – izmena N“ u istom albumu, sa ucrtanim oznakama, i odmah je prikazuje. Original ostaje nepromenjen.'],
       ['Spajanje i izdvajanje', 'U albumu dodirni ikonicu „Spoji“, pa dodiruj slike redom kojim idu: svaka dobija broj stranice u novom dokumentu (dokument koji već ima 2 stranice dobija „1–2“). Lupa u uglu sličice otvara stranicu preko celog ekrana, da je pročitaš. PDF, Word i Excel su zatamnjeni jer se spajaju samo slike. Dugme dole „Proveri redosled“ kaže koliko će stranica imati nov dokument; dodir otvara ekran stranica novog dokumenta, gde proveriš i središ redosled (dodir na stranicu, pa Ranije · Na mesto… · Kasnije) i po potrebi dodaš stranice. Ispod svake stranice piše naziv slike iz koje je došla (slika sa imenom iz kamere: „Slika“ i vreme dodavanja), da lakše prepoznaš koja je koja. Ništa se ne pravi dok ne dodirneš „Sačuvaj“ (korak nazad vraća izbor, a izabrane slike ostaju označene); posle čuvanja si u albumu novog dokumenta, a obaveštenje na mestu putanje kaže gde je sačuvan. Prazan kružić na slici pokazuje gde dolazi broj.', 'Naziv, album i podsetnik uzimaju se od prve slike (podsetnik prelazi na nov dokument). Originali ostaju u albumu; ako ti ne trebaju, označi ih i obriši. Pojedinačnu stranicu sačuvanog dokumenta izdvajaš kao posebnu sliku: otvori dokument, dugme „Uredi stranice“, dodir na stranicu, pa „Izdvoji“ (kod novog dokumenta ovog dugmeta nema, jer stranica još nije sačuvana).'],
       ['PDF', 'Sliku, dokument od slika ili više slika pretvaraš u jedan PDF: u pregledu dugmetom PDF, a u albumu dugmetom „Pošalji“ u donjem redu (izaberi stavke, pa „Pošalji“ i „kao jedan PDF“). Zatim ga deliš (Viber, e-pošta…) ili čuvaš na telefon.', 'Stranice idu u PDF bez gubitka kvaliteta.', 'Kod PDF fajla na tom mestu je dugme za deljenje: šalje se originalni fajl, bez izmena. Chrome ne dozvoljava deljenje Word i Excel fajlova, pa je kod njih tu dugme za čuvanje na telefon (u Android aplikaciji, Life Archive ih deli kao originalni fajl); sačuvan fajl šalješ iz Vibera ili e-pošte (priloži fajl). Word i Excel imaju i „Podeli kao PDF“: Life Archive od njih napravi PDF (tekst i tabele, bez slika iz dokumenta) i odmah ga deli.'],
       ['Podsetnik', 'Dokumentu uz koji treba nešto uraditi do nekog datuma (obnoviti registraciju ili osiguranje, platiti, poslati papire) upiši podsetnik: u pregledu dodirni dugme sa zvoncetom, zatim polje za datum, izaberi datum i dodirni „Sačuvaj“. Isto važi za PDF, Word i Excel. Podsetnik upisuješ i preko donjeg reda albuma: „Više“, izaberi stavku, pa „Podsetnik“. Upisan podsetnik menjaš i dodirom na oznaku ispod naziva ili na olovku pored nje. Podsetnik se vidi i menja i na ekranu sa stranicama. Ispod datuma upiši šta treba uraditi (npr. „poslati kopiju ugovora“); ta napomena se vidi u obaveštenju, na spisku podsetnika i u pregledu.', 'Svaki podsetnik ima svoja podsećanja: do tri (kvačica i broj dana pre datuma, 0 = na sam dan) i sat. Nov počinje od 30 · 7 · na dan, u 7:00. Life Archive te obavesti po jednom za svako uključeno podsećanje i kad datum prođe. Na početnom ekranu se tada pojavi zvonce sa brojem (crveno ako je neki datum prošao). Dodir na zvonce otvara spisak svih podsetnika: prošlo, uskoro i kasnije.', 'Zvonce na početnom ekranu je uvek tu: otvara spisak podsetnika, gde dodirom na podsetnik menjaš datum, napomenu, dane i sat, a „Nov podsetnik“ pravi nov (biraš dokument). U aplikaciji je gore i prekidač „podsetnici na telefonu“: podsetnik tada stiže i kao obaveštenje, i kad je Life Archive zatvorena.'],
@@ -4777,6 +4814,19 @@ const I18N = {
     pgEmpty: 'No pages yet. Take a photo of the first page or pick images from the gallery.',
     pgHint: 'The magnifier in the corner (or a tap on the page) opens the page full screen: read it there and move it (Earlier, Move to…, Later). You can also drag the handle in the corner, and ✕ removes the page. Nothing is saved until “Save”.',
     dfFind: 'Find in document', dfPh: 'Find in document', dfPrev: 'Previous', dfNext: 'Next', dfClose: 'Close search',
+    mkTitle: 'Markup',
+    mkArrow: 'Arrow',
+    mkCircle: 'Circle',
+    mkMarker: 'Highlighter',
+    mkDel: 'Remove mark',
+    mkHint0: 'Choose a tool below, then tap a spot on the picture.',
+    mkHint1: 'Drag a mark to move it; drag the dot to turn it or change its size.',
+    mkRedo: 'Redo',
+    mkWork: 'Making the new image…',
+    mkSaved: 'Saved as a new image. The original is unchanged.',
+    mkErr: 'The image was not saved. Please try again.',
+    mkDiscardTitle: 'Discard the marks?',
+    mkDiscardText: 'The marks you added won’t be saved.',
     ceTitle: 'Rotate & crop', ceCancel: 'Cancel', ceHint: 'Drag the corners to the edges of the paper — the archive straightens it.', ceHintOrig: 'The original is shown. “Save” restores it (or crop it first).',
     ceUndo: 'Undo', ceModeQuad: 'Straighten tilted paper', ceModeRect: 'Plain rectangle', ceHintRect: 'Drag a corner, or move the whole frame with your finger.',
     ceLeft: 'Left', ceRight: 'Right', ceOrig: 'Original', ceSave: 'Save', ceWork: 'Straightening the image…', ceSaved: 'Image saved. The original is kept.', ceRestored: 'Original restored.',
@@ -5254,6 +5304,7 @@ const I18N = {
       ['Date and location', 'When importing, Life Archive reads from the file when a photo or video was taken, or when a document was made, and places it under that day. So an old photo imported today goes to its old day; to see what you just added, choose Sort → “Recently added”.', 'Location (only in the Android app): Settings → Location → “Save location”. When on, Life Archive saves where photos and videos were taken and shows the place next to the date, e.g. “July 6 · Kalamitsi, Greece”; search finds places too. The phone asks for permission once (the first time you add). When off, new photos are imported without location, and existing ones stay.'],
       ['Multi-page document', 'In the add menu choose “Multi-page document”. Photograph page by page or pick several images from the gallery, type a name and tap “Save”.', 'In the Android app, “Scan page” opens Google’s scanner: it finds the paper edges, straightens the angle and removes shadows, and you can scan several pages in a row. It all happens on the phone, without internet. Fastest: in the “Add” menu choose “Scan document” and the scanner opens right away.', 'The magnifier in the corner of a page (or a tap on the page) opens it full screen so you can see what it says (two fingers zoom, swiping left and right turns pages). At the bottom, “Earlier” and “Later” move that page by one place, and “Move to…” moves it to any place with one tap on a number. A large number at the top of the page (e.g. “3 / 8”) shows its place and flashes after every move; ⓘ at the top right explains the screen. “Remove” asks for confirmation first, and “Extract” appears only for an already saved document. You can also drag the handle in the corner; ✕ removes a page. Nothing is saved until you tap “Save”. The grid shows the first page with the page count.'],
       ['Viewing and paging', 'Tap any item (image, PDF, Word, Excel) to open the same viewer. Swipe left and right or use the arrows to turn pages; after the last page you move on to the next item, in the same order as in the album. For an image or a PDF, one tap hides or shows the buttons.', 'Two fingers zoom an image or a PDF page (up to 5 times); move the zoomed view with one finger. A double tap zooms in at that spot or returns to the full view.', 'A PDF is shown page by page. Word and Excel are shown right in the viewer: scroll the text up and down, and two fingers change the text size. Move an Excel table (with its sheets) in any direction with your finger, and go to the next item with the arrows. For a locked PDF and other file types a card with an “Open” button offers sharing or saving to the phone.', 'The top row of buttons is the same for everything: ✨ (AI), bell (reminder), PDF or share, trash. The pages button (images only) adds new pages or changes their order. The pencil next to the name renames the item; “Rename” in the album bottom row does the same.', 'You can tell files apart by the colored tag on the icon: PDF is red, Word blue, Excel green, other types gray.', 'On a tablet or another wide screen Life Archive uses the full width: each row holds as many thumbnails as fit.', 'When the tablet is in landscape, an item opens on the right while the list stays on the left: tapping another thumbnail on the left opens it on the right right away, and “Back” closes the right side. “Full screen” in the viewer expands the item over the whole screen and “Beside the list” brings it back; Life Archive remembers your choice. A tablet in portrait and a phone always show the item over the whole screen.'],
+      ['Markup (arrow, circle, highlighter)', 'In the image view, tap the arrow icon (to the right of “Rotate & crop”). Choose a tool below — Arrow, Circle or Highlighter — and tap a spot on the picture. You can add several marks.', 'Tapping a mark selects it: drag it to move it, and drag its dot to turn it or change its size. “Remove mark” deletes the selected one, and ↶ ↷ at the top undo and redo step by step.', '“Save” makes a new image “… – edit N” in the same album, with the marks drawn in, and shows it right away. The original stays unchanged.'],
       ['Merging and splitting', 'In an album tap the “Merge” icon, then tap the images in the order they go: each gets its page number in the new document (a document that already has 2 pages gets “1–2”). The magnifier in the corner opens a page full screen so you can read it. PDF, Word and Excel are dimmed because only images can be merged. The “Check order” button at the bottom shows how many pages the new document will have; tapping it opens the pages screen of the new document, where you check and fix the order (tap a page, then Earlier · Move to… · Later) and add pages if needed. Under each page you see the name of the image it came from (an image named by the camera: “Image” and the time it was added), so you can tell them apart. Nothing is made until you tap “Save” (Back returns to the selection and the chosen images stay marked); after saving you are in the new document’s album and a notice in place of the path says where it was saved. An empty circle on an image shows where the number goes.', 'The name, album and reminder come from the first image (the reminder moves to the new document). The originals stay in the album; if you do not need them, select and delete them. To split a page off a saved document as a separate image: open the document, tap “Edit pages”, tap the page and choose “Extract” (a new document has no such button, because the page is not saved yet).'],
       ['PDF', 'Turn an image, an image document or several selected images into one PDF: with the PDF button in the viewer, or in an album with “Send” in the bottom row (choose items, then “Send” and “as one PDF”). Then share it (Viber, email…) or save it to the phone.', 'Pages go into the PDF without losing quality.', 'For a PDF file that spot holds a share button: the original file is sent, unchanged. Chrome does not allow sharing Word and Excel files, so for them that button saves the file to the phone (the Android app shares them as the original file); send the saved file from Viber or email (attach file). Word and Excel also have “Share as PDF”: Life Archive makes a PDF of them (text and tables, without images from the document) and shares it right away.'],
       ['Reminder', 'For a document that needs something done by a certain date (renew a registration or insurance, pay, send papers) set a reminder: in the viewer tap the bell button, then the date field, pick the date and tap “Save”. The same works for PDF, Word and Excel. You can also set it from the album bottom row: “More”, choose the item, then “Reminder”. Once set, you can also change it by tapping the label under the name or the pencil next to it. The reminder is also shown and changed on the pages screen. Under the date write what needs to be done (e.g. “send a copy of the contract”); the note is shown in the notification, in the reminders list and in the viewer.', 'Each reminder has its own settings: up to three (checkbox and number of days before the date, 0 = on the day itself) and a time. A new one starts at 30 · 7 · on the day, at 7:00. Life Archive notifies you once for each one that is on and when the date has passed. A bell with a number appears on the home screen (red if a date has passed). Tap the bell to see all reminders: past, soon and later.', 'The bell on the home screen is always there: it opens the list of reminders, where tapping a reminder changes its date, note, days and time, and “New reminder” creates one (you choose the document). In the app, the top also has the “reminders on the phone” switch: the reminder then also arrives as a notification, even when Life Archive is closed.'],
@@ -5719,6 +5770,19 @@ I18N.de = {
 "dfPrev": "Vorheriges",
 "dfNext": "Nächstes",
 "dfClose": "Suche schließen",
+"mkTitle": "Markieren",
+"mkArrow": "Pfeil",
+"mkCircle": "Kreis",
+"mkMarker": "Textmarker",
+"mkDel": "Markierung entfernen",
+"mkHint0": "Wähle unten ein Werkzeug und tippe dann auf eine Stelle im Bild.",
+"mkHint1": "Ziehe eine Markierung, um sie zu verschieben; ziehe den Punkt, um sie zu drehen oder die Größe zu ändern.",
+"mkRedo": "Wiederholen",
+"mkWork": "Neues Bild wird erstellt…",
+"mkSaved": "Als neues Bild gespeichert. Das Original ist unverändert.",
+"mkErr": "Das Bild wurde nicht gespeichert. Bitte versuche es erneut.",
+"mkDiscardTitle": "Markierungen verwerfen?",
+"mkDiscardText": "Die hinzugefügten Markierungen werden nicht gespeichert.",
 "ceTitle": "Drehen und zuschneiden",
 "ceCancel": "Abbrechen",
 "ceHint": "Ziehe die Ecken an die Ränder des Papiers – das Archiv richtet es gerade.",
@@ -6628,6 +6692,12 @@ I18N.de = {
 "Wenn das Tablet quer liegt, öffnet sich ein Element rechts, während die Liste links bleibt: ein Tippen auf ein anderes Vorschaubild links öffnet es sofort rechts, und „Zurück“ schließt die rechte Seite. „Vollbild“ im Betrachter breitet das Element über den ganzen Bildschirm aus, und „Neben der Liste“ holt es zurück; Life Archive merkt sich deine Wahl. Ein Tablet im Hochformat und ein Telefon zeigen das Element immer über den ganzen Bildschirm."
 ],
 [
+"Markieren (Pfeil, Kreis, Textmarker)",
+"Tippe in der Bildansicht auf das Pfeilsymbol (rechts neben „Drehen und zuschneiden“). Wähle unten ein Werkzeug – Pfeil, Kreis oder Textmarker – und tippe auf eine Stelle im Bild. Du kannst mehrere Markierungen hinzufügen.",
+"Durch Tippen wählst du eine Markierung aus: Ziehen verschiebt sie, mit dem Punkt drehst du sie oder änderst ihre Größe. „Markierung entfernen“ löscht die ausgewählte, ↶ ↷ oben gehen Schritt für Schritt zurück und vor.",
+"„Speichern“ erstellt ein neues Bild „… – Bearbeitung N“ im selben Album, mit eingezeichneten Markierungen, und zeigt es sofort an. Das Original bleibt unverändert."
+],
+[
 "Zusammenfügen und Trennen",
 "Tippe in einem Album auf das Symbol „Zusammenfügen“ und dann auf die Bilder in der Reihenfolge, in der sie kommen: jedes bekommt seine Seitennummer im neuen Dokument (ein Dokument, das schon 2 Seiten hat, bekommt „1–2“). Die Lupe in der Ecke öffnet eine Seite im Vollbild zum Lesen. PDF, Word und Excel sind gedimmt, weil nur Bilder zusammengefügt werden können. Die Schaltfläche „Reihenfolge prüfen“ unten zeigt, wie viele Seiten das neue Dokument haben wird; ein Tippen darauf öffnet den Seitenbildschirm des neuen Dokuments, wo du die Reihenfolge prüfst und korrigierst (tippe auf eine Seite, dann Früher · Verschieben nach… · Später) und bei Bedarf Seiten hinzufügst. Unter jeder Seite siehst du den Namen des Bildes, aus dem sie stammt (ein von der Kamera benanntes Bild: „Bild“ und die Uhrzeit des Hinzufügens), damit du sie unterscheiden kannst. Nichts wird erstellt, bevor du auf „Speichern“ tippst (Zurück kehrt zur Auswahl zurück, und die gewählten Bilder bleiben markiert); nach dem Speichern bist du im Album des neuen Dokuments, und eine Meldung anstelle des Pfads sagt, wo es gespeichert wurde. Ein leerer Kreis auf einem Bild zeigt, wo die Nummer hinkommt.",
 "Name, Album und Erinnerung kommen vom ersten Bild (die Erinnerung geht auf das neue Dokument über). Die Originale bleiben im Album; wenn du sie nicht brauchst, wähle sie aus und lösche sie. Um eine Seite aus einem gespeicherten Dokument als eigenes Bild abzutrennen: öffne das Dokument, tippe auf „Seiten bearbeiten“, auf die Seite und wähle „Herauslösen“ (ein neues Dokument hat diese Schaltfläche nicht, weil die Seite noch nicht gespeichert ist)."
@@ -7410,6 +7480,19 @@ I18N.es = {
 "dfPrev": "Anterior",
 "dfNext": "Siguiente",
 "dfClose": "Cerrar búsqueda",
+"mkTitle": "Marcar",
+"mkArrow": "Flecha",
+"mkCircle": "Círculo",
+"mkMarker": "Marcador",
+"mkDel": "Quitar marca",
+"mkHint0": "Elige una herramienta abajo y toca un punto de la imagen.",
+"mkHint1": "Arrastra una marca para moverla; arrastra el punto para girarla o cambiar su tamaño.",
+"mkRedo": "Rehacer",
+"mkWork": "Creando la nueva imagen…",
+"mkSaved": "Guardada como imagen nueva. El original no cambia.",
+"mkErr": "La imagen no se guardó. Inténtalo de nuevo.",
+"mkDiscardTitle": "¿Descartar las marcas?",
+"mkDiscardText": "Las marcas añadidas no se guardarán.",
 "ceTitle": "Girar y recortar",
 "ceCancel": "Cancelar",
 "ceHint": "Arrastra las esquinas hasta los bordes del papel: el archivo lo endereza.",
@@ -8319,6 +8402,12 @@ I18N.es = {
 "Con la tableta en horizontal, un elemento se abre a la derecha mientras la lista se queda a la izquierda: tocar otra miniatura a la izquierda la abre enseguida a la derecha, y “Atrás” cierra el lado derecho. “Pantalla completa” en el visor extiende el elemento por toda la pantalla y “Junto a la lista” lo devuelve; Life Archive recuerda tu elección. Una tableta en vertical y un teléfono muestran siempre el elemento en toda la pantalla."
 ],
 [
+"Marcar (flecha, círculo, marcador)",
+"En la vista de la imagen, toca el icono de la flecha (a la derecha de “Girar y recortar”). Elige una herramienta abajo —Flecha, Círculo o Marcador— y toca un punto de la imagen. Puedes añadir varias marcas.",
+"Al tocar una marca la seleccionas: arrastrándola la mueves y con el punto la giras o cambias su tamaño. “Quitar marca” borra la seleccionada, y ↶ ↷ arriba deshacen y rehacen paso a paso.",
+"“Guardar” crea una nueva imagen “… – edición N” en el mismo álbum, con las marcas dibujadas, y la muestra enseguida. El original no cambia."
+],
+[
 "Unir y separar",
 "En un álbum toca el icono “Unir” y luego toca las imágenes en el orden en que van: cada una recibe su número de página en el documento nuevo (un documento que ya tiene 2 páginas recibe “1–2”). La lupa de la esquina abre una página a pantalla completa para leerla. PDF, Word y Excel aparecen atenuados porque solo se pueden unir imágenes. El botón “Revisar orden” de abajo muestra cuántas páginas tendrá el documento nuevo; al tocarlo se abre la pantalla de páginas del documento nuevo, donde revisas y corriges el orden (toca una página y luego Antes · Mover a… · Después) y añades páginas si hace falta. Bajo cada página ves el nombre de la imagen de la que viene (una imagen nombrada por la cámara: “Imagen” y la hora en que se añadió), para distinguirlas. No se crea nada hasta que tocas “Guardar” (Atrás vuelve a la selección y las imágenes elegidas siguen marcadas); tras guardar estás en el álbum del documento nuevo y un aviso en lugar de la ruta dice dónde se guardó. Un círculo vacío en una imagen indica dónde va el número.",
 "El nombre, el álbum y el recordatorio vienen de la primera imagen (el recordatorio pasa al documento nuevo). Los originales se quedan en el álbum; si no los necesitas, selecciónalos y elimínalos. Para separar una página de un documento guardado como imagen aparte: abre el documento, toca “Editar páginas”, toca la página y elige “Separar” (un documento nuevo no tiene ese botón, porque la página aún no está guardada)."
@@ -9101,6 +9190,19 @@ I18N.fr = {
 "dfPrev": "Précédent",
 "dfNext": "Suivant",
 "dfClose": "Fermer la recherche",
+"mkTitle": "Annoter",
+"mkArrow": "Flèche",
+"mkCircle": "Cercle",
+"mkMarker": "Surligneur",
+"mkDel": "Supprimer la marque",
+"mkHint0": "Choisis un outil en bas, puis touche un endroit de l’image.",
+"mkHint1": "Fais glisser une marque pour la déplacer ; fais glisser le point pour la tourner ou changer sa taille.",
+"mkRedo": "Rétablir",
+"mkWork": "Création de la nouvelle image…",
+"mkSaved": "Enregistrée comme nouvelle image. L’original reste inchangé.",
+"mkErr": "L’image n’a pas été enregistrée. Réessaie.",
+"mkDiscardTitle": "Abandonner les marques ?",
+"mkDiscardText": "Les marques ajoutées ne seront pas enregistrées.",
 "ceTitle": "Pivoter et recadrer",
 "ceCancel": "Annuler",
 "ceHint": "Fais glisser les coins jusqu’aux bords du papier : l’archive le redresse.",
@@ -10010,6 +10112,12 @@ I18N.fr = {
 "Quand la tablette est à l’horizontale, un élément s’ouvre à droite tandis que la liste reste à gauche : toucher une autre vignette à gauche l’ouvre tout de suite à droite, et « Retour » ferme le côté droit. « Plein écran » dans le visualiseur étend l’élément sur tout l’écran, et « À côté de la liste » le ramène ; Life Archive retient ton choix. Une tablette à la verticale et un téléphone affichent toujours l’élément en plein écran."
 ],
 [
+"Annoter (flèche, cercle, surligneur)",
+"Dans l’affichage de l’image, touche l’icône de flèche (à droite de « Pivoter et recadrer »). Choisis un outil en bas – Flèche, Cercle ou Surligneur – et touche un endroit de l’image. Tu peux ajouter plusieurs marques.",
+"Toucher une marque la sélectionne : fais-la glisser pour la déplacer, et fais glisser son point pour la tourner ou changer sa taille. « Supprimer la marque » efface celle qui est sélectionnée, et ↶ ↷ en haut annulent et rétablissent étape par étape.",
+"« Enregistrer » crée une nouvelle image « … – modification N » dans le même album, avec les marques dessinées, et l’affiche aussitôt. L’original reste inchangé."
+],
+[
 "Assembler et séparer",
 "Dans un album, touche l’icône « Assembler », puis touche les images dans l’ordre où elles viennent : chacune reçoit son numéro de page dans le nouveau document (un document qui a déjà 2 pages reçoit « 1–2 »). La loupe dans le coin ouvre une page en plein écran pour la lire. Les PDF, Word et Excel sont grisés, car seules les images peuvent être assemblées. Le bouton « Vérifier l’ordre » en bas indique combien de pages aura le nouveau document ; un appui ouvre l’écran des pages du nouveau document, où tu vérifies et corriges l’ordre (touche une page, puis Avant · Déplacer vers… · Après) et ajoutes des pages si besoin. Sous chaque page, tu vois le nom de l’image d’où elle vient (une image nommée par l’appareil photo : « Image » et l’heure d’ajout), pour les distinguer. Rien n’est créé avant que tu touches « Enregistrer » (Retour revient à la sélection, et les images choisies restent marquées) ; après l’enregistrement, tu es dans l’album du nouveau document, et un message à la place du chemin indique où il a été enregistré. Un cercle vide sur une image indique où ira le numéro.",
 "Le nom, l’album et le rappel viennent de la première image (le rappel passe au nouveau document). Les originaux restent dans l’album ; si tu n’en as pas besoin, sélectionne-les et supprime-les. Pour séparer une page d’un document enregistré en image distincte : ouvre le document, touche « Modifier les pages », la page, puis choisis « Séparer » (un nouveau document n’a pas ce bouton, car la page n’est pas encore enregistrée)."
@@ -10792,6 +10900,19 @@ I18N.it = {
 "dfPrev": "Precedente",
 "dfNext": "Successivo",
 "dfClose": "Chiudi ricerca",
+"mkTitle": "Annota",
+"mkArrow": "Freccia",
+"mkCircle": "Cerchio",
+"mkMarker": "Evidenziatore",
+"mkDel": "Rimuovi segno",
+"mkHint0": "Scegli uno strumento in basso, poi tocca un punto dell’immagine.",
+"mkHint1": "Trascina un segno per spostarlo; trascina il punto per ruotarlo o cambiarne la dimensione.",
+"mkRedo": "Ripeti",
+"mkWork": "Creo la nuova immagine…",
+"mkSaved": "Salvata come nuova immagine. L’originale non cambia.",
+"mkErr": "L’immagine non è stata salvata. Riprova.",
+"mkDiscardTitle": "Scartare i segni?",
+"mkDiscardText": "I segni aggiunti non verranno salvati.",
 "ceTitle": "Ruota e ritaglia",
 "ceCancel": "Annulla",
 "ceHint": "Trascina gli angoli fino ai bordi del foglio: l’archivio lo raddrizza.",
@@ -11701,6 +11822,12 @@ I18N.it = {
 "Con il tablet in orizzontale, un elemento si apre a destra mentre l’elenco resta a sinistra: toccare un’altra miniatura a sinistra la apre subito a destra, e “Indietro” chiude il lato destro. “Schermo intero” nel visualizzatore estende l’elemento su tutto lo schermo e “Accanto all’elenco” lo riporta; Life Archive ricorda la tua scelta. Un tablet in verticale e un telefono mostrano sempre l’elemento a schermo intero."
 ],
 [
+"Annotare (freccia, cerchio, evidenziatore)",
+"Nella visualizzazione dell’immagine tocca l’icona della freccia (a destra di “Ruota e ritaglia”). Scegli uno strumento in basso – Freccia, Cerchio o Evidenziatore – e tocca un punto dell’immagine. Puoi aggiungere più segni.",
+"Toccando un segno lo selezioni: trascinandolo lo sposti, con il punto lo ruoti o ne cambi la dimensione. “Rimuovi segno” elimina quello selezionato, e ↶ ↷ in alto annullano e ripetono passo per passo.",
+"“Salva” crea una nuova immagine “… – modifica N” nello stesso album, con i segni disegnati, e la mostra subito. L’originale non cambia."
+],
+[
 "Unire e separare",
 "In un album tocca l’icona “Unisci”, poi tocca le immagini nell’ordine in cui vanno: ognuna riceve il suo numero di pagina nel nuovo documento (un documento che ha già 2 pagine riceve “1–2”). La lente nell’angolo apre una pagina a schermo intero per leggerla. PDF, Word ed Excel sono attenuati, perché si possono unire solo immagini. Il pulsante “Controlla ordine” in basso mostra quante pagine avrà il nuovo documento; toccandolo si apre la schermata delle pagine del nuovo documento, dove controlli e correggi l’ordine (tocca una pagina, poi Prima · Sposta a… · Dopo) e aggiungi pagine se serve. Sotto ogni pagina vedi il nome dell’immagine da cui proviene (un’immagine con nome della fotocamera: “Immagine” e l’ora di aggiunta), per distinguerle. Non si crea nulla finché non tocchi “Salva” (Indietro torna alla selezione, e le immagini scelte restano contrassegnate); dopo il salvataggio sei nell’album del nuovo documento, e un messaggio al posto del percorso dice dove è stato salvato. Un cerchio vuoto su un’immagine mostra dove andrà il numero.",
 "Nome, album e promemoria vengono dalla prima immagine (il promemoria passa al nuovo documento). Gli originali restano nell’album; se non ti servono, selezionali ed eliminali. Per separare una pagina da un documento salvato come immagine a sé: apri il documento, tocca “Modifica pagine”, la pagina, poi scegli “Separa” (un nuovo documento non ha questo pulsante, perché la pagina non è ancora salvata)."
@@ -12451,6 +12578,19 @@ I18N.hr = {
 "dfPrev": "Prethodni",
 "dfNext": "Sljedeći",
 "dfClose": "Zatvori pretraživanje",
+"mkTitle": "Označi",
+"mkArrow": "Strelica",
+"mkCircle": "Krug",
+"mkMarker": "Marker",
+"mkDel": "Ukloni oznaku",
+"mkHint0": "Odaberi alat dolje, pa dodirni mjesto na slici.",
+"mkHint1": "Povuci oznaku da je pomakneš, a kružić da je okreneš ili promijeniš veličinu.",
+"mkRedo": "Ponovi",
+"mkWork": "Izrađujem novu sliku…",
+"mkSaved": "Spremljeno kao nova slika. Izvornik je nepromijenjen.",
+"mkErr": "Slika nije spremljena. Pokušaj ponovno.",
+"mkDiscardTitle": "Odbaciti oznake?",
+"mkDiscardText": "Dodane oznake neće biti spremljene.",
 "ceTitle": "Okreni i obreži",
 "ceCancel": "Odustani",
 "ceHint": "Povuci kutove na rubove papira — Life Archive ga ispravi u pravokutnik.",
@@ -13358,6 +13498,12 @@ I18N.hr = {
 "Datoteke prepoznaješ po boji oznake na ikoni: PDF je crven, Word plav, Excel zelen, ostale vrste sive.",
 "Na tabletu i drugom širokom zaslonu Life Archive koristi cijelu širinu: u red stane onoliko sličica koliko ima mjesta.",
 "Kad je tablet položen, stavka se otvara desno, a popis ostaje lijevo: dodir na drugu sličicu lijevo odmah je otvara desno, a „Natrag” zatvara desnu stranu. Gumb „Cijeli zaslon” u pregledu širi stavku preko cijelog zaslona, a „Pored popisa” je vraća; Life Archive pamti tvoj odabir. Uspravan tablet i telefon uvijek prikazuju stavku preko cijelog zaslona."
+],
+[
+"Označavanje (strelica, krug, marker)",
+"U pregledu slike dodirni ikonu sa strelicom (desno od „Okreni i obreži“). Odaberi alat dolje – Strelica, Krug ili Marker – i dodirni mjesto na slici. Možeš dodati više oznaka.",
+"Dodir na oznaku je odabire: povlačenjem je pomičeš, a kružićem je okrećeš ili mijenjaš veličinu. „Ukloni oznaku“ briše odabranu, a ↶ ↷ gore vraćaju korak po korak.",
+"„Spremi“ izrađuje novu sliku „… – izmjena N“ u istom albumu, s ucrtanim oznakama, i odmah je prikazuje. Izvornik ostaje nepromijenjen."
 ],
 [
 "Spajanje i izdvajanje",
@@ -20672,7 +20818,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 356;
+const APP_VERSION = 357;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -23221,6 +23367,239 @@ function refreshModalAfterEdit(item){
   currentGalleryIndex = currentGalleryItems.findIndex(i=>i.id === cur.id);
   showModalItem(cur, Math.min(modalPage, pageCount(cur) - 1));
 }
+
+/* =====================================================================
+   v357 OZNAČI (Zoran 2.12.): strelica, krug, marker na slici. Strelica = pokret iz Stanja guma v10 (dodir = mesto,
+   kružić okreće/menja dužinu). Oznaka {t:'a'|'k'|'m', x, y (deo širine/visine), dx, dy (deo kraće stranice)}:
+   strelica = vrh (x,y) i rep (x+dx, y+dy); krug = središte i poluprečnici |dx|,|dy|; marker = središte i pola širine/visine.
+   „Sačuvaj“ = NOVA stavka „… – izmena N“ (oznake ucrtane), isti album, derivedFrom; original se ne menja.
+   ===================================================================== */
+let _mk = null;
+const MK_RED = '#E53935', MK_YEL = '#FFE14D';
+async function mkOpen(it, pi){
+  let bmp;
+  try{ bmp = await createImageBitmap(await getFileBlob(it, pi)); }catch(e){ console.error(e); toast(t('mkErr')); return; }
+  _mk = {it, pi, bmp, marks:[], sel:-1, tool:'a', undo:[], redo:[], busy:false, discard:false, box:null};
+  document.getElementById('mkTitle').textContent = t('mkTitle');
+  document.getElementById('mkCancel').textContent = t('ceCancel');
+  document.getElementById('mkUndo').setAttribute('aria-label', t('ceUndo'));
+  document.getElementById('mkRedo').setAttribute('aria-label', t('mkRedo'));
+  document.getElementById('mkDel').textContent = t('mkDel');
+  document.getElementById('mkArrowL').textContent = t('mkArrow');
+  document.getElementById('mkCircleL').textContent = t('mkCircle');
+  document.getElementById('mkMarkerL').textContent = t('mkMarker');
+  document.getElementById('mkSaveL').textContent = t('ceSave');
+  if(_note) hideNote();
+  mkScr.classList.add('open');
+  pushBack(mkClose);
+  mkUi();
+  requestAnimationFrame(mkDraw);
+}
+function mkClose(){
+  if(_mk && _mk.marks.length && !_mk.discard && !_mk.saved){
+    pushBack(mkClose);
+    askConfirm({icon:'✏️', title:t('mkDiscardTitle'), text:t('mkDiscardText'), okIcon:'🗑️', okLabel:t('pgDiscardOk')})
+      .then(yes=>{ if(yes && _mk){ _mk.discard = true; requestClose(); } });
+    return;
+  }
+  mkScr.classList.remove('open');
+  if(_mk){ try{ _mk.bmp.close(); }catch(e){} }
+  _mk = null;
+}
+function mkUi(){
+  const m = _mk; if(!m) return;
+  mkScr.querySelectorAll('.mk-tool').forEach(b=>b.classList.toggle('on', b.dataset.t === m.tool));
+  document.getElementById('mkUndo').disabled = !m.undo.length;
+  document.getElementById('mkRedo').disabled = !m.redo.length;
+  document.getElementById('mkDel').classList.toggle('vh', m.sel < 0);
+  document.getElementById('mkSave').classList.toggle('dim', !m.marks.length);
+  document.getElementById('mkHint').textContent = t(m.sel < 0 ? 'mkHint0' : 'mkHint1');
+}
+/* crtanje oznaka u kontekstu veličine W×H (isti kod za ekran i za sačuvanu sliku) */
+function mkPaint(ctx, W, H, marks){
+  const U = Math.min(W, H), lw = Math.max(2.5, U * 0.012);
+  const order = marks.filter(m=>m.t === 'm').concat(marks.filter(m=>m.t !== 'm'));   /* marker ispod linija */
+  order.forEach(m=>{
+    const cx = m.x * W, cy = m.y * H, ex = m.dx * U, ey = m.dy * U;
+    ctx.save();
+    if(m.t === 'm'){
+      ctx.globalCompositeOperation = 'multiply';   /* kao pravi marker: tekst ostaje taman */
+      ctx.fillStyle = MK_YEL;
+      ctx.fillRect(cx - Math.abs(ex), cy - Math.abs(ey), 2 * Math.abs(ex), 2 * Math.abs(ey));
+    }else if(m.t === 'k'){
+      ctx.strokeStyle = MK_RED; ctx.lineWidth = lw;
+      ctx.beginPath(); ctx.ellipse(cx, cy, Math.max(1, Math.abs(ex)), Math.max(1, Math.abs(ey)), 0, 0, Math.PI * 2); ctx.stroke();
+    }else{
+      const len = Math.hypot(ex, ey) || 1, ux = ex / len, uy = ey / len;
+      const hl = Math.min(len * 0.6, lw * 3.6), hw = hl * 0.62;
+      const bx = cx + ux * hl * 0.9, by = cy + uy * hl * 0.9;
+      ctx.strokeStyle = MK_RED; ctx.fillStyle = MK_RED; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(cx + ex, cy + ey); ctx.lineTo(bx, by); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + ux * hl - uy * hw, cy + uy * hl + ux * hw);
+      ctx.lineTo(cx + ux * hl + uy * hw, cy + uy * hl - ux * hw);
+      ctx.closePath(); ctx.fill(); ctx.lineWidth = lw * 0.5; ctx.stroke();
+    }
+    ctx.restore();
+  });
+}
+function mkDraw(){
+  const m = _mk; if(!m) return;
+  const st = document.getElementById('mkStage'), cv = document.getElementById('mkCv');
+  const sw = st.clientWidth, sh = st.clientHeight, M = 26, w = m.bmp.width, h = m.bmp.height;
+  const k = Math.min((sw - 2 * M) / w, (sh - 2 * M) / h);
+  const W = Math.max(1, Math.round(w * k)), H = Math.max(1, Math.round(h * k));
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  if(cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)){ cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  const x0 = Math.round((sw - W) / 2), y0 = Math.round((sh - H) / 2);
+  cv.style.left = x0 + 'px'; cv.style.top = y0 + 'px';
+  m.box = {x0, y0, W, H};
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  ctx.drawImage(m.bmp, 0, 0, W, H);
+  mkPaint(ctx, W, H, m.marks);
+  const kn = document.getElementById('mkKnob'), s = m.marks[m.sel];
+  if(s){ const p = mkKnobPt(s); kn.style.left = (x0 + p[0]) + 'px'; kn.style.top = (y0 + p[1]) + 'px'; kn.hidden = false; }
+  else kn.hidden = true;
+}
+/* kružić izabrane oznake, u tačkama ekrana unutar slike */
+function mkKnobPt(s){ const b = _mk.box, U = Math.min(b.W, b.H); return [s.x * b.W + s.dx * U, s.y * b.H + s.dy * U]; }
+/* kružić ostaje unutar slike (uvek dostupan prstom) */
+function mkClampKnob(s){
+  const b = _mk.box, U = Math.min(b.W, b.H);
+  let kx = s.x * b.W + s.dx * U, ky = s.y * b.H + s.dy * U;
+  if(s.t !== 'a'){   /* krug i marker: kružić na suprotni ugao ako izlazi */
+    if(kx > b.W || kx < 0){ const f = s.x * b.W - s.dx * U; if(f >= 0 && f <= b.W){ s.dx = -s.dx; kx = f; } }
+    if(ky > b.H || ky < 0){ const f = s.y * b.H - s.dy * U; if(f >= 0 && f <= b.H){ s.dy = -s.dy; ky = f; } }
+  }
+  kx = Math.max(4, Math.min(b.W - 4, kx)); ky = Math.max(4, Math.min(b.H - 4, ky));
+  s.dx = (kx - s.x * b.W) / U; s.dy = (ky - s.y * b.H) / U;
+}
+function mkHit(px, py){
+  const b = _mk.box, U = Math.min(b.W, b.H), tol = 22;
+  for(let i = _mk.marks.length - 1; i >= 0; i--){
+    const s = _mk.marks[i], cx = s.x * b.W, cy = s.y * b.H, ex = s.dx * U, ey = s.dy * U;
+    if(s.t === 'a'){
+      const L2 = ex * ex + ey * ey || 1, q = Math.max(0, Math.min(1, ((px - cx) * ex + (py - cy) * ey) / L2));
+      if(Math.hypot(px - cx - q * ex, py - cy - q * ey) <= tol) return i;
+    }else if(s.t === 'k'){
+      const rx = Math.abs(ex) + tol, ry = Math.abs(ey) + tol;
+      if(((px - cx) / rx) ** 2 + ((py - cy) / ry) ** 2 <= 1) return i;
+    }else if(Math.abs(px - cx) <= Math.abs(ex) + 10 && Math.abs(py - cy) <= Math.abs(ey) + 10) return i;
+  }
+  return -1;
+}
+function mkSnap(){ _mk.undo.push(JSON.stringify(_mk.marks)); _mk.redo = []; }
+function mkNew(px, py){
+  const m = _mk, b = m.box, U = Math.min(b.W, b.H);
+  const s = {t:m.tool, x:Math.max(0, Math.min(1, px / b.W)), y:Math.max(0, Math.min(1, py / b.H)), dx:0, dy:0};
+  if(s.t === 'a'){   /* rep ka sredini slike (kao u Stanju guma) */
+    let vx = b.W / 2 - px, vy = b.H / 2 - py; const d = Math.hypot(vx, vy);
+    if(d < 4){ vx = -1; vy = 1; } const n = Math.hypot(vx, vy);
+    s.dx = vx / n * 0.2; s.dy = vy / n * 0.2;
+  }else if(s.t === 'k'){ s.dx = 0.16; s.dy = 0.08; }
+  else { s.dx = 0.2; s.dy = 0.028; }
+  mkSnap();
+  m.marks.push(s); m.sel = m.marks.length - 1;
+  mkClampKnob(s);
+}
+(function mkWire(){
+  const st = document.getElementById('mkStage');
+  let g = null;
+  const at = (e)=>{ const r = st.getBoundingClientRect(), b = _mk.box; return [e.clientX - r.left - b.x0, e.clientY - r.top - b.y0]; };
+  st.addEventListener('pointerdown', e=>{
+    if(!_mk || !_mk.box || _mk.busy) return;
+    const [px, py] = at(e), m = _mk, b = m.box;
+    g = null;
+    const s = m.marks[m.sel];
+    if(s){ const k = mkKnobPt(s); if(Math.hypot(px - k[0], py - k[1]) < 32){ g = {mode:'knob', moved:false}; } }
+    if(!g){
+      const i = mkHit(px, py);
+      if(i >= 0){ m.sel = i; const t0 = m.marks[i]; g = {mode:'move', moved:false, ox:px - t0.x * b.W, oy:py - t0.y * b.H}; mkUi(); mkDraw(); }
+      else if(px >= 0 && py >= 0 && px <= b.W && py <= b.H) g = {mode:'new', x:px, y:py};
+    }
+    if(g){ g.sx = px; g.sy = py; try{ st.setPointerCapture(e.pointerId); }catch(er){} }
+  });
+  st.addEventListener('pointermove', e=>{
+    if(!g || !_mk) return;
+    const [px, py] = at(e), m = _mk, b = m.box, U = Math.min(b.W, b.H), s = m.marks[m.sel];
+    if(Math.hypot(px - g.sx, py - g.sy) < 6 && !g.moved) return;
+    if(g.mode === 'new'){ g.mode = 'none'; return; }
+    if(g.mode === 'none' || !s) return;
+    if(!g.moved){ mkSnap(); g.moved = true; }
+    if(g.mode === 'knob'){
+      let dx = (px - s.x * b.W) / U, dy = (py - s.y * b.H) / U;
+      const mn = s.t === 'a' ? 0.05 : 0.02;
+      if(s.t === 'a'){ const L = Math.hypot(dx, dy); if(L < mn){ const f = mn / (L || 1); dx *= f; dy *= f; if(!L){ dx = -mn; } } }
+      else{ if(Math.abs(dx) < mn) dx = dx < 0 ? -mn : mn; if(Math.abs(dy) < (s.t === 'm' ? 0.008 : mn)) dy = dy < 0 ? -(s.t === 'm' ? 0.008 : mn) : (s.t === 'm' ? 0.008 : mn); }
+      s.dx = dx; s.dy = dy;
+    }else{
+      s.x = Math.max(0, Math.min(1, (px - g.ox) / b.W)); s.y = Math.max(0, Math.min(1, (py - g.oy) / b.H));
+    }
+    mkClampKnob(s);
+    mkDraw();
+  });
+  const end = e=>{
+    if(!g || !_mk){ g = null; return; }
+    const gg = g; g = null;
+    if(gg.mode === 'new'){ mkNew(gg.x, gg.y); }
+    mkUi(); mkDraw();
+  };
+  st.addEventListener('pointerup', end);
+  st.addEventListener('pointercancel', ()=>{ g = null; });
+})();
+mkScr.querySelectorAll('.mk-tool').forEach(b=>b.onclick = ()=>{ if(!_mk) return; _mk.tool = b.dataset.t; _mk.sel = -1; mkUi(); mkDraw(); });
+document.getElementById('mkDel').onclick = ()=>{ const m = _mk; if(!m || m.sel < 0) return; mkSnap(); m.marks.splice(m.sel, 1); m.sel = -1; mkUi(); mkDraw(); };
+document.getElementById('mkUndo').onclick = ()=>{ const m = _mk; if(!m || !m.undo.length) return; m.redo.push(JSON.stringify(m.marks)); m.marks = JSON.parse(m.undo.pop()); m.sel = -1; mkUi(); mkDraw(); };
+document.getElementById('mkRedo').onclick = ()=>{ const m = _mk; if(!m || !m.redo.length) return; m.undo.push(JSON.stringify(m.marks)); m.marks = JSON.parse(m.redo.pop()); m.sel = -1; mkUi(); mkDraw(); };
+document.getElementById('mkCancel').onclick = ()=>requestClose();
+window.addEventListener('resize', ()=>{ if(_mk) mkDraw(); });
+document.getElementById('mkSave').onclick = async ()=>{
+  const m = _mk;
+  if(!m || m.busy || !m.marks.length) return;
+  m.busy = true;
+  toastPersist(t('mkWork'));
+  try{
+    await new Promise(r=>setTimeout(r, 40));
+    const src = m.it, w = m.bmp.width, h = m.bmp.height;
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d'); ctx.drawImage(m.bmp, 0, 0, w, h); mkPaint(ctx, w, h, m.marks);
+    const blob = await canvasToBlob(cv, IMG_QUALITY); cv.width = 0;
+    const th = await makeThumb(blob);
+    const pages = [];
+    for(let i = 0; i < src.pages.length; i++){
+      if(i === m.pi){ pages.push({blob, thumbBlob:th.tblob, w, h}); continue; }
+      const b = await getFileBlob(src, i);
+      const tb = src.pages[i].thumb ? await Skladiste.slicica(src.pages[i].file).catch(()=>null) : null;
+      pages.push({blob:b, thumbBlob:tb, w:src.pages[i].w, h:src.pages[i].h});
+    }
+    let text = src.content || null;
+    if(!text && src.hasText) text = await Skladiste.tekst(src.id).catch(()=>null);
+    const item = {id:newItemId(), name:weNextName(src), ts:Date.now(), category:src.category || null, type:'image', derivedFrom:src.id};
+    await db2AddDoc(item, pages, text);
+    items.push(item);
+    render();
+    toastHide();
+    m.saved = true;
+    if(_mk === m) requestClose();
+    /* pregled odmah prikazuje novu sliku (original ostaje u albumu) */
+    if(modalBg.classList.contains('open')){
+      currentGalleryIndex = currentGalleryItems.findIndex(i=>i.id === item.id);
+      showModalItem(item, m.pi);
+    }
+    toast(t('mkSaved', {name:item.name}));
+  }catch(e){ console.error(e); toastHide(); toast(t('mkErr')); }
+  finally{ m.busy = false; }
+};
+document.getElementById('modalMark').setAttribute('aria-label', t('mkTitle'));
+document.getElementById('modalMark').onclick = (e)=>{
+  e.stopPropagation();
+  if(proBlok()) return;
+  const it = items.find(i=>i.id === modalItemId);
+  if(!it || it.type !== 'image') return;
+  mkOpen(it, modalPage);
+};
 
 /* v105: spajanje ide preko ekrana stranica (openMergeEditor); stari put sa potvrdom je uklonjen. */
 
@@ -29720,7 +30099,8 @@ function weClose(){
 document.getElementById('weBack').onclick = ()=>requestClose();
 /* naziv novog dokumenta: „<naziv> – izmena N“, prvi N koji ne postoji */
 function weNextName(src){
-  const base = String(src.name || t('pgDefaultName')).replace(/\s+[–-]\s+izmena\s+\d+$/i, '').replace(/\s+[–-]\s+edit\s+\d+$/i, '').trim();
+  const sfx = t('weSuffix', {n:'§'}).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace('§', '\\d+');   /* v357: sufiks na svakom jeziku */
+  const base = String(src.name || t('pgDefaultName')).replace(/\s+[–-]\s+izmena\s+\d+$/i, '').replace(/\s+[–-]\s+edit\s+\d+$/i, '').replace(new RegExp('\\s+[–-]\\s+' + sfx + '$', 'i'), '').trim();
   const have = new Set(items.map(i=>String(i.name || '').toLowerCase()));
   let n = 1;
   while(have.has((base + ' – ' + t('weSuffix', {n})).toLowerCase())) n++;
