@@ -4023,7 +4023,7 @@ const I18N = {
     mkRedo: 'Ponovi',
     mkWork: 'Pravim novu sliku…',
     mkSaved: 'Sačuvano kao nova slika. Original je nepromenjen.',
-    mkErr: 'Slika nije sačuvana. Pokušaj ponovo.',
+    mkErr: 'Nije sačuvano. Pokušaj ponovo.', mkSavedPdf: 'Sačuvano kao nov PDF. Original je nepromenjen.',
     mkDiscardTitle: 'Odbaciti oznake?',
     mkDiscardText: 'Dodate oznake neće biti sačuvane.',
     ceTitle: 'Okreni i iseci', ceCancel: 'Otkaži', ceHint: 'Prevuci uglove na ivice papira — Life Archive ga ispravi u pravougaonik.', ceHintOrig: 'Prikazan je original. „Sačuvaj“ ga vraća (ili ga prvo iseci).',
@@ -4840,7 +4840,7 @@ const I18N = {
     mkRedo: 'Redo',
     mkWork: 'Making the new image…',
     mkSaved: 'Saved as a new image. The original is unchanged.',
-    mkErr: 'The image was not saved. Please try again.',
+    mkErr: 'It was not saved. Please try again.', mkSavedPdf: 'Saved as a new PDF. The original is unchanged.',
     mkDiscardTitle: 'Discard the marks?',
     mkDiscardText: 'The marks you added won’t be saved.',
     ceTitle: 'Rotate & crop', ceCancel: 'Cancel', ceHint: 'Drag the corners to the edges of the paper — the archive straightens it.', ceHintOrig: 'The original is shown. “Save” restores it (or crop it first).',
@@ -5799,7 +5799,8 @@ I18N.de = {
 "mkRedo": "Wiederholen",
 "mkWork": "Neues Bild wird erstellt…",
 "mkSaved": "Als neues Bild gespeichert. Das Original ist unverändert.",
-"mkErr": "Das Bild wurde nicht gespeichert. Bitte versuche es erneut.",
+"mkErr": "Nicht gespeichert. Bitte versuche es erneut.",
+"mkSavedPdf": "Als neues PDF gespeichert. Das Original ist unverändert.",
 "mkDiscardTitle": "Markierungen verwerfen?",
 "mkDiscardText": "Die hinzugefügten Markierungen werden nicht gespeichert.",
 "ceTitle": "Drehen und zuschneiden",
@@ -7514,7 +7515,8 @@ I18N.es = {
 "mkRedo": "Rehacer",
 "mkWork": "Creando la nueva imagen…",
 "mkSaved": "Guardada como imagen nueva. El original no cambia.",
-"mkErr": "La imagen no se guardó. Inténtalo de nuevo.",
+"mkErr": "No se guardó. Inténtalo de nuevo.",
+"mkSavedPdf": "Guardado como PDF nuevo. El original no cambia.",
 "mkDiscardTitle": "¿Descartar las marcas?",
 "mkDiscardText": "Las marcas añadidas no se guardarán.",
 "ceTitle": "Girar y recortar",
@@ -9229,7 +9231,8 @@ I18N.fr = {
 "mkRedo": "Rétablir",
 "mkWork": "Création de la nouvelle image…",
 "mkSaved": "Enregistrée comme nouvelle image. L’original reste inchangé.",
-"mkErr": "L’image n’a pas été enregistrée. Réessaie.",
+"mkErr": "Rien n’a été enregistré. Réessaie.",
+"mkSavedPdf": "Enregistré comme nouveau PDF. L’original reste inchangé.",
 "mkDiscardTitle": "Abandonner les marques ?",
 "mkDiscardText": "Les marques ajoutées ne seront pas enregistrées.",
 "ceTitle": "Pivoter et recadrer",
@@ -10944,7 +10947,8 @@ I18N.it = {
 "mkRedo": "Ripeti",
 "mkWork": "Creo la nuova immagine…",
 "mkSaved": "Salvata come nuova immagine. L’originale non cambia.",
-"mkErr": "L’immagine non è stata salvata. Riprova.",
+"mkErr": "Non è stato salvato. Riprova.",
+"mkSavedPdf": "Salvato come nuovo PDF. L’originale non cambia.",
 "mkDiscardTitle": "Scartare i segni?",
 "mkDiscardText": "I segni aggiunti non verranno salvati.",
 "ceTitle": "Ruota e ritaglia",
@@ -12627,7 +12631,8 @@ I18N.hr = {
 "mkRedo": "Ponovi",
 "mkWork": "Izrađujem novu sliku…",
 "mkSaved": "Spremljeno kao nova slika. Izvornik je nepromijenjen.",
-"mkErr": "Slika nije spremljena. Pokušaj ponovno.",
+"mkErr": "Nije spremljeno. Pokušaj ponovno.",
+"mkSavedPdf": "Spremljeno kao novi PDF. Izvornik je nepromijenjen.",
 "mkDiscardTitle": "Odbaciti oznake?",
 "mkDiscardText": "Dodane oznake neće biti spremljene.",
 "ceTitle": "Okreni i obreži",
@@ -20859,7 +20864,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 360;
+const APP_VERSION = 361;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -23439,7 +23444,7 @@ async function mkOpen(it, pi){
     m.n = mkIsPdf(it) ? (await pdfDocFor(it)).numPages : pageCount(it);
     m.pi = Math.max(0, Math.min(m.pi, m.n - 1));
     m.bmp = await mkPageBmp(m, m.pi);
-  }catch(e){ console.error(e); toast(t('mkErr')); return; }
+  }catch(e){ console.error(e); logError(t('mkTitle'), (e && e.message) || String(e)); toast(t('mkErr')); return; }
   m.pm[m.pi] = m.marks;
   _mk = m;
   document.getElementById('mkTitle').textContent = t('mkTitle');
@@ -23476,7 +23481,7 @@ async function mkGo(i){
   const m = _mk; if(!m || m.busy || i < 0 || i >= m.n || i === m.pi) return;
   m.busy = true;
   try{ const bmp = await mkPageBmp(m, i); if(_mk !== m) return; m.pm[m.pi] = m.marks; m.pi = i; m.bmp = bmp; m.marks = m.pm[i] || (m.pm[i] = []); m.sel = -1; m.z = null; }
-  catch(e){ console.error(e); toast(t('mkErr')); }
+  catch(e){ console.error(e); logError(t('mkTitle'), (e && e.message) || String(e)); toast(t('mkErr')); }
   finally{ m.busy = false; }
   mkUi(); mkDraw();
 }
@@ -23717,7 +23722,7 @@ document.getElementById('mkSave').onclick = async ()=>{
     const marked = async (i)=>{
       const bmp = await mkPageBmp(m, i), w = bmp.width, h = bmp.height;
       const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-      const ctx = cv.getContext('2d'); ctx.drawImage(bmp, 0, 0, w, h); mkPaint(ctx, w, h, m.pm[i]);
+      const ctx = cv.getContext('2d'); ctx.drawImage(bmp, 0, 0, w, h); mkPaint(ctx, w, h, m.pm[i] || []);   /* v361: strana koja nije otvarana nema oznaka (bila greška) */
       const blob = await canvasToBlob(cv, pdf ? 0.9 : IMG_QUALITY); cv.width = 0;
       if(!blob) throw new Error('JPEG');
       return {blob, w, h};
@@ -23760,8 +23765,8 @@ document.getElementById('mkSave').onclick = async ()=>{
       currentGalleryIndex = currentGalleryItems.findIndex(i=>i.id === item.id);
       showModalItem(item, showPg);
     }
-    toast(t('mkSaved', {name:item.name}));
-  }catch(e){ console.error(e); toastHide(); toast(t('mkErr')); }
+    toast(t(pdf ? 'mkSavedPdf' : 'mkSaved', {name:item.name}));
+  }catch(e){ console.error(e); logError(t('mkTitle'), (e && e.message) || String(e)); toastHide(); toast(t('mkErr')); }
   finally{ m.busy = false; }
 };
 document.getElementById('modalMark').setAttribute('aria-label', t('mkTitle'));
