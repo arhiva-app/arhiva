@@ -2537,11 +2537,13 @@ body.in-album .searchbar{ margin-top:12px; }
 .modal-bg.is-file .modal-mark{ display:none !important; }
 #modalBg:not(.is-file) .modal-cap-row{ padding:0 96px; }
 #mkCv{ position:absolute; }
-.mk-ur{ display:flex; justify-content:flex-end; gap:4px; min-width:72px; }
-.mk-ur .ce-undo{ min-width:0; padding:8px 7px; }
+.mk-ur{ display:flex; justify-content:flex-end; gap:16px; min-width:72px; }
+.mk-ur .ce-undo{ min-width:0; width:44px; height:44px; padding:0; justify-content:center; }
+.mk-ur .ce-undo svg{ width:22px; height:22px; }
 .mk-tool.on{ color:var(--brass); }
 .mk-tool.on .ce-i{ box-shadow:inset 0 0 0 2px var(--brass); }
 #mkSave.dim{ opacity:.4; }
+#mkScr .ce-cancel{ min-width:104px; }   /* naslov ostaje u sredini (desno ↶ ↷ = 104 px) */
 .ce-mode.vh{ visibility:hidden; }
 /* v306: pretraga u otvorenom dokumentu — lupa levo od naziva (na mestu „iseci“, koje dokument nema), traka ispod dugmadi */
 #modalBg .modal-cap-row .modal-find{ position:absolute; left:0; right:auto; top:50%; transform:translateY(-50%); width:40px; height:40px; }
@@ -20818,7 +20820,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 357;
+const APP_VERSION = 358;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -23446,7 +23448,7 @@ function mkPaint(ctx, W, H, marks){
 function mkDraw(){
   const m = _mk; if(!m) return;
   const st = document.getElementById('mkStage'), cv = document.getElementById('mkCv');
-  const sw = st.clientWidth, sh = st.clientHeight, M = 26, w = m.bmp.width, h = m.bmp.height;
+  const sw = st.clientWidth, sh = st.clientHeight, M = 10, w = m.bmp.width, h = m.bmp.height;   /* v358: uža ivica (Zoran) */
   const k = Math.min((sw - 2 * M) / w, (sh - 2 * M) / h);
   const W = Math.max(1, Math.round(w * k)), H = Math.max(1, Math.round(h * k));
   const dpr = Math.min(2, window.devicePixelRatio || 1);
