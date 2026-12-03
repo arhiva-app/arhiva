@@ -2783,6 +2783,12 @@ body.intro-on{ overflow:hidden; }
 .ob-track::-webkit-scrollbar{ display:none; }
 .ob-sl{ position:relative; flex:0 0 100%; height:100%; box-sizing:border-box; scroll-snap-align:center; scroll-snap-stop:always; overflow:hidden; display:flex; flex-direction:column; background:#F3EADB; }
 .ob-ov button{ font-family:inherit; cursor:pointer; }
+/* v372 (Zoran 3.12.): izbor jezika na prvom pokretanju */
+.lg-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:clamp(5px, 1vh, 8px); overflow:auto; }
+.lg-opt{ width:100%; min-height:clamp(42px, 6vh, 50px); display:flex; align-items:center; justify-content:space-between; padding:0 16px; border:1.5px solid rgba(27,36,51,.12);
+  border-radius:12px; background:rgba(255,255,255,.55); color:#1B2433; font-size:16.5px; font-weight:500; text-align:left; }
+.lg-opt.on{ border-color:#B8924A; background:#FFF8E8; font-weight:700; }
+.lg-opt .lg-ck{ color:#9C7735; font-size:18px; }
 .ob-hero{ position:relative; overflow:hidden; flex:none; padding:clamp(12px, 2.4vh, 20px) 28px clamp(16px, 3vh, 26px); color:#F7F2E6; background:radial-gradient(130% 100% at 100% 0%, #1E4673 0%, #12305A 38%, #0A1C36 100%); }
 .ob-gil{ position:absolute; inset:0; width:100%; height:100%; opacity:.3; pointer-events:none;
   -webkit-mask-image:radial-gradient(120% 95% at 100% 0%, #000 0%, rgba(0,0,0,.35) 55%, transparent 85%); mask-image:radial-gradient(120% 95% at 100% 0%, #000 0%, rgba(0,0,0,.35) 55%, transparent 85%); }
@@ -4575,7 +4581,7 @@ const I18N = {
       ['Kvalitet fotografija', 'Podešavanja → Kvalitet fotografija. „Originalni kvalitet“ (podrazumevano) čuva fotografiju tačno onakvu kakva je, u punoj rezoluciji. „Ušteda prostora“ smanjuje fotografije veće od 16 MP na 16 MP i sažima ih, pa zauzimaju mnogo manje mesta, a razlika se na telefonu skoro ne vidi.', 'Izbor važi za fotografije koje dodaš od tada; već dodate ostaju kakve jesu. Video se uvek čuva u originalu. Stranice dokumenata (skener, dokument od više stranica) se i dalje smanjuju, da budu lake i čitljive.'],
       ['Rezervna kopija', 'Podešavanja → Rezervna kopija pravi jedan ZIP fajl sa svim dokumentima i albumima. Čuvaj ga van telefona, npr. na Google Drive-u.', 'Pri vraćanju biraš „Dodaj postojećim“ (samo ono što nedostaje, bez duplikata) ili „Zameni sve“. Oštećen fajl iz kopije se nikad ne uvozi, a kod „Zameni sve“ ništa se ne briše dok kopija nije uspešno vraćena. Traka na vrhu te podseti kad prođe zadati broj dana od poslednje kopije.', 'Fascikla za kopiju: izaberi je jednom, pa izvoz ide pravo u nju, bez pitanja; čuvaju se poslednje 3 kopije, starije se same brišu. Bez fascikle telefon (ili Chrome) pita gde da sačuva. Ako fascikla više nije dostupna, telefon pita, pa kopija ne propada.'],
       ['Google Drive', 'Samo u Android aplikaciji: Podešavanja → Google Drive → „Poveži Google Drive“. Life Archive tada čuva tvoje podatke i na tvom Drive-u, u fascikli „Life Archive“, a ostale tvoje fajlove ne vidi. Prvi put prenese sve, a posle sama šalje novo i izmenjeno.', 'Svi uređaji sa istim Google nalogom imaju iste podatke: šta dodaš, izmeniš ili izbrišeš na jednom, stiže i na ostale. Kad dva uređaja izmene istu stavku, važi kasnija izmena. Na novom telefonu povežeš isti nalog i preuzmeš sve.', 'Podeli album: dugi pritisak na album → „Podeli album“, upišeš e-adresu i biraš „Samo gleda“ ili „Gleda i komentariše“. Osoba dobija e-poruku sa linkom i album gleda u Google Drive-u, bez Life Archive; pristup ukloniš na istom mestu.', '„Prekini vezu“ ne briše ništa: podaci ostaju i na telefonu i na Drive-u. Dok je Drive povezan, traka-podsetnik za rezervnu kopiju se ne pojavljuje.', 'Podrazumevano se na Drive šalje samo preko Wi-Fi-ja; to se menja u Podešavanja → Google Drive → „Samo preko Wi-Fi“. Ako se slanje velikog fajla prekine (nestane veze ili pređeš na mobilne podatke), nastavlja od mesta gde je stalo, ne iz početka.'],
-      ['Jezik', 'Podešavanja → Jezik bira srpski, engleski (English), nemački (Deutsch), španski (Español), francuski (Français) italijanski (Italiano) ili hrvatski (Hrvatski). Promena se vidi odmah. Pri prvom pokretanju Life Archive sama izabere jezik telefona.'],
+      ['Jezik', 'Podešavanja → Jezik bira srpski, engleski (English), nemački (Deutsch), španski (Español), francuski (Français) italijanski (Italiano) ili hrvatski (Hrvatski). Promena se vidi odmah. Pri prvom pokretanju Life Archive pita za jezik; jezik telefona je već označen.'],
       ['Teme', 'Podešavanja → Tema menja izgled cele aplikacije. Izbor se pamti i čuva u rezervnoj kopiji.'],
       ['Dnevnik grešaka', 'Kad se u Life Archive desi greška, Life Archive je sama zapiše. Tada na dnu Podešavanja, pored broja verzije, stoji crvena oznaka „N greške“. Dodir otvara dnevnik: „kopiraj dnevnik“ kopira sve zapise da ih nalepiš u čet sa Claude-om, „obriši dnevnik“ ih briše. Čuva se poslednjih 20 grešaka; dnevnik ne ide u rezervnu kopiju.', 'Ako Life Archive ne uspe nešto da upiše (npr. memorija telefona je puna), gore se pojavi crveno „NIJE SAČUVANO!“. Tada odmah napravi rezervnu kopiju i oslobodi mesto na telefonu.'],
       ['Povratne informacije', 'Podešavanja → „Pošalji povratne informacije“ (poslednja stavka) otvara e-poštu sa već upisanim primaocem i naslovom. Napiši pohvalu, predlog ili problem i pošalji.', 'Na dnu poruke Life Archive sama doda verziju, Android i model telefona i jezik, a ako u Dnevniku grešaka ima zapisa, i poslednje greške — da bismo lakše pronašli problem. Sve vidiš pre slanja i možeš da obrišeš šta nećeš.'],
@@ -5397,7 +5403,7 @@ const I18N = {
       ['Photo quality', 'Settings → Photo quality. “Original quality” (the default) keeps each photo exactly as it is, at full resolution. “Storage saver” reduces photos larger than 16 MP to 16 MP and compresses them, so they take much less space, and on a phone the difference is hard to see.', 'The choice applies to photos you add from then on; photos already added stay as they are. Videos are always kept in original quality. Document pages (scanner, multi-page document) are still reduced, so they stay light and readable.'],
       ['Backup', 'Settings → Backup makes one ZIP file with all documents and albums. Keep it off the phone, for example on Google Drive.', 'When restoring, choose “Add to existing” (only what is missing, no duplicates) or “Replace all”. A damaged file is never imported, and with “Replace all” nothing is deleted until the backup is restored successfully. A bar at the top reminds you when the set number of days has passed since the last backup.', 'Backup folder: choose it once, and the export goes straight into it without asking; the last 3 backups are kept and older ones are deleted automatically. Without a folder the phone (or Chrome) asks where to save. If the folder is no longer available, the phone asks, so the backup is never lost.'],
       ['Google Drive', 'Only in the Android app: Settings → Google Drive → “Connect Google Drive”. Life Archive then keeps your data on your Drive too, in the “Life Archive” folder, and does not see your other files. The first time it uploads everything, and afterwards it sends new and changed items by itself.', 'All devices with the same Google account have the same data: what you add, change or delete on one reaches the others. When two devices change the same item, the later change wins. On a new phone connect the same account and download everything.', 'Share album: long-press an album → “Share album”, type an email address and choose “View only” or “View and comment”. The person gets an email with a link and views the album in Google Drive, without Life Archive; you remove access in the same place.', '“Disconnect” deletes nothing: the data stays both on the phone and on Drive. While Drive is connected, the backup reminder bar does not appear.', 'By default, uploads to Drive happen only on Wi-Fi; you can change this in Settings → Google Drive → “Wi-Fi only”. If uploading a large file is interrupted (the connection drops or you switch to mobile data), it continues from where it stopped, not from the start.'],
-      ['Language', 'Settings → Language chooses Serbian (Srpski), English, German (Deutsch), Spanish (Español), French (Français), Italian (Italiano) or Croatian (Hrvatski). The change is visible right away. On first start Life Archive picks the language of your phone.'],
+      ['Language', 'Settings → Language chooses Serbian (Srpski), English, German (Deutsch), Spanish (Español), French (Français), Italian (Italiano) or Croatian (Hrvatski). The change is visible right away. On first start Life Archive asks for your language, with your phone’s language already selected.'],
       ['Themes', 'Settings → Theme changes the look of the whole app. The choice is remembered and saved in the backup.'],
       ['Error log', 'When an error happens in Life Archive, Life Archive records it itself. Then at the bottom of Settings, next to the version number, a red label “N errors” appears. Tapping it opens the log: “copy log” copies all records so you can paste them into the chat with Claude, “clear log” removes them. The last 20 errors are kept; the log is not part of the backup.', 'If Life Archive cannot save something (e.g. the phone storage is full), a red “NOT SAVED!” appears at the top. Then make a backup right away and free up space on the phone.'],
       ['Feedback', 'Settings → “Send feedback” (the last item) opens an email with the recipient and subject already filled in. Write praise, a suggestion or a problem and send it.', 'At the bottom of the message Life Archive adds the version, Android and phone model and the language, and if the Error log has records, the latest errors too — so we can find the problem more easily. You see everything before sending and can delete what you don’t want.'],
@@ -5629,7 +5635,7 @@ Object.assign(I18N.sr, {
   copiedTo: 'Kopirano u „{name}“.', bkSaved: 'Rezervna kopija sačuvana.', bkDirFallback: 'Fascikla nije dostupna — kopija sačuvana preuzimanjem.',
   inTrashImg: 'Ova slika je u korpi (Podešavanja → korpa).', bkDirOffWeb: 'Rezervna kopija ide ponovo preko preuzimanja.', restoredAlbum: 'Vraćeni album', itemDefault: 'Stavka',
   addedPart: 'Sačuvano {a} od {b}. Ostali nisu sačuvani.', rcvPart: 'Sačuvano {a} od {b}. Ostali nisu sačuvani — Life Archive će ih pokušati ponovo.',
-  trTile: 'Korpa', langTile: 'Jezik · language', langHint: 'Promena se vidi odmah. Pri prvom pokretanju Life Archive sama izabere jezik telefona.',
+  trTile: 'Korpa', langTile: 'Jezik · language', langHint: 'Promena se vidi odmah. Pri prvom pokretanju Life Archive pita za jezik; jezik telefona je već označen.',
   setTitle: 'Podešavanja', backAria: 'Nazad', cfOkDef: 'U redu', cfCancel: 'Otkaži',
   themeTile: 'Tema', themeHint: 'Promena se vidi odmah. Izbor se pamti i čuva u rezervnoj kopiji.',
   fqTile: 'Kvalitet fotografija', fqOrig: 'Originalni kvalitet', fqOrigSub: 'Fotografija ostaje tačno kakva je', fqSaver: 'Ušteda prostora', fqSaverSub: 'Do 16 MP · zauzima mnogo manje', fqHint: 'Važi za fotografije koje dodaš od sada. Video se uvek čuva u originalu. Izbor se čuva u rezervnoj kopiji.',
@@ -5662,7 +5668,7 @@ Object.assign(I18N.en, {
   copiedTo: 'Copied to “{name}”.', bkSaved: 'Backup saved.', bkDirFallback: 'Folder not available — backup saved as a download.',
   inTrashImg: 'This image is in the trash (Settings → trash).', bkDirOffWeb: 'The backup is saved as a download again.', restoredAlbum: 'Restored album', itemDefault: 'Item',
   addedPart: 'Saved {a} of {b}. The rest were not saved.', rcvPart: 'Saved {a} of {b}. The rest were not saved — Life Archive will try them again.',
-  trTile: 'Trash', langTile: 'Language', langHint: 'The change is visible right away. On first start Life Archive picks the language of your phone.',
+  trTile: 'Trash', langTile: 'Language', langHint: 'The change is visible right away. On first start Life Archive asks for your language, with your phone’s language already selected.',
   setTitle: 'Settings', backAria: 'Back', cfOkDef: 'OK', cfCancel: 'Cancel',
   themeTile: 'Theme', themeHint: 'The change is visible right away. Your choice is remembered and saved in the backup.',
   fqTile: 'Photo quality', fqOrig: 'Original quality', fqOrigSub: 'Photos stay exactly as they are', fqSaver: 'Storage saver', fqSaverSub: 'Up to 16 MP · takes much less space', fqHint: 'Applies to photos you add from now on. Videos are always kept in original quality. Your choice is saved in the backup.',
@@ -6873,7 +6879,7 @@ I18N.de = {
 ],
 [
 "Sprache",
-"Einstellungen → Sprache wählt Serbisch (Srpski), Englisch, Deutsch, Spanisch (Español), Französisch (Français), Italienisch (Italiano) oder Kroatisch (Hrvatski). Die Änderung ist sofort sichtbar. Beim ersten Start wählt Life Archive die Sprache deines Telefons."
+"Einstellungen → Sprache wählt Serbisch (Srpski), Englisch, Deutsch, Spanisch (Español), Französisch (Français), Italienisch (Italiano) oder Kroatisch (Hrvatski). Die Änderung ist sofort sichtbar. Beim ersten Start fragt Life Archive nach deiner Sprache; die Sprache deines Telefons ist schon ausgewählt."
 ],
 [
 "Designs",
@@ -7228,7 +7234,7 @@ I18N.de = {
 "rcvPart": "{a} von {b} gespeichert. Der Rest wurde nicht gespeichert – Life Archive versucht es erneut.",
 "trTile": "Papierkorb",
 "langTile": "Sprache",
-"langHint": "Die Änderung ist sofort sichtbar. Beim ersten Start wählt Life Archive die Sprache deines Telefons.",
+"langHint": "Die Änderung ist sofort sichtbar. Beim ersten Start fragt Life Archive nach deiner Sprache; die Sprache deines Telefons ist schon ausgewählt.",
 "setTitle": "Einstellungen",
 "backAria": "Zurück",
 "cfOkDef": "OK",
@@ -8598,7 +8604,7 @@ I18N.es = {
 ],
 [
 "Idioma",
-"Ajustes → Idioma elige serbio (Srpski), inglés (English), alemán (Deutsch), español, francés (Français), italiano (Italiano) o croata (Hrvatski). El cambio se ve enseguida. Al iniciar por primera vez, Life Archive elige el idioma de tu teléfono."
+"Ajustes → Idioma elige serbio (Srpski), inglés (English), alemán (Deutsch), español, francés (Français), italiano (Italiano) o croata (Hrvatski). El cambio se ve enseguida. Al iniciar por primera vez, Life Archive te pregunta el idioma; el de tu teléfono ya está marcado."
 ],
 [
 "Temas",
@@ -8953,7 +8959,7 @@ I18N.es = {
 "rcvPart": "Guardados {a} de {b}. El resto no se guardó: Life Archive volverá a intentarlo.",
 "trTile": "Papelera",
 "langTile": "Idioma",
-"langHint": "El cambio se ve enseguida. Al iniciar por primera vez, Life Archive elige el idioma de tu teléfono.",
+"langHint": "El cambio se ve enseguida. Al iniciar por primera vez, Life Archive te pregunta el idioma; el de tu teléfono ya está marcado.",
 "setTitle": "Ajustes",
 "backAria": "Atrás",
 "cfOkDef": "OK",
@@ -10323,7 +10329,7 @@ I18N.fr = {
 ],
 [
 "Langue",
-"Réglages → Langue choisit le serbe (Srpski), l’anglais (English), l’allemand (Deutsch), l’espagnol (Español), le français, l’italien (Italiano) ou le croate (Hrvatski). Le changement est visible tout de suite. Au premier démarrage, Life Archive choisit la langue de ton téléphone."
+"Réglages → Langue choisit le serbe (Srpski), l’anglais (English), l’allemand (Deutsch), l’espagnol (Español), le français, l’italien (Italiano) ou le croate (Hrvatski). Le changement est visible tout de suite. Au premier démarrage, Life Archive te demande ta langue ; celle de ton téléphone est déjà cochée."
 ],
 [
 "Thèmes",
@@ -10678,7 +10684,7 @@ I18N.fr = {
 "rcvPart": "{a} sur {b} enregistrés. Le reste n’a pas été enregistré : Life Archive réessaiera.",
 "trTile": "Corbeille",
 "langTile": "Langue",
-"langHint": "Le changement est visible tout de suite. Au premier démarrage, Life Archive choisit la langue de ton téléphone.",
+"langHint": "Le changement est visible tout de suite. Au premier démarrage, Life Archive te demande ta langue ; celle de ton téléphone est déjà cochée.",
 "setTitle": "Réglages",
 "backAria": "Retour",
 "cfOkDef": "OK",
@@ -12048,7 +12054,7 @@ I18N.it = {
 ],
 [
 "Lingua",
-"Impostazioni → Lingua sceglie serbo (Srpski), inglese (English), tedesco (Deutsch), spagnolo (Español), francese (Français), italiano o croato (Hrvatski). La modifica si vede subito. Al primo avvio Life Archive sceglie la lingua del tuo telefono."
+"Impostazioni → Lingua sceglie serbo (Srpski), inglese (English), tedesco (Deutsch), spagnolo (Español), francese (Français), italiano o croato (Hrvatski). La modifica si vede subito. Al primo avvio Life Archive ti chiede la lingua; quella del telefono è già selezionata."
 ],
 [
 "Temi",
@@ -12403,7 +12409,7 @@ I18N.it = {
 "rcvPart": "Salvati {a} su {b}. Il resto non è stato salvato: Life Archive riproverà.",
 "trTile": "Cestino",
 "langTile": "Lingua",
-"langHint": "La modifica si vede subito. Al primo avvio Life Archive sceglie la lingua del tuo telefono.",
+"langHint": "La modifica si vede subito. Al primo avvio Life Archive ti chiede la lingua; quella del telefono è già selezionata.",
 "setTitle": "Impostazioni",
 "backAria": "Indietro",
 "cfOkDef": "OK",
@@ -13741,7 +13747,7 @@ I18N.hr = {
 ],
 [
 "Jezik",
-"Postavke → Jezik bira jezik aplikacije: hrvatski, srpski, engleski (English), njemački (Deutsch), španjolski (Español), francuski (Français) ili talijanski (Italiano). Promjena se vidi odmah. Pri prvom pokretanju Life Archive sama odabere jezik telefona."
+"Postavke → Jezik bira jezik aplikacije: hrvatski, srpski, engleski (English), njemački (Deutsch), španjolski (Español), francuski (Français) ili talijanski (Italiano). Promjena se vidi odmah. Pri prvom pokretanju Life Archive pita za jezik; jezik telefona već je označen."
 ],
 [
 "Teme",
@@ -14128,7 +14134,7 @@ I18N.hr = {
 "rcvPart": "Spremljeno {a} od {b}. Ostali nisu spremljeni — Life Archive će ih pokušati ponovno.",
 "trTile": "Koš",
 "langTile": "Jezik · language",
-"langHint": "Promjena se vidi odmah. Pri prvom pokretanju Life Archive sama odabere jezik telefona.",
+"langHint": "Promjena se vidi odmah. Pri prvom pokretanju Life Archive pita za jezik; jezik telefona već je označen.",
 "setTitle": "Postavke",
 "backAria": "Natrag",
 "cfOkDef": "U redu",
@@ -14506,7 +14512,7 @@ I18N.hr = {
     sr: {pvHi:'Pre nego što počneš', pvName:'Tvoja privatnost', pvSub:'Kratko i jasno.', pvH:'Kako čuvamo tvoje podatke',
       pv1:'Sve što dodaš ostaje na ovom telefonu.', pv2:'Bez naloga, bez e-adrese, bez reklama i bez praćenja.',
       pv3:'Ništa ne napušta telefon dok sam ne izabereš — AI obradu ili Google Drive. Tada te prvo pitamo.', pv4:'Rezervna kopija ide samo tamo gde je ti sačuvaš.',
-      pvAccept:'Prihvatam', pvRead:'Pročitaj politiku privatnosti ›', pvNote:'Ovim ne daješ pristanak za slanje podataka — za to te pitamo posebno, tek kad zatreba.',
+      lgTitle:'Izaberi jezik', lgNext:'Dalje →', pvAccept:'Prihvatam', pvRead:'Pročitaj politiku privatnosti ›', pvNote:'Ovim ne daješ pristanak za slanje podataka — za to te pitamo posebno, tek kad zatreba.',
       pvTile:'Privatnost', pvTileSub:'Politika i saglasnosti', pvTopB:'Tvoji podaci su na ovom telefonu.', pvTopT:'Bez naloga, reklama i praćenja. Van telefona ide samo ono za šta daš pristanak.',
       pvPolicy:'Politika privatnosti', pvAccepted:'Prihvaćena {d}', pvConsents:'Saglasnosti', pvAi:'AI obrada', pvAiOn:'Data {d} · izabrani dokument ide Google-u', pvAiOn0:'Data · izabrani dokument ide Google-u',
       pvAiOff:'Nije data · pitamo pre prvog slanja', pvRevoke:'Povuci', pvAllow:'Dozvoli', pvMesta:'Nazivi mesta', pvMestaOn:'Data {d} · koordinate fotografije idu usluzi za nazive mesta',
@@ -14529,7 +14535,7 @@ I18N.hr = {
     en: {pvHi:'Before you start', pvName:'Your privacy', pvSub:'Short and clear.', pvH:'How we keep your data',
       pv1:'Everything you add stays on this phone.', pv2:'No account, no email, no ads and no tracking.',
       pv3:'Nothing leaves the phone until you choose it — AI processing or Google Drive. Then we ask you first.', pv4:'A backup goes only where you save it.',
-      pvAccept:'I accept', pvRead:'Read the privacy policy ›', pvNote:'This is not consent to send any data — we ask for that separately, only when it is needed.',
+      lgTitle:'Choose your language', lgNext:'Continue →', pvAccept:'I accept', pvRead:'Read the privacy policy ›', pvNote:'This is not consent to send any data — we ask for that separately, only when it is needed.',
       pvTile:'Privacy', pvTileSub:'Policy and consents', pvTopB:'Your data is on this phone.', pvTopT:'No account, ads or tracking. Only what you consent to leaves the phone.',
       pvPolicy:'Privacy policy', pvAccepted:'Accepted {d}', pvConsents:'Consents', pvAi:'AI processing', pvAiOn:'Given {d} · the chosen document goes to Google', pvAiOn0:'Given · the chosen document goes to Google',
       pvAiOff:'Not given · we ask before the first send', pvRevoke:'Withdraw', pvAllow:'Allow', pvMesta:'Place names', pvMestaOn:'Given {d} · photo coordinates go to the place-name service',
@@ -14552,7 +14558,7 @@ I18N.hr = {
     de: {pvHi:'Bevor du beginnst', pvName:'Deine Privatsphäre', pvSub:'Kurz und klar.', pvH:'Wie wir deine Daten aufbewahren',
       pv1:'Alles, was du hinzufügst, bleibt auf diesem Telefon.', pv2:'Kein Konto, keine E-Mail-Adresse, keine Werbung und kein Tracking.',
       pv3:'Nichts verlässt das Telefon, bis du es selbst wählst – KI-Verarbeitung oder Google Drive. Dann fragen wir dich zuerst.', pv4:'Eine Sicherung kommt nur dorthin, wo du sie speicherst.',
-      pvAccept:'Ich akzeptiere', pvRead:'Datenschutzerklärung lesen ›', pvNote:'Damit stimmst du keiner Datenübertragung zu – dafür fragen wir separat, erst wenn es nötig ist.',
+      lgTitle:'Sprache wählen', lgNext:'Weiter →', pvAccept:'Ich akzeptiere', pvRead:'Datenschutzerklärung lesen ›', pvNote:'Damit stimmst du keiner Datenübertragung zu – dafür fragen wir separat, erst wenn es nötig ist.',
       pvTile:'Datenschutz', pvTileSub:'Erklärung und Einwilligungen', pvTopB:'Deine Daten sind auf diesem Telefon.', pvTopT:'Kein Konto, keine Werbung, kein Tracking. Das Telefon verlässt nur, wozu du einwilligst.',
       pvPolicy:'Datenschutzerklärung', pvAccepted:'Akzeptiert am {d}', pvConsents:'Einwilligungen', pvAi:'KI-Verarbeitung', pvAiOn:'Erteilt am {d} · das gewählte Dokument geht an Google', pvAiOn0:'Erteilt · das gewählte Dokument geht an Google',
       pvAiOff:'Nicht erteilt · wir fragen vor dem ersten Senden', pvRevoke:'Widerrufen', pvAllow:'Erlauben', pvMesta:'Ortsnamen', pvMestaOn:'Erteilt am {d} · Fotokoordinaten gehen an den Ortsnamendienst',
@@ -14575,7 +14581,7 @@ I18N.hr = {
     es: {pvHi:'Antes de empezar', pvName:'Tu privacidad', pvSub:'Breve y claro.', pvH:'Cómo guardamos tus datos',
       pv1:'Todo lo que añades se queda en este teléfono.', pv2:'Sin cuenta, sin correo, sin anuncios y sin seguimiento.',
       pv3:'Nada sale del teléfono hasta que tú lo elijas: procesamiento con IA o Google Drive. Entonces te preguntamos primero.', pv4:'La copia de seguridad va solo adonde tú la guardes.',
-      pvAccept:'Acepto', pvRead:'Leer la política de privacidad ›', pvNote:'Con esto no das consentimiento para enviar datos: lo pedimos aparte, solo cuando haga falta.',
+      lgTitle:'Elige tu idioma', lgNext:'Continuar →', pvAccept:'Acepto', pvRead:'Leer la política de privacidad ›', pvNote:'Con esto no das consentimiento para enviar datos: lo pedimos aparte, solo cuando haga falta.',
       pvTile:'Privacidad', pvTileSub:'Política y consentimientos', pvTopB:'Tus datos están en este teléfono.', pvTopT:'Sin cuenta, anuncios ni seguimiento. Solo sale del teléfono lo que consientes.',
       pvPolicy:'Política de privacidad', pvAccepted:'Aceptada el {d}', pvConsents:'Consentimientos', pvAi:'Procesamiento con IA', pvAiOn:'Dado el {d} · el documento elegido va a Google', pvAiOn0:'Dado · el documento elegido va a Google',
       pvAiOff:'No dado · preguntamos antes del primer envío', pvRevoke:'Retirar', pvAllow:'Permitir', pvMesta:'Nombres de lugares', pvMestaOn:'Dado el {d} · las coordenadas de la foto van al servicio de nombres de lugares',
@@ -14598,7 +14604,7 @@ I18N.hr = {
     fr: {pvHi:'Avant de commencer', pvName:'Ta vie privée', pvSub:'Court et clair.', pvH:'Comment nous gardons tes données',
       pv1:'Tout ce que tu ajoutes reste sur ce téléphone.', pv2:'Sans compte, sans adresse e-mail, sans publicité et sans suivi.',
       pv3:'Rien ne quitte le téléphone tant que tu ne le choisis pas — traitement par l’IA ou Google Drive. Nous te demandons d’abord.', pv4:'Une sauvegarde va seulement là où tu l’enregistres.',
-      pvAccept:'J’accepte', pvRead:'Lire la politique de confidentialité ›', pvNote:'Tu ne donnes ici aucun consentement à l’envoi de données — nous le demandons à part, seulement quand c’est nécessaire.',
+      lgTitle:'Choisis ta langue', lgNext:'Continuer →', pvAccept:'J’accepte', pvRead:'Lire la politique de confidentialité ›', pvNote:'Tu ne donnes ici aucun consentement à l’envoi de données — nous le demandons à part, seulement quand c’est nécessaire.',
       pvTile:'Confidentialité', pvTileSub:'Politique et consentements', pvTopB:'Tes données sont sur ce téléphone.', pvTopT:'Sans compte, publicité ni suivi. Seul ce que tu acceptes quitte le téléphone.',
       pvPolicy:'Politique de confidentialité', pvAccepted:'Acceptée le {d}', pvConsents:'Consentements', pvAi:'Traitement par l’IA', pvAiOn:'Donné le {d} · le document choisi va à Google', pvAiOn0:'Donné · le document choisi va à Google',
       pvAiOff:'Non donné · nous demandons avant le premier envoi', pvRevoke:'Retirer', pvAllow:'Autoriser', pvMesta:'Noms de lieux', pvMestaOn:'Donné le {d} · les coordonnées des photos vont au service de noms de lieux',
@@ -14621,7 +14627,7 @@ I18N.hr = {
     it: {pvHi:'Prima di iniziare', pvName:'La tua privacy', pvSub:'Breve e chiaro.', pvH:'Come conserviamo i tuoi dati',
       pv1:'Tutto ciò che aggiungi resta su questo telefono.', pv2:'Nessun account, nessuna email, nessuna pubblicità e nessun tracciamento.',
       pv3:'Niente lascia il telefono finché non lo scegli tu: elaborazione IA o Google Drive. Prima ti chiediamo.', pv4:'Il backup va solo dove lo salvi tu.',
-      pvAccept:'Accetto', pvRead:'Leggi l’informativa sulla privacy ›', pvNote:'Così non dai il consenso all’invio di dati: lo chiediamo a parte, solo quando serve.',
+      lgTitle:'Scegli la lingua', lgNext:'Continua →', pvAccept:'Accetto', pvRead:'Leggi l’informativa sulla privacy ›', pvNote:'Così non dai il consenso all’invio di dati: lo chiediamo a parte, solo quando serve.',
       pvTile:'Privacy', pvTileSub:'Informativa e consensi', pvTopB:'I tuoi dati sono su questo telefono.', pvTopT:'Nessun account, pubblicità o tracciamento. Lascia il telefono solo ciò a cui acconsenti.',
       pvPolicy:'Informativa sulla privacy', pvAccepted:'Accettata il {d}', pvConsents:'Consensi', pvAi:'Elaborazione IA', pvAiOn:'Dato il {d} · il documento scelto va a Google', pvAiOn0:'Dato · il documento scelto va a Google',
       pvAiOff:'Non dato · chiediamo prima del primo invio', pvRevoke:'Revoca', pvAllow:'Consenti', pvMesta:'Nomi dei luoghi', pvMestaOn:'Dato il {d} · le coordinate delle foto vanno al servizio dei nomi dei luoghi',
@@ -14644,7 +14650,7 @@ I18N.hr = {
     hr: {pvHi:'Prije nego što počneš', pvName:'Tvoja privatnost', pvSub:'Kratko i jasno.', pvH:'Kako čuvamo tvoje podatke',
       pv1:'Sve što dodaš ostaje na ovom telefonu.', pv2:'Bez računa, bez e-adrese, bez oglasa i bez praćenja.',
       pv3:'Ništa ne napušta telefon dok sam ne odabereš — AI obradu ili Google Drive. Tada te prvo pitamo.', pv4:'Sigurnosna kopija ide samo tamo gdje je ti spremiš.',
-      pvAccept:'Prihvaćam', pvRead:'Pročitaj pravila o privatnosti ›', pvNote:'Ovime ne daješ privolu za slanje podataka — za to te pitamo posebno, tek kad zatreba.',
+      lgTitle:'Odaberi jezik', lgNext:'Dalje →', pvAccept:'Prihvaćam', pvRead:'Pročitaj pravila o privatnosti ›', pvNote:'Ovime ne daješ privolu za slanje podataka — za to te pitamo posebno, tek kad zatreba.',
       pvTile:'Privatnost', pvTileSub:'Pravila i privole', pvTopB:'Tvoji podaci su na ovom telefonu.', pvTopT:'Bez računa, oglasa i praćenja. Izvan telefona ide samo ono za što daš privolu.',
       pvPolicy:'Pravila o privatnosti', pvAccepted:'Prihvaćena {d}', pvConsents:'Privole', pvAi:'AI obrada', pvAiOn:'Dana {d} · odabrani dokument ide Googleu', pvAiOn0:'Dana · odabrani dokument ide Googleu',
       pvAiOff:'Nije dana · pitamo prije prvog slanja', pvRevoke:'Povuci', pvAllow:'Dopusti', pvMesta:'Nazivi mjesta', pvMestaOn:'Dana {d} · koordinate fotografije idu usluzi za nazive mjesta',
@@ -20623,7 +20629,7 @@ function searchEmptyAlt(inAlbum){
   return d;
 }
 
-loadAll().then(ok=>{ if(!ok) return; itemsReady = true; scBoot(); rcvBoot(); fzBoot(); vzBoot(); obBoot(); drBoot(); pvBoot(introBoot); checkDeepLink(); checkExpNotices().finally(proNotice); pdfWarmUp(); setTimeout(pdfTextFix, 5000);
+loadAll().then(ok=>{ if(!ok) return; itemsReady = true; scBoot(); rcvBoot(); fzBoot(); vzBoot(); obBoot(); drBoot(); lgBoot(()=>pvBoot(introBoot)); checkDeepLink(); checkExpNotices().finally(proNotice); pdfWarmUp(); setTimeout(pdfTextFix, 5000);
   /* v183: posle izbora jezika vrati korisnika na ekran „jezik“ */
   let ol = null; try{ ol = sessionStorage.getItem('galerija:openLang'); sessionStorage.removeItem('galerija:openLang'); }catch(e){}
   let wp = null; try{ wp = sessionStorage.getItem('galerija:wiped'); sessionStorage.removeItem('galerija:wiped'); }catch(e){}
@@ -21040,7 +21046,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 371;
+const APP_VERSION = 372;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -21331,6 +21337,41 @@ function pvDate(ymd){ return isYmd(ymd) ? fmtExpDate(ymd, true) : ''; }
 function pvBlocking(){ return !!(document.getElementById('pvOv') || document.getElementById('introOv') || (typeof lkState !== 'undefined' && lkState === 'locked')); }
 const PV_MARK = '<svg class="ob-mark" viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="obgpv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2DDA4"/><stop offset=".5" stop-color="#C9A961"/><stop offset="1" stop-color="#8C6A2C"/></linearGradient></defs><path d="M15 1.5l13.5 13.5L15 28.5 1.5 15z" fill="none" stroke="url(#obgpv)" stroke-width="2"/><path d="M15 8.5l6.5 6.5-6.5 6.5-6.5-6.5z" fill="url(#obgpv)"/></svg>';
 /* prvo pokretanje: posle „Prihvatam“ ide dalje (upoznavanje); korak nazad ne zatvara ekran */
+/* v372 (Zoran 3.12.): prvi korak novog korisnika — izbor jezika (svaki na svom jeziku, jezik telefona unapred označen).
+   Samo jednom, kad privatnost još nije prihvaćena (novi telefon ili „Obriši sve“); drugi jezik → ponovo učitavanje na njemu. */
+const LG_KEY = 'galerija:langOk';
+function lgBoot(next){
+  let seen = false; try{ seen = !!localStorage.getItem(LG_KEY); }catch(e){}
+  if(seen || pvAccepted()){ next(); return; }
+  let pick = appLang();
+  const ov = document.createElement('div');
+  ov.id = 'lgOv'; ov.className = 'ob-ov';
+  ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+  const tx = (k)=>((I18N[pick] && I18N[pick][k]) || t(k));
+  ov.innerHTML = '<div class="ob-track"><section class="ob-sl ob-w"><div class="ob-hero">' + OB_GIL + PV_MARK +
+    '<h1 class="ob-name">Life Archive</h1><p class="ob-cmp" id="lgTitle"></p><div class="ob-rule"></div></div>' +
+    '<div class="ob-body"><ul class="lg-list">' + APP_LANGS.map(id=>'<li><button type="button" class="lg-opt" data-l="' + id + '" lang="' + id + '"><span>' +
+      LANG_NAMES[id] + '</span><span class="lg-ck"></span></button></li>').join('') + '</ul></div>' +
+    '<div class="ob-act"><button type="button" class="ob-add" id="lgOk"></button></div></section></div>';
+  document.body.appendChild(ov);
+  document.body.classList.add('intro-on');
+  const paint = ()=>{
+    ov.querySelectorAll('.lg-opt').forEach(b=>{ const on = b.dataset.l === pick; b.classList.toggle('on', on); b.querySelector('.lg-ck').textContent = on ? '✓' : ''; });
+    ov.querySelector('#lgTitle').textContent = tx('lgTitle');
+    ov.querySelector('#lgOk').textContent = tx('lgNext');
+  };
+  paint();
+  ov.querySelectorAll('.lg-opt').forEach(b=>b.onclick = ()=>{ pick = b.dataset.l; paint(); });
+  let done = false;
+  const onBack = ()=>{ if(!done) pushBack(onBack); };
+  pushBack(onBack);
+  ov.querySelector('#lgOk').onclick = ()=>{
+    done = true;
+    try{ localStorage.setItem(LG_KEY, '1'); }catch(e){}
+    if(pick !== appLang()){ try{ localStorage.setItem('galerija:lang', pick); }catch(e){} location.reload(); return; }
+    requestCloseThen(()=>{ ov.remove(); document.body.classList.remove('intro-on'); next(); });
+  };
+}
 function pvBoot(next){
   if(pvAccepted()){ next(); return; }
   const li = (ic, k)=>'<li class="pv-li"><span class="ob-ic">' + ic + '</span><span>' + escapeHtml(t(k)) + '</span></li>';
