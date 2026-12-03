@@ -2783,6 +2783,25 @@ body.intro-on{ overflow:hidden; }
 .ob-track::-webkit-scrollbar{ display:none; }
 .ob-sl{ position:relative; flex:0 0 100%; height:100%; box-sizing:border-box; scroll-snap-align:center; scroll-snap-stop:always; overflow:hidden; display:flex; flex-direction:column; background:#F3EADB; }
 .ob-ov button{ font-family:inherit; cursor:pointer; }
+/* v373: Pronađi duplikate */
+.dpf-none{ padding:28px 8px; text-align:center; color:var(--ink-dim); font-size:16px; }
+.dpf-g{ margin:0 0 12px; padding:12px; border-radius:16px; background:var(--surface); border:1px solid var(--line); }
+.dpf-gh{ font-weight:700; font-size:15px; color:var(--accent); }
+.dpf-gs{ font-size:12.5px; color:var(--ink-dim); margin:2px 0 10px; }
+.dpf-row{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
+.dpf-c{ display:flex; flex-direction:column; align-items:stretch; text-align:left; gap:2px; padding:6px; border-radius:12px; border:2px solid var(--line); background:none; color:inherit; font:inherit;
+  -webkit-touch-callout:none; user-select:none; }
+.dpf-c.k{ border-color:#5fae63; background:rgba(95,174,99,.1); }
+.dpf-c.d{ border-color:#c96a6a; background:rgba(201,106,106,.1); }
+.dpf-ph{ display:block; height:92px; border-radius:8px; overflow:hidden; background:var(--line); }
+.dpf-ph img{ width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; }
+.dpf-st{ font-weight:700; font-size:13.5px; margin:5px 2px 1px; }
+.dpf-c.k .dpf-st{ color:#4f9e54; } .dpf-c.d .dpf-st{ color:#c25b5b; }
+.dpf-in{ font-size:12px; color:var(--ink-dim); margin:0 2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.dpf-go{ width:100%; min-height:52px; margin:8px 0 18px; border:0; border-radius:14px; background:var(--accent); color:var(--on-accent); font-size:16px; font-weight:700; }
+.dpf-go:disabled{ opacity:.45; }
+.dpf-pv{ position:fixed; inset:0; z-index:95; background:rgba(0,0,0,.92); display:flex; align-items:center; justify-content:center; }
+.dpf-pv img{ max-width:100%; max-height:100%; object-fit:contain; }
 /* v372 (Zoran 3.12.): izbor jezika na prvom pokretanju */
 .lg-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:clamp(5px, 1vh, 8px); overflow:auto; }
 .lg-opt{ width:100%; min-height:clamp(42px, 6vh, 50px); display:flex; align-items:center; justify-content:space-between; padding:0 16px; border:1.5px solid rgba(27,36,51,.12);
@@ -4577,6 +4596,7 @@ const I18N = {
       ['Prečica na početnom ekranu', 'Označi jednu stavku (dugi pritisak), pa „Prečica“ u donjem redu (preimenovanje je sada u „Više“ i olovkom u pregledu). U aplikaciji, Life Archive odmah pravi pravu prečicu sa sličicom i nazivom stavke; dodir na nju otvara stavku u njenom albumu (kad je Life Archive zaključana, posle otključavanja). Ako telefon ne doda prečicu (Xiaomi traži dozvolu), Life Archive to kaže, a dugme „Otvori dozvole“ vodi u podešavanja Life Archive. Ako je stavka obrisana, Life Archive to kaže. Kad je Life Archive zaključana, prečica sa početnog ekrana ipak odmah otvara svoju stavku, bez PIN-a: možeš da je gledaš i pošalješ, ali ne i da pređeš na druge stavke, menjaš ili brišeš; „Otključaj“ vodi u celu Life Archive, a korak nazad zatvara aplikaciju. Dugi pritisak na ikonicu Life Archive pokazuje poslednje otvorene stavke; one se, kad je Life Archive zaključana, otvaraju tek posle otključavanja. U Chrome-u se stavka otvara u Chrome-u, a iz Chrome menija biraš „Dodaj na početni ekran“. Prečica dokumenta od više stranica lista sve stranice.'],
       ['Vidžet na početnom ekranu', 'U Android aplikaciji, Life Archive ima vidžet za početni ekran telefona. Postavljaš ga kao i ostale vidžete: dug pritisak na prazno mesto ekrana → Vidžeti → Life Archive. Podrazumevano je veličine ikonice: znak Life Archive i broj podsetnika koji traže pažnju (isti broj kao na zvoncetu; crven ako je neki datum prošao). Dugim pritiskom na vidžet i povlačenjem ivica ga povećavaš: tada pokazuje tri najbliža podsetnika, a još veći i do 4 izabrana dokumenta.', 'Dokument staviš na vidžet ovako: označi ga u albumu, pa Prečica → Na vidžetu. Dodir na vidžet otvara prozor preko celog ekrana sa izabranim podsetnicima i dokumentima — samo za gledanje, i bez PIN-a kad je Life Archive zaključana (zaključan telefon je zaštita); dodir na dokument ga otvara. Menja se u Life Archive: „Uredi ›“ gore desno (PIN ako je zaključana) otvara ekran tog vidžeta. Dodir na ime u naslovu ga menja (pa Sačuvaj). Možeš postaviti i više vidžeta — svaki ima svoje ime, podsetnike i dokumente; kod Prečice tada biraš na koji vidžet ide dokument. Tu biraš koji podsetnici su na vidžetu: Svi, Izabrani (kvačica pored svakog) ili Nijedan (tada samo dokumenti, bez broja); ✕ skida dokument sa vidžeta (uz potvrdu; dokument ostaje u Life Archive), a „Dodaj dokument“ dodaje nov.'],
       ['Zaključavanje', 'Samo u Android aplikaciji: Podešavanja → Zaključavanje. Biraš „Bez zaključavanja“, „PIN (4 cifre)“ ili „Šablon“, a uz to i biometriju (otisak prsta). Life Archive se zaključava pri svakom pokretanju i kad se ugasi ekran telefona; može i kad si u drugoj aplikaciji duže od zadatog vremena.', 'Na svaka 3 dana Life Archive traži PIN (ili šablon) i kad je biometrija uključena, da ga ne zaboraviš. Ako zaboraviš PIN, otključaj šablonom Life Archive (i obrnuto) ili otiskom prsta, odnosno PIN-om telefona, pa postavi nov.'],
+      ['Pronađi duplikate', 'Podešavanja → Pronađi duplikate traži dva slučaja: potpuno isti fajl (pod drugim imenom ili u drugom albumu) i istu sliku u drugoj veličini ili kvalitetu. Radi na telefonu, bez interneta i bez AI.', 'Za svaku grupu Life Archive predloži šta da ostane (zeleno) i šta u korpu (crveno); dodir menja izbor, a dugi dodir uvećava sliku. Ništa se ne briše samo — tek dugme dole premešta označeno u korpu, odakle se može vratiti.', 'Izmene napravljene u Označi ili Okreni i iseci se ne nude kao duplikat — namerno su napravljene.'],
       ['Korpa', 'Svako brisanje prvo traži potvrdu. Obrisano ide u korpu (Podešavanja → Korpa) i tamo čeka zadati broj dana, a zatim se trajno briše.', 'Kad obrišeš album, njegove slike i dokumenti (i iz podalbuma) idu u korpu kao jedan obrisan album. Iz korpe ga vraćaš celog ili stavku po stavku.', 'U korpi je gore red ikonica: Pretraži (delovi reči, ćirilica i latinica), Sortiraj (po datumu brisanja ili po abecedi), Izaberi sve, Isprazni i Dana (koliko dana korpa čuva obrisano). Ispod su Sve · Slike · Dokumenti.', 'Obrisani albumi su kartice na vrhu: „Vrati album“ vraća ceo album sa podalbumima i svim stavkama; dodir na karticu otvara album, gde možeš izabrati samo neke stavke i vratiti ih ili trajno obrisati.', 'Dodir na sličicu stavke je izbor (kvačica), a dodir na naziv otvara podatke: odakle je obrisana, gde će se vratiti, kada je dodata i obrisana, vrsta, od čega je nastala i rok važenja. Ako album više ne postoji, Life Archive ga pri vraćanju napravi ponovo sa istim imenom.'],
       ['Kvalitet fotografija', 'Podešavanja → Kvalitet fotografija. „Originalni kvalitet“ (podrazumevano) čuva fotografiju tačno onakvu kakva je, u punoj rezoluciji. „Ušteda prostora“ smanjuje fotografije veće od 16 MP na 16 MP i sažima ih, pa zauzimaju mnogo manje mesta, a razlika se na telefonu skoro ne vidi.', 'Izbor važi za fotografije koje dodaš od tada; već dodate ostaju kakve jesu. Video se uvek čuva u originalu. Stranice dokumenata (skener, dokument od više stranica) se i dalje smanjuju, da budu lake i čitljive.'],
       ['Rezervna kopija', 'Podešavanja → Rezervna kopija pravi jedan ZIP fajl sa svim dokumentima i albumima. Čuvaj ga van telefona, npr. na Google Drive-u.', 'Pri vraćanju biraš „Dodaj postojećim“ (samo ono što nedostaje, bez duplikata) ili „Zameni sve“. Oštećen fajl iz kopije se nikad ne uvozi, a kod „Zameni sve“ ništa se ne briše dok kopija nije uspešno vraćena. Traka na vrhu te podseti kad prođe zadati broj dana od poslednje kopije.', 'Fascikla za kopiju: izaberi je jednom, pa izvoz ide pravo u nju, bez pitanja; čuvaju se poslednje 3 kopije, starije se same brišu. Bez fascikle telefon (ili Chrome) pita gde da sačuva. Ako fascikla više nije dostupna, telefon pita, pa kopija ne propada.'],
@@ -5399,6 +5419,7 @@ const I18N = {
       ['Home screen shortcut', 'Select one item (long-press), then “Shortcut” in the bottom row (renaming is now in “More” and with the pencil in the viewer). In the app, Life Archive creates a real shortcut with the item’s thumbnail and name right away; tapping it opens the item in its album (when Life Archive is locked, after unlocking). If the phone does not add the shortcut (Xiaomi requires permission), Life Archive says so, and “Open permissions” leads to Life Archive’s settings. If the item was deleted, Life Archive says so. When Life Archive is locked, a home screen shortcut still opens its item right away, without the PIN: you can view and send it, but not move to other items, edit or delete; “Unlock” leads into the whole Life Archive, and the back step closes the app. Long-pressing the Life Archive icon shows recently opened items; when Life Archive is locked, they open only after unlocking. In Chrome the item opens in Chrome; choose “Add to home screen” from the Chrome menu. The shortcut of a multi-page document shows all pages.'],
       ['Home screen widget', 'In the Android app, Life Archive has a widget for the phone’s home screen. Place it like any other widget: long-press an empty spot → Widgets → Life Archive. By default it is the size of an icon: the Life Archive sign and the number of reminders that need attention (the same number as on the bell; red if a date has passed). Long-press the widget and drag its edges to make it bigger: then it shows the three nearest reminders, and when even bigger, up to 4 chosen documents.', 'To put a document on the widget, select it in its album, then Shortcut → On the widget. Tapping the widget opens a full-screen window with the chosen reminders and documents — for viewing only, and without the PIN when Life Archive is locked (a locked phone is the protection); tapping a document opens it. Changes are made in Life Archive: “Edit ›” at the top right (PIN if locked) opens that widget’s screen. Tap the name in the title to change it (then Save). You can place several widgets — each has its own name, reminders and documents; with Shortcut you then choose which widget a document goes to. There you choose which reminders are on the widget: All, Chosen (a checkbox next to each) or None (then only documents, without a number); ✕ removes a document from the widget (after confirming; it stays in Life Archive), and “Add a document” adds one.'],
       ['App lock', 'Only in the Android app: Settings → App lock. Choose “No lock”, “PIN (4 digits)” or “Pattern”, plus biometrics (fingerprint) if you like. Life Archive locks every time it starts and when the phone screen turns off; it can also lock when you are in another app for longer than the set time.', 'Every 3 days Life Archive asks for the PIN (or pattern) even with biometrics on, so you do not forget it. If you forget the PIN, unlock with the Life Archive pattern (or the other way round) or with the phone fingerprint or PIN, then set a new one.'],
+      ['Find duplicates', 'Settings → Find duplicates looks for two cases: an identical file (under another name or in another album) and the same image in another size or quality. It works on the phone, without internet and without AI.', 'For each group Life Archive suggests what stays (green) and what goes to the trash (red); tap changes the choice and a long press enlarges the image. Nothing is deleted on its own — only the button at the bottom moves the marked items to the trash, where they can be restored.', 'Edits made with Markup or Rotate & crop are not offered as duplicates — they were made on purpose.'],
       ['Trash', 'Every deletion asks for confirmation first. Deleted items go to the trash (Settings → Trash) and wait there for the set number of days, then they are deleted for good.', 'When you delete an album, its images and documents (also from sub-albums) go to the trash as one deleted album. From the trash you restore it whole or item by item.', 'At the top of the trash is a row of icons: Search (parts of words, Cyrillic and Latin), Sort (by deletion date or by name), Select all, Empty and Days (how many days the trash keeps deleted items). Below are All · Images · Documents.', 'Deleted albums are cards at the top: “Restore album” brings back the whole album with its sub-albums and all items; tapping the card opens the album, where you can select only some items and restore them or delete them for good.', 'Tapping an item thumbnail selects it (check mark), and tapping its name opens its details: where it was deleted from, where it will return, when it was added and deleted, type, what it was made from and validity date. If the album no longer exists, Life Archive creates it again with the same name when restoring.'],
       ['Photo quality', 'Settings → Photo quality. “Original quality” (the default) keeps each photo exactly as it is, at full resolution. “Storage saver” reduces photos larger than 16 MP to 16 MP and compresses them, so they take much less space, and on a phone the difference is hard to see.', 'The choice applies to photos you add from then on; photos already added stay as they are. Videos are always kept in original quality. Document pages (scanner, multi-page document) are still reduced, so they stay light and readable.'],
       ['Backup', 'Settings → Backup makes one ZIP file with all documents and albums. Keep it off the phone, for example on Google Drive.', 'When restoring, choose “Add to existing” (only what is missing, no duplicates) or “Replace all”. A damaged file is never imported, and with “Replace all” nothing is deleted until the backup is restored successfully. A bar at the top reminds you when the set number of days has passed since the last backup.', 'Backup folder: choose it once, and the export goes straight into it without asking; the last 3 backups are kept and older ones are deleted automatically. Without a folder the phone (or Chrome) asks where to save. If the folder is no longer available, the phone asks, so the backup is never lost.'],
@@ -5635,6 +5656,7 @@ Object.assign(I18N.sr, {
   copiedTo: 'Kopirano u „{name}“.', bkSaved: 'Rezervna kopija sačuvana.', bkDirFallback: 'Fascikla nije dostupna — kopija sačuvana preuzimanjem.',
   inTrashImg: 'Ova slika je u korpi (Podešavanja → korpa).', bkDirOffWeb: 'Rezervna kopija ide ponovo preko preuzimanja.', restoredAlbum: 'Vraćeni album', itemDefault: 'Stavka',
   addedPart: 'Sačuvano {a} od {b}. Ostali nisu sačuvani.', rcvPart: 'Sačuvano {a} od {b}. Ostali nisu sačuvani — Life Archive će ih pokušati ponovo.',
+  dpfTile:'Pronađi duplikate', dpfTileSub:'Iste slike i fajlovi · ništa se ne briše samo', dpfScan:'Tražim duplikate… {n} / {m}', dpfNone:'Nema duplikata.', dpfSum:'Grupa: {g} · predloženo za korpu: {n} ({mb})', dpfX:'Potpuno isti fajl', dpfXSub:'Sigurno isti sadržaj, drugo ime ili album', dpfS:'Ista slika, druga veličina', dpfSSub:'Verovatno ista — pogledaj pre brisanja', dpfKeep:'✓ Zadrži', dpfDel:'🗑 U korpu', dpfHint:'Dodir menja Zadrži / U korpu · dugi dodir uvećava sliku', dpfGo:'Premesti označene u korpu ({n})', dpfDone:'Premešteno u korpu: {n}.', dpfOne:'Bar jedna stavka iz grupe ostaje.',
   trTile: 'Korpa', langTile: 'Jezik · language', langHint: 'Promena se vidi odmah. Pri prvom pokretanju Life Archive pita za jezik; jezik telefona je već označen.',
   setTitle: 'Podešavanja', backAria: 'Nazad', cfOkDef: 'U redu', cfCancel: 'Otkaži',
   themeTile: 'Tema', themeHint: 'Promena se vidi odmah. Izbor se pamti i čuva u rezervnoj kopiji.',
@@ -5668,6 +5690,7 @@ Object.assign(I18N.en, {
   copiedTo: 'Copied to “{name}”.', bkSaved: 'Backup saved.', bkDirFallback: 'Folder not available — backup saved as a download.',
   inTrashImg: 'This image is in the trash (Settings → trash).', bkDirOffWeb: 'The backup is saved as a download again.', restoredAlbum: 'Restored album', itemDefault: 'Item',
   addedPart: 'Saved {a} of {b}. The rest were not saved.', rcvPart: 'Saved {a} of {b}. The rest were not saved — Life Archive will try them again.',
+  dpfTile:'Find duplicates', dpfTileSub:'Identical images and files · nothing is deleted on its own', dpfScan:'Looking for duplicates… {n} / {m}', dpfNone:'No duplicates.', dpfSum:'Groups: {g} · suggested for the trash: {n} ({mb})', dpfX:'Identical file', dpfXSub:'Surely the same content, different name or album', dpfS:'Same image, different size', dpfSSub:'Probably the same — take a look before deleting', dpfKeep:'✓ Keep', dpfDel:'🗑 To trash', dpfHint:'Tap switches Keep / To trash · long press enlarges the image', dpfGo:'Move marked to trash ({n})', dpfDone:'Moved to trash: {n}.', dpfOne:'At least one item of the group stays.',
   trTile: 'Trash', langTile: 'Language', langHint: 'The change is visible right away. On first start Life Archive asks for your language, with your phone’s language already selected.',
   setTitle: 'Settings', backAria: 'Back', cfOkDef: 'OK', cfCancel: 'Cancel',
   themeTile: 'Theme', themeHint: 'The change is visible right away. Your choice is remembered and saved in the backup.',
@@ -6851,6 +6874,12 @@ I18N.de = {
 "Alle 3 Tage fragt Life Archive auch bei eingeschalteter Biometrie nach der PIN (oder dem Muster), damit du sie nicht vergisst. Wenn du die PIN vergisst, entsperre mit dem Life Archive-Muster (oder umgekehrt) oder mit Fingerabdruck oder PIN des Telefons und lege dann eine neue fest."
 ],
 [
+"Duplikate finden",
+"Einstellungen → Duplikate finden sucht zwei Fälle: eine identische Datei (unter anderem Namen oder in einem anderen Album) und dasselbe Bild in anderer Größe oder Qualität. Es läuft auf dem Telefon, ohne Internet und ohne KI.",
+"Für jede Gruppe schlägt Life Archive vor, was bleibt (grün) und was in den Papierkorb kommt (rot); Tippen ändert die Auswahl, langes Drücken vergrößert das Bild. Nichts wird von selbst gelöscht – erst die Schaltfläche unten verschiebt das Markierte in den Papierkorb, aus dem es wiederhergestellt werden kann.",
+"Bearbeitungen aus Markieren oder Drehen und zuschneiden werden nicht als Duplikat angeboten – sie wurden absichtlich erstellt."
+],
+[
 "Papierkorb",
 "Jedes Löschen fragt zuerst nach einer Bestätigung. Gelöschte Elemente kommen in den Papierkorb (Einstellungen → Papierkorb) und warten dort die eingestellte Anzahl Tage, dann werden sie endgültig gelöscht.",
 "Wenn du ein Album löschst, kommen seine Bilder und Dokumente (auch aus Unteralben) als ein gelöschtes Album in den Papierkorb. Aus dem Papierkorb stellst du es ganz oder Element für Element wieder her.",
@@ -7232,6 +7261,21 @@ I18N.de = {
 "itemDefault": "Element",
 "addedPart": "{a} von {b} gespeichert. Der Rest wurde nicht gespeichert.",
 "rcvPart": "{a} von {b} gespeichert. Der Rest wurde nicht gespeichert – Life Archive versucht es erneut.",
+"dpfTile": "Duplikate finden",
+"dpfTileSub": "Gleiche Bilder und Dateien · nichts wird von selbst gelöscht",
+"dpfScan": "Suche Duplikate… {n} / {m}",
+"dpfNone": "Keine Duplikate.",
+"dpfSum": "Gruppen: {g} · für den Papierkorb vorgeschlagen: {n} ({mb})",
+"dpfX": "Identische Datei",
+"dpfXSub": "Sicher gleicher Inhalt, anderer Name oder anderes Album",
+"dpfS": "Gleiches Bild, andere Größe",
+"dpfSSub": "Wahrscheinlich gleich – vor dem Löschen ansehen",
+"dpfKeep": "✓ Behalten",
+"dpfDel": "🗑 In den Papierkorb",
+"dpfHint": "Tippen wechselt Behalten / Papierkorb · langes Drücken vergrößert das Bild",
+"dpfGo": "Markierte in den Papierkorb ({n})",
+"dpfDone": "In den Papierkorb verschoben: {n}.",
+"dpfOne": "Mindestens ein Element der Gruppe bleibt.",
 "trTile": "Papierkorb",
 "langTile": "Sprache",
 "langHint": "Die Änderung ist sofort sichtbar. Beim ersten Start fragt Life Archive nach deiner Sprache; die Sprache deines Telefons ist schon ausgewählt.",
@@ -8576,6 +8620,12 @@ I18N.es = {
 "Cada 3 días Life Archive pide el PIN (o el patrón) aunque la biometría esté activada, para que no lo olvides. Si olvidas el PIN, desbloquea con el patrón de Life Archive (o al revés) o con la huella o el PIN del teléfono, y luego establece uno nuevo."
 ],
 [
+"Buscar duplicados",
+"Ajustes → Buscar duplicados busca dos casos: un archivo idéntico (con otro nombre o en otro álbum) y la misma imagen en otro tamaño o calidad. Funciona en el teléfono, sin internet y sin IA.",
+"Para cada grupo Life Archive propone qué se queda (verde) y qué va a la papelera (rojo); un toque cambia la elección y una pulsación larga amplía la imagen. Nada se borra solo: solo el botón de abajo mueve lo marcado a la papelera, desde donde se puede restaurar.",
+"Las ediciones hechas con Marcar o Girar y recortar no se ofrecen como duplicados: se hicieron a propósito."
+],
+[
 "Papelera",
 "Cada eliminación pide confirmación primero. Los elementos eliminados van a la papelera (Ajustes → Papelera) y esperan allí el número de días establecido; después se eliminan definitivamente.",
 "Cuando eliminas un álbum, sus imágenes y documentos (también de los subálbumes) van a la papelera como un álbum eliminado. Desde la papelera lo restauras entero o elemento a elemento.",
@@ -8957,6 +9007,21 @@ I18N.es = {
 "itemDefault": "Elemento",
 "addedPart": "Guardados {a} de {b}. El resto no se guardó.",
 "rcvPart": "Guardados {a} de {b}. El resto no se guardó: Life Archive volverá a intentarlo.",
+"dpfTile": "Buscar duplicados",
+"dpfTileSub": "Imágenes y archivos idénticos · nada se borra solo",
+"dpfScan": "Buscando duplicados… {n} / {m}",
+"dpfNone": "No hay duplicados.",
+"dpfSum": "Grupos: {g} · propuestos para la papelera: {n} ({mb})",
+"dpfX": "Archivo idéntico",
+"dpfXSub": "Seguro el mismo contenido, otro nombre u otro álbum",
+"dpfS": "Misma imagen, otro tamaño",
+"dpfSSub": "Probablemente la misma: mírala antes de borrar",
+"dpfKeep": "✓ Conservar",
+"dpfDel": "🗑 A la papelera",
+"dpfHint": "Toca para cambiar Conservar / Papelera · mantén pulsado para ampliar",
+"dpfGo": "Mover marcados a la papelera ({n})",
+"dpfDone": "Movido a la papelera: {n}.",
+"dpfOne": "Al menos un elemento del grupo se queda.",
 "trTile": "Papelera",
 "langTile": "Idioma",
 "langHint": "El cambio se ve enseguida. Al iniciar por primera vez, Life Archive te pregunta el idioma; el de tu teléfono ya está marcado.",
@@ -10301,6 +10366,12 @@ I18N.fr = {
 "Tous les 3 jours, Life Archive demande le PIN (ou le schéma) même si la biométrie est activée, pour que tu ne l’oublies pas. Si tu oublies le PIN, déverrouille avec le schéma de Life Archive (ou l’inverse) ou avec l’empreinte ou le PIN du téléphone, puis définis-en un nouveau."
 ],
 [
+"Trouver les doublons",
+"Réglages → Trouver les doublons cherche deux cas : un fichier identique (sous un autre nom ou dans un autre album) et la même image dans une autre taille ou qualité. Cela fonctionne sur le téléphone, sans internet et sans IA.",
+"Pour chaque groupe, Life Archive propose ce qui reste (vert) et ce qui va à la corbeille (rouge) ; un toucher change le choix et un appui long agrandit l’image. Rien n’est supprimé tout seul — seul le bouton du bas met les éléments marqués à la corbeille, d’où ils peuvent être restaurés.",
+"Les modifications faites avec Annoter ou Pivoter et recadrer ne sont pas proposées comme doublons — elles ont été faites exprès."
+],
+[
 "Corbeille",
 "Chaque suppression demande d’abord une confirmation. Les éléments supprimés vont dans la corbeille (Réglages → Corbeille) et y attendent le nombre de jours choisi ; ensuite, ils sont supprimés définitivement.",
 "Quand tu supprimes un album, ses images et documents (y compris ceux des sous-albums) vont dans la corbeille comme un album supprimé. Depuis la corbeille, tu le restaures en entier ou élément par élément.",
@@ -10682,6 +10753,21 @@ I18N.fr = {
 "itemDefault": "Élément",
 "addedPart": "{a} sur {b} enregistrés. Le reste n’a pas été enregistré.",
 "rcvPart": "{a} sur {b} enregistrés. Le reste n’a pas été enregistré : Life Archive réessaiera.",
+"dpfTile": "Trouver les doublons",
+"dpfTileSub": "Images et fichiers identiques · rien n’est supprimé tout seul",
+"dpfScan": "Recherche des doublons… {n} / {m}",
+"dpfNone": "Aucun doublon.",
+"dpfSum": "Groupes : {g} · proposés pour la corbeille : {n} ({mb})",
+"dpfX": "Fichier identique",
+"dpfXSub": "Contenu sûrement identique, autre nom ou autre album",
+"dpfS": "Même image, autre taille",
+"dpfSSub": "Probablement la même — regarde avant de supprimer",
+"dpfKeep": "✓ Garder",
+"dpfDel": "🗑 À la corbeille",
+"dpfHint": "Touche pour changer Garder / Corbeille · appui long pour agrandir",
+"dpfGo": "Mettre les éléments marqués à la corbeille ({n})",
+"dpfDone": "Mis à la corbeille : {n}.",
+"dpfOne": "Au moins un élément du groupe reste.",
 "trTile": "Corbeille",
 "langTile": "Langue",
 "langHint": "Le changement est visible tout de suite. Au premier démarrage, Life Archive te demande ta langue ; celle de ton téléphone est déjà cochée.",
@@ -12026,6 +12112,12 @@ I18N.it = {
 "Ogni 3 giorni Life Archive chiede il PIN (o la sequenza) anche se la biometria è attiva, così non lo dimentichi. Se dimentichi il PIN, sblocca con la sequenza di Life Archive (o viceversa) o con l’impronta o il PIN del telefono, poi impostane uno nuovo."
 ],
 [
+"Trova duplicati",
+"Impostazioni → Trova duplicati cerca due casi: un file identico (con un altro nome o in un altro album) e la stessa immagine in un’altra dimensione o qualità. Funziona sul telefono, senza internet e senza IA.",
+"Per ogni gruppo Life Archive propone cosa resta (verde) e cosa va nel cestino (rosso); un tocco cambia la scelta e una pressione lunga ingrandisce l’immagine. Niente viene eliminato da solo: solo il pulsante in basso sposta gli elementi segnati nel cestino, da cui si possono ripristinare.",
+"Le modifiche fatte con Annota o Ruota e ritaglia non vengono proposte come duplicati: sono state fatte apposta."
+],
+[
 "Cestino",
 "Ogni eliminazione chiede prima una conferma. Gli elementi eliminati vanno nel cestino (Impostazioni → Cestino) e lì aspettano il numero di giorni impostato; poi vengono eliminati definitivamente.",
 "Quando elimini un album, le sue immagini e i suoi documenti (anche dei sottoalbum) vanno nel cestino come un album eliminato. Dal cestino lo ripristini tutto o elemento per elemento.",
@@ -12407,6 +12499,21 @@ I18N.it = {
 "itemDefault": "Elemento",
 "addedPart": "Salvati {a} su {b}. Il resto non è stato salvato.",
 "rcvPart": "Salvati {a} su {b}. Il resto non è stato salvato: Life Archive riproverà.",
+"dpfTile": "Trova duplicati",
+"dpfTileSub": "Immagini e file identici · niente viene eliminato da solo",
+"dpfScan": "Cerco duplicati… {n} / {m}",
+"dpfNone": "Nessun duplicato.",
+"dpfSum": "Gruppi: {g} · proposti per il cestino: {n} ({mb})",
+"dpfX": "File identico",
+"dpfXSub": "Sicuramente lo stesso contenuto, altro nome o album",
+"dpfS": "Stessa immagine, altra dimensione",
+"dpfSSub": "Probabilmente la stessa: guardala prima di eliminare",
+"dpfKeep": "✓ Tieni",
+"dpfDel": "🗑 Nel cestino",
+"dpfHint": "Tocca per cambiare Tieni / Cestino · tieni premuto per ingrandire",
+"dpfGo": "Sposta i selezionati nel cestino ({n})",
+"dpfDone": "Spostati nel cestino: {n}.",
+"dpfOne": "Almeno un elemento del gruppo resta.",
 "trTile": "Cestino",
 "langTile": "Lingua",
 "langHint": "La modifica si vede subito. Al primo avvio Life Archive ti chiede la lingua; quella del telefono è già selezionata.",
@@ -13719,6 +13826,12 @@ I18N.hr = {
 "Svaka 3 dana Life Archive traži PIN (ili uzorak) i kad je biometrija uključena, da ga ne zaboraviš. Ako zaboraviš PIN, otključaj uzorkom Life Archive (i obrnuto) ili otiskom prsta, odnosno PIN-om telefona, pa postavi novi."
 ],
 [
+"Pronađi duplikate",
+"Postavke → Pronađi duplikate traži dva slučaja: potpuno istu datoteku (pod drugim nazivom ili u drugom albumu) i istu sliku u drugoj veličini ili kvaliteti. Radi na telefonu, bez interneta i bez AI-ja.",
+"Za svaku grupu Life Archive predloži što ostaje (zeleno) i što ide u koš (crveno); dodir mijenja odabir, a dugi dodir povećava sliku. Ništa se ne briše samo — tek gumb dolje premješta označeno u koš, odakle se može vratiti.",
+"Izmjene napravljene u Označi ili Okreni i obreži ne nude se kao duplikat — namjerno su napravljene."
+],
+[
 "Koš",
 "Svako brisanje prvo traži potvrdu. Izbrisano ide u koš (Postavke → Koš) i ondje čeka zadani broj dana, a zatim se trajno briše.",
 "Kad izbrišeš album, njegove slike i dokumenti (i iz podalbuma) idu u koš kao jedan izbrisani album. Iz koša ga vraćaš cijelog ili stavku po stavku.",
@@ -14132,6 +14245,21 @@ I18N.hr = {
 "itemDefault": "Stavka",
 "addedPart": "Spremljeno {a} od {b}. Ostali nisu spremljeni.",
 "rcvPart": "Spremljeno {a} od {b}. Ostali nisu spremljeni — Life Archive će ih pokušati ponovno.",
+"dpfTile": "Pronađi duplikate",
+"dpfTileSub": "Iste slike i datoteke · ništa se ne briše samo",
+"dpfScan": "Tražim duplikate… {n} / {m}",
+"dpfNone": "Nema duplikata.",
+"dpfSum": "Grupa: {g} · predloženo za koš: {n} ({mb})",
+"dpfX": "Potpuno ista datoteka",
+"dpfXSub": "Sigurno isti sadržaj, drugi naziv ili album",
+"dpfS": "Ista slika, druga veličina",
+"dpfSSub": "Vjerojatno ista — pogledaj prije brisanja",
+"dpfKeep": "✓ Zadrži",
+"dpfDel": "🗑 U koš",
+"dpfHint": "Dodir mijenja Zadrži / U koš · dugi dodir povećava sliku",
+"dpfGo": "Premjesti označene u koš ({n})",
+"dpfDone": "Premješteno u koš: {n}.",
+"dpfOne": "Barem jedna stavka iz grupe ostaje.",
 "trTile": "Koš",
 "langTile": "Jezik · language",
 "langHint": "Promjena se vidi odmah. Pri prvom pokretanju Life Archive pita za jezik; jezik telefona već je označen.",
@@ -21046,7 +21174,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 372;
+const APP_VERSION = 373;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -21190,6 +21318,146 @@ function settingsTile(icon, title, sub, onclick, extraClass){
     '<span class="tile-text"><span class="tile-title">'+escapeHtml(title)+'</span>'+(sub?'<span class="tile-sub">'+escapeHtml(sub)+'</span>':'')+'</span>'+
     '<span class="tile-chev">›</span></button>';
 }
+/* ===== v373 (Zoran 3.12.): PRONAĐI DUPLIKATE — na telefonu, bez interneta i AI; ništa se ne briše samo, brisanje = korpa.
+   (1) potpuno isti fajl: iste veličine strana → SHA-256 sadržaja (pun fajl se čita samo kod iste veličine);
+   (2) ista slika druge veličine/kvaliteta: otisak izgleda (dHash 9×8 sa sličice) + sličan odnos stranica; izmena iz iste stavke (Označi,
+   Okreni i iseci) se NE nudi — namerno napravljena. Predlog šta ostaje: (1) u albumu i sa pravim imenom, starija; (2) veća rezolucija. */
+let _dpf = null;   /* {req, groups:[{kind:'x'|'s', list:[{it, keep}]}]} */
+function dpfHex(buf){ return Array.from(new Uint8Array(buf), b=>b.toString(16).padStart(2, '0')).join(''); }
+/* otisak izgleda: dHash 17×16 (256 bita) + prosečna boja — ravne slike sa istim rasporedom (natpis na boji, prazna strana) ne smeju ispasti iste */
+async function dpfDHash(it){
+  const p = (it.pages || [])[0];
+  if(!p || !p.thumb) return null;
+  const tb = await Skladiste.slicica(p.file).catch(()=>null);
+  if(!tb) return null;
+  let bm = null;
+  try{ bm = await createImageBitmap(tb); }catch(e){ return null; }
+  const W = 17, H = 16, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d', {willReadFrequently:true}); x.drawImage(bm, 0, 0, W, H); try{ bm.close(); }catch(e){}
+  const d = x.getImageData(0, 0, W, H).data, g = [], col = [0, 0, 0];
+  for(let i = 0; i < W * H; i++){ g.push(d[i * 4] * 299 + d[i * 4 + 1] * 587 + d[i * 4 + 2] * 114); col[0] += d[i * 4]; col[1] += d[i * 4 + 1]; col[2] += d[i * 4 + 2]; }
+  const bits = [];
+  for(let r = 0; r < H; r++) for(let k = 0; k < W - 1; k++) bits.push(g[r * W + k] > g[r * W + k + 1] ? 1 : 0);
+  /* potvrda: siva slika 32×32, normalizovana (Pearson) — razlikuje dva papira istog rasporeda (beli obrasci) */
+  const S = 32; c.width = S; c.height = S;
+  const y = c.getContext('2d', {willReadFrequently:true}); y.drawImage(await createImageBitmap(tb), 0, 0, S, S);
+  const e = y.getImageData(0, 0, S, S).data, v = new Float32Array(S * S); let m = 0;
+  for(let i = 0; i < S * S; i++){ v[i] = e[i * 4] * .299 + e[i * 4 + 1] * .587 + e[i * 4 + 2] * .114; m += v[i]; }
+  m /= S * S; let q = 0; for(let i = 0; i < S * S; i++){ v[i] -= m; q += v[i] * v[i]; }
+  q = Math.sqrt(q) || 1; for(let i = 0; i < S * S; i++) v[i] /= q;
+  return {bits, col:col.map(v=>v / (W * H)), v};
+}
+function dpfCorr(a, b){ let n = 0; for(let i = 0; i < a.length; i++) n += a[i] * b[i]; return n; }
+function dpfDist(a, b){ let n = 0; for(let i = 0; i < a.length; i++) if(a[i] !== b[i]) n++; return n; }
+function dpfColOk(a, b){ return Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2])) <= 18; }
+function dpfRel(a, b){ return a.derivedFrom === b.id || b.derivedFrom === a.id || (a.derivedFrom && a.derivedFrom === b.derivedFrom); }
+function dpfKeepScoreX(it){ return (it.category ? 4 : 0) + (autoNameParts(it.name) ? 0 : 2) - (it.ts || 0) / 1e14; }
+function dpfPx(it){ const p = (it.pages || [])[0] || {}; return (p.w || 0) * (p.h || 0); }
+function dpfSize(it){ return (it.pages || []).reduce((n, p)=>n + (p.size || 0), 0); }
+async function dpfScan(prog){
+  const live = items.filter(it=>!it.deletedAt && (it.pages || []).length && dpfSize(it) > 0);
+  const groups = [], inX = new Set();
+  /* (1) potpuno isti fajl */
+  const bySz = new Map();
+  live.forEach(it=>{ const k = it.type + '|' + it.pages.map(p=>p.size || 0).join(','); if(!bySz.has(k)) bySz.set(k, []); bySz.get(k).push(it); });
+  const cand = Array.from(bySz.values()).filter(l=>l.length > 1);
+  const total = cand.reduce((n, l)=>n + l.length, 0) + live.filter(i=>i.type === 'image').length;
+  let done = 0;
+  for(const l of cand){
+    const byH = new Map();
+    for(const it of l){
+      let h = '';
+      try{ for(let i = 0; i < it.pages.length; i++){ const b = await getFileBlob(it, i); h += dpfHex(await crypto.subtle.digest('SHA-256', await b.arrayBuffer())); } }
+      catch(e){ h = ''; }
+      done++; prog(done, total);
+      if(!h) continue;
+      if(!byH.has(h)) byH.set(h, []); byH.get(h).push(it);
+    }
+    byH.forEach(g=>{ if(g.length > 1){ const best = g.slice().sort((a, b)=>dpfKeepScoreX(b) - dpfKeepScoreX(a))[0];
+      groups.push({kind:'x', list:g.map(it=>({it, keep:it === best}))}); g.forEach(it=>{ if(it !== best) inX.add(it.id); }); } });   /* zadržana ide i u poređenje izgleda */
+  }
+  /* (2) ista slika, druga veličina */
+  const imgs = [];
+  for(const it of live.filter(i=>i.type === 'image')){
+    done++; if(done % 8 === 0) prog(done, total);
+    if(inX.has(it.id) || it.pages.length !== 1) continue;
+    const p = it.pages[0]; if(!p.w || !p.h) continue;
+    const h = await dpfDHash(it); if(h) imgs.push({it, h, r:p.w / p.h});
+  }
+  const par = imgs.map((_, i)=>i), find = (i)=>{ while(par[i] !== i){ par[i] = par[par[i]]; i = par[i]; } return i; };
+  for(let i = 0; i < imgs.length; i++) for(let j = i + 1; j < imgs.length; j++){
+    const a = imgs[i], b = imgs[j];
+    if(Math.abs(a.r - b.r) / Math.max(a.r, b.r) > 0.03 || dpfRel(a.it, b.it)) continue;
+    if(dpfColOk(a.h.col, b.h.col) && dpfDist(a.h.bits, b.h.bits) <= 24 && dpfCorr(a.h.v, b.h.v) >= 0.96) par[find(i)] = find(j);
+  }
+  const sg = new Map();
+  imgs.forEach((x, i)=>{ const r = find(i); if(!sg.has(r)) sg.set(r, []); sg.get(r).push(x.it); });
+  sg.forEach(g0=>{
+    /* izmena (Označi, Okreni i iseci) ne ide u grupu sa svojim izvorom ni sa drugom izmenom istog izvora — namerno napravljena */
+    const g = g0.filter((it, i)=>!(it.derivedFrom && g0.some((o, j)=>o !== it && (o.id === it.derivedFrom || (j < i && o.derivedFrom === it.derivedFrom)))));
+    if(g.length > 1){ const best = g.slice().sort((a, b)=>(dpfPx(b) - dpfPx(a)) || (dpfSize(b) - dpfSize(a)))[0];
+    groups.push({kind:'s', list:g.map(it=>({it, keep:it === best}))}); } });
+  return groups;
+}
+async function dpfStart(){
+  const req = {}; _dpf = {req, groups:null};
+  const el = document.getElementById('dpfBody'); if(!el) return;
+  el.innerHTML = '<div class="settings-hint" id="dpfProg">' + escapeHtml(t('dpfScan', {n:0, m:'…'})) + '</div>';
+  let groups = [];
+  try{ groups = await dpfScan((n, m)=>{ const e = document.getElementById('dpfProg'); if(e && _dpf && _dpf.req === req) e.textContent = t('dpfScan', {n, m}); }); }
+  catch(e){ console.error(e); logError(t('dpfTile'), String((e && e.message) || e)); }
+  if(!_dpf || _dpf.req !== req) return;
+  _dpf.groups = groups;
+  dpfRender();
+}
+function dpfRender(){
+  const el = document.getElementById('dpfBody'); if(!el || !_dpf || !_dpf.groups) return;
+  const G = _dpf.groups;
+  if(!G.length){ el.innerHTML = '<div class="dpf-none">' + escapeHtml(t('dpfNone')) + '</div>'; return; }
+  const del = G.flatMap(g=>g.list.filter(x=>!x.keep));
+  const mb = fmtFileSize(del.reduce((n, x)=>n + dpfSize(x.it), 0));
+  el.innerHTML = '<div class="settings-hint dpf-sum">' + escapeHtml(t('dpfSum', {g:G.length, n:del.length, mb})) + '</div>' +
+    G.map((g, gi)=>'<div class="dpf-g"><div class="dpf-gh">' + escapeHtml(t(g.kind === 'x' ? 'dpfX' : 'dpfS')) + '</div><div class="dpf-gs">' + escapeHtml(t(g.kind === 'x' ? 'dpfXSub' : 'dpfSSub')) + '</div>' +
+      '<div class="dpf-row">' + g.list.map((x, k)=>{ const p = x.it.pages[0] || {};
+        const info = (g.kind === 's' && p.w ? p.w + '×' + p.h + ' · ' : '') + fmtFileSize(dpfSize(x.it)) + ' · ' + itemDay(x.it);
+        return '<button type="button" class="dpf-c ' + (x.keep ? 'k' : 'd') + '" data-g="' + gi + '" data-k="' + k + '"><span class="dpf-ph"><img alt="" data-f="' + escapeHtml(p.file || '') + '"></span>' +
+          '<span class="dpf-st">' + escapeHtml(t(x.keep ? 'dpfKeep' : 'dpfDel')) + '</span><span class="dpf-in">' + escapeHtml(itemShownName(x.it)) + '</span>' +
+          '<span class="dpf-in">' + escapeHtml(info) + '</span><span class="dpf-in">' + escapeHtml(x.it.category ? catLabel(x.it.category) : t('pathInbox')) + '</span></button>'; }).join('') +
+      '</div></div>').join('') +
+    '<div class="settings-hint">' + escapeHtml(t('dpfHint')) + '</div>' +
+    '<button type="button" class="dpf-go" id="dpfGo"' + (del.length ? '' : ' disabled') + '>' + escapeHtml(t('dpfGo', {n:del.length})) + '</button>';
+  el.querySelectorAll('.dpf-c').forEach(b=>{
+    const g = G[+b.dataset.g], x = g.list[+b.dataset.k];
+    let lp = null, long = false;
+    b.addEventListener('pointerdown', ()=>{ long = false; lp = setTimeout(()=>{ long = true; dpfPreview(x.it); }, 550); });
+    ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev, ()=>clearTimeout(lp)));
+    b.addEventListener('contextmenu', e=>e.preventDefault());
+    b.onclick = ()=>{
+      if(long) return;
+      if(x.keep && g.list.filter(y=>y.keep).length === 1){ toast(t('dpfOne')); return; }
+      x.keep = !x.keep; dpfRender();
+    };
+  });
+  el.querySelectorAll('img[data-f]').forEach(async im=>{ const it = G.flatMap(g=>g.list).map(x=>x.it).find(i=>(i.pages[0] || {}).file === im.dataset.f);
+    if(it){ const u = await pageThumbUrl(it, 0).catch(()=>''); if(u) im.src = u; } });
+  const go = document.getElementById('dpfGo');
+  if(go) go.onclick = ()=>{
+    const list = G.flatMap(g=>g.list.filter(x=>!x.keep).map(x=>x.it));
+    if(!list.length) return;
+    moveToTrash(list);
+    render();
+    toast(t('dpfDone', {n:list.length}));
+    _dpf.groups = G.map(g=>({kind:g.kind, list:g.list.filter(x=>x.keep)})).filter(g=>g.list.length > 1);
+    dpfRender();
+  };
+}
+async function dpfPreview(it){
+  const ov = document.createElement('div'); ov.className = 'dpf-pv';
+  ov.innerHTML = '<img alt="">'; document.body.appendChild(ov);
+  let done = false; const close = ()=>{ if(done) return; done = true; ov.remove(); };
+  pushBack(close); ov.onclick = ()=>requestClose();
+  try{ const u = it.type === 'image' ? await fullUrlFor(it, 0) : await pageThumbUrl(it, 0); if(u) ov.querySelector('img').src = u; }catch(e){ console.error(e); }
+}
 function renderSettingsTiles(){
   /* v183 (Zoran): jezik · uputstvo · tema · podsetnik · rezervna kopija · AI obrada · korpa · obriši sve */
   settingsPanel.innerHTML = settingsHeader(t('setTitle'))+
@@ -21205,6 +21473,7 @@ function renderSettingsTiles(){
     (fzNative() && fzNative().lokacija ? settingsTile('📍', t('gpsTile'), gpsTileSub(), "openSettingsSub('gps')") : '')+   /* v290 */
     settingsTile('🖼️', t('fqTile'), t(fotoQ() === 'usteda' ? 'fqSaver' : 'fqOrig'), "openSettingsSub('foto')")+   /* v337 */
     settingsTile('💾', t('bkTile'), lastBackupDisplay(), "openSettingsSub('backup')")+
+    settingsTile('🔍', t('dpfTile'), t('dpfTileSub'), "openSettingsSub('dupf')")+   /* v373 (Zoran 3.12.): Pronađi duplikate */
     settingsTile('✨', t('aiTile'), aiTileSub(), "openSettingsSub('ai')")+
     settingsTile('♻️', t('trTile'), trashTileSub(), "openSettingsSub('trash')")+
     settingsTile('🛡️', t('pvTile'), t('pvTileSub'), "openSettingsSub('privacy')")+   /* v345 */
@@ -21526,6 +21795,10 @@ function openSettingsSub(which){
       setSaveBtnHtml()+'</div>'+
       '<div class="settings-hint">'+escapeHtml(t('bkEveryHint'))+'</div>'+
       '<div class="settings-hint" id="lastBackupHint">'+lastBackupDisplay()+'</div>';
+  }else if(which === 'dupf'){   /* v373 */
+    title = t('dpfTile');
+    body = '<div id="dpfBody"></div>';
+    setTimeout(dpfStart, 0);
   }else if(which === 'trash'){
     title = t('trTitle');
     trashSel = new Set(); trView = null; trSearchOn = false; trQ = ''; trDaysOn = false;
