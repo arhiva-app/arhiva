@@ -21040,7 +21040,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 369;
+const APP_VERSION = 370;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -21240,12 +21240,17 @@ function proOdIzKopije(v){ if(isYmd(v) && v < proOd()) proLsSet(PRO_OD, v); }
   try{ const m = location.search.match(/[?&]proba=(kraj|\d{1,2})(?:&|$)/); if(m) _proSim = m[1] === 'kraj' ? 0 : parseInt(m[1], 10); }catch(e){}
 })();
 function proKupljeno(){ return false; }   /* C2: Play Billing */
+/* v370 (Zoran 3.12.): dok kupovina ne postoji (C2), proba se NE odbrojava i ništa se ne zaključava — naplata nije odlučena
+   (`arhiva-naplata.md`), a posle 14 dana niko ne bi mogao da doda ništa. ?proba=… i dalje simulira (testovi, provera u Chrome-u).
+   U C2: PRO_KUPOVINA = true i la:probaOd postaviti na dan kad kupovina postane moguća (inače su stari korisnici odmah zaključani). */
+const PRO_KUPOVINA = window.__proKupovinaTest === true;   /* false do C2; testovi (v344) uključuju preko init skripte */
 function proStanje(){
   const od = proOd(), kraj = proYmdAdd(od, PRO_DANA - 1);   /* poslednji dan probe */
   let danas = todayYmd();
   const vid = proLs(PRO_VID);
   if(isYmd(vid) && vid > danas) danas = vid; else proLsSet(PRO_VID, danas);
   let ostalo = Math.max(0, proYmdDiff(danas, kraj) + 1);
+  if(!PRO_KUPOVINA && _proSim === null) return {kupljeno:false, od, kraj:proYmdAdd(danas, PRO_DANA - 1), ostalo:PRO_DANA, istekla:false};
   if(_proSim !== null) ostalo = Math.min(ostalo, _proSim);
   return {kupljeno:proKupljeno(), od, kraj, ostalo, istekla:ostalo <= 0};
 }
@@ -21297,7 +21302,7 @@ function proRender(){
 }
 /* obaveštenje na vrhu: jednom 3 dana pre kraja i jednom kad proba istekne (posle pretplate nikad) */
 function proNotice(){
-  if(document.hidden) return;
+  if(document.hidden || (!PRO_KUPOVINA && _proSim === null)) return;   /* v370 */
   const s = proStanje();
   if(s.kupljeno) return;
   const bg = document.getElementById('expNoticeBackdrop');
