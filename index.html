@@ -2907,6 +2907,12 @@ body.intro-on{ overflow:hidden; }
 .exit-modal-backdrop{ align-items:flex-start;
   background:linear-gradient(to bottom, transparent 0, transparent var(--pop-top,0px), var(--scrim) var(--pop-top,0px)); }
 .exit-modal-backdrop .exit-modal{ margin-top:calc(var(--pop-top,0px) + 12px); max-height:calc(100dvh - var(--pop-top,0px) - 24px); overflow-y:auto; box-sizing:border-box; }
+/* v367 (Zoran 3.12., test na telefonu): „Više“ iz donjeg reda pregleda — spisak odozdo, odmah iznad dugmeta (palac); donji red ostaje vidljiv */
+.sheet-bg#actSheet.act-low:not(.sheet-full){ align-items:flex-end;
+  background:linear-gradient(to top, transparent 0, transparent var(--act-low,0px), var(--scrim) var(--act-low,0px)); }
+.sheet-bg#actSheet.act-low:not(.sheet-full) .sheet{ margin-top:0; margin-bottom:calc(var(--act-low,0px) + 8px); border-radius:20px;
+  border-bottom:none; padding-top:6px; padding-bottom:6px; max-height:calc(100dvh - var(--act-low,0px) - 80px); }
+#actSheet.act-low .sheet-head{ display:none; }
 /* v178 (Zoran, opcija A): „Bez albuma“ diskretno istaknut — blago zlatna podloga sleva i tanka zlatna ivica, u svim temama */
 html .home-inbox.home-inbox{ background:linear-gradient(90deg, color-mix(in srgb, var(--brass) 14%, var(--surface-2)), var(--surface-2) 70%);
   border:1px solid color-mix(in srgb, var(--brass) 45%, var(--line)); }
@@ -16683,7 +16689,7 @@ function mvMore(){
   }
   if(vis('modalPages')) rows.push({icon:'🗂️', label:String(t('mbPages')).replace(/\s*\n\s*/g, ' '), onClick:()=>g('modalPages').click()});
   if(!rows.length){ toast(t('moreOnlyOne')); return; }
-  openActionSheet(t('selMore'), rows);
+  openActionSheet(t('selMore'), rows, {low:document.getElementById('mvBar')});
 }
 /* v109: dokument otvoren iz pretrage otvara se u svom albumu, pa korak nazad vodi u taj album */
 function openFromSearch(item){ navToAlbum(item.category || INBOX, ()=>openModal(item)); }
@@ -21033,7 +21039,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 366;
+const APP_VERSION = 367;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -22639,8 +22645,12 @@ function fieldChain(list){
 /* ---------- Opšti donji meni sa redovima (Više, PDF, stranica) ---------- */
 const actSheet = document.getElementById('actSheet');
 const closeActSheet = ()=>actSheet.classList.remove('open');
-function openActionSheet(title, rows){
+function openActionSheet(title, rows, opt){
   document.getElementById('actTitle').textContent = title;
+  /* v367: opt.low = element iznad kog se spisak otvara (donji red pregleda) */
+  const low = opt && opt.low;
+  actSheet.classList.toggle('act-low', !!low);
+  if(low) actSheet.style.setProperty('--act-low', Math.max(0, Math.round(window.innerHeight - low.getBoundingClientRect().top)) + 'px');
   const list = document.getElementById('actList');
   list.innerHTML = '';
   rows.forEach(r=>{
