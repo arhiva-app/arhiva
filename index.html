@@ -27571,7 +27571,7 @@ async function wsShare(){
   _wsPdfBusy = true;
   try{
     toastPersist(t('wsSaving'));
-    const {blob} = await wsBuildPdf(wsResView(v.res), _ws.src ? _ws.src.name : '');
+    const {blob} = await wsBuildPdf(wsResView(v.res), _ws.src ? itemShownName(_ws.src) : '');
     const file = new File([blob], safeName(v.res.title || (_ws.src && _ws.src.name) || 'Life Archive') + '.pdf', {type:'application/pdf'});
     toastHide();
     if(navigator.canShare && navigator.canShare({files:[file]})){
@@ -27696,7 +27696,7 @@ async function wsSaveToArchive(name, albumId, fmt){
       item = {id:newItemId(), name, ts:Date.now(), category:albumId || null, type:'doc', ext:fmt.toUpperCase(), derivedFrom:ws.src ? ws.src.id : null};
       page = {blob, thumbBlob:null, w:0, h:0};
     }else{
-      const {blob, first} = await wsBuildPdf(res, ws.src ? ws.src.name : '');
+      const {blob, first} = await wsBuildPdf(res, ws.src ? itemShownName(ws.src) : '');
       let thumbBlob = null;
       try{ const r = await makeThumb(first); thumbBlob = r.tblob || null; }catch(e){ console.error(e); }
       item = {id:newItemId(), name, ts:Date.now(), category:albumId || null, type:'pdf', derivedFrom:ws.src ? ws.src.id : null};
