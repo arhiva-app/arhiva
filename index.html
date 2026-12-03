@@ -3836,8 +3836,15 @@ function pad(n){ return String(n).padStart(3,'0'); }
 /* v116: automatsko ime iz kamere ili telefona (sami brojevi, IMG_/PXL_/Screenshot_ + brojevi) se ne prikazuje;
    umesto njega „Slika“ + vreme. Pravi naziv u podacima ostaje isti (Zoranova odluka: samo prikaz). */
 const AUTO_NAME_RE = /^(?:(?:img|pxl|vid|dsc|dscn|dcim|photo|image|pic|screenshot|snimak ekrana|scan|save|wp|mvimg)[\s_\-]*)?[\d][\d\s_\-.:]{5,}(?:[_\-][a-z][\w.]*\.[\w.]+)?$/i;
+/* v366 (test na telefonu 3.12.): rep zna i „– izmena N“ (svi jezici), pa izmena slike sa automatskim imenom = „Slika – izmena 1“, ne broj */
+let _anpRe = null, _anpLang = null;
 function autoNameParts(name){
-  const m = String(name || '').trim().match(/^(.*?)((?:\s+–\s+str\.\s*\d+)?(?:\s*\(\d+\))?)$/);
+  const lg = t('weSuffix', {n:'§'});
+  if(lg !== _anpLang){
+    const sfx = lg.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace('§', '\\d+');
+    _anpRe = new RegExp('^(.*?)((?:\\s+[–-]\\s+(?:str\\.\\s*\\d+|izmena\\s+\\d+|edit\\s+\\d+|' + sfx + '))*(?:\\s*\\(\\d+\\))?)$', 'i'); _anpLang = lg;
+  }
+  const m = String(name || '').trim().match(_anpRe);
   const base = m ? m[1] : String(name || ''), tail = m ? m[2] : '';
   return AUTO_NAME_RE.test(base.trim()) ? {tail} : null;
 }
@@ -3854,6 +3861,8 @@ function itemDay(item){
   if(!isSr()) return d.toLocaleDateString(langLoc(), cur ? {month:'short', day:'numeric'} : {month:'short', day:'numeric', year:'2-digit'});
   return d.getDate() + '.' + (d.getMonth() + 1) + '.' + (cur ? '' : String(y).slice(-2) + '.');
 }
+/* v366: ime kako ga korisnik vidi (automatsko ime = „Slika“ + rep) — za dijaloge i obaveštenja */
+function itemShownName(item){ const a = autoNameParts(item && item.name); return a ? itemAutoWord(item) + a.tail : String((item && item.name) || ''); }
 function itemAutoWord(item){ return t(item.type === 'image' ? 'autoImg' : item.type === 'video' ? 'autoVid' : 'autoDoc'); }   /* v268: video sa imenom iz telefona = „Video“ (ranije „Dokument“) */
 /* naziv za prikaz u jednom redu (pregled, korpa, AI): „Slika · 6.10.2026. 12:34“ */
 /* v130: u pregledu naziv bez vremena (automatsko ime = samo „Slika“), datum sivo iza brojača; vreme se vidi u preimenovanju */
@@ -4127,6 +4136,7 @@ const I18N = {
     delImgTitle: 'Brisanje slike',
     delImgSub: 'Slika „{name}“ biće obrisana.',
     delFileSub: 'Dokument „{name}“ biće obrisan.',
+    delImgSubA: 'Ova slika biće obrisana.', delFileSubA: 'Ovaj dokument biće obrisan.', delDocSubA: 'Ovaj dokument ({n} str.) biće obrisan.',
     delImgLbl: 'Obriši sliku',
     delFileLbl: 'Obriši dokument',
     fileOpen: 'Otvori',
@@ -4948,6 +4958,7 @@ const I18N = {
     delImgTitle: 'Delete image',
     delImgSub: 'Image “{name}” will be deleted.',
     delFileSub: 'Document “{name}” will be deleted.',
+    delImgSubA: 'This image will be deleted.', delFileSubA: 'This document will be deleted.', delDocSubA: 'This document ({n} pp.) will be deleted.',
     delImgLbl: 'Delete image',
     delFileLbl: 'Delete document',
     fileOpen: 'Open',
@@ -6020,6 +6031,9 @@ I18N.de = {
 "delImgTitle": "Bild löschen",
 "delImgSub": "Das Bild „{name}“ wird gelöscht.",
 "delFileSub": "Das Dokument „{name}“ wird gelöscht.",
+"delImgSubA": "Dieses Bild wird gelöscht.",
+"delFileSubA": "Dieses Dokument wird gelöscht.",
+"delDocSubA": "Dieses Dokument ({n} S.) wird gelöscht.",
 "delImgLbl": "Bild löschen",
 "delFileLbl": "Dokument löschen",
 "fileOpen": "Öffnen",
@@ -7742,6 +7756,9 @@ I18N.es = {
 "delImgTitle": "Eliminar imagen",
 "delImgSub": "Se eliminará la imagen “{name}”.",
 "delFileSub": "Se eliminará el documento “{name}”.",
+"delImgSubA": "Se eliminará esta imagen.",
+"delFileSubA": "Se eliminará este documento.",
+"delDocSubA": "Se eliminará este documento ({n} pág.).",
 "delImgLbl": "Eliminar imagen",
 "delFileLbl": "Eliminar documento",
 "fileOpen": "Abrir",
@@ -9464,6 +9481,9 @@ I18N.fr = {
 "delImgTitle": "Supprimer l’image",
 "delImgSub": "L’image « {name} » sera supprimée.",
 "delFileSub": "Le document « {name} » sera supprimé.",
+"delImgSubA": "Cette image sera supprimée.",
+"delFileSubA": "Ce document sera supprimé.",
+"delDocSubA": "Ce document ({n} p.) sera supprimé.",
 "delImgLbl": "Supprimer l’image",
 "delFileLbl": "Supprimer le document",
 "fileOpen": "Ouvrir",
@@ -11186,6 +11206,9 @@ I18N.it = {
 "delImgTitle": "Elimina immagine",
 "delImgSub": "L’immagine “{name}” sarà eliminata.",
 "delFileSub": "Il documento “{name}” sarà eliminato.",
+"delImgSubA": "Questa immagine sarà eliminata.",
+"delFileSubA": "Questo documento sarà eliminato.",
+"delDocSubA": "Questo documento ({n} pag.) sarà eliminato.",
 "delImgLbl": "Elimina immagine",
 "delFileLbl": "Elimina documento",
 "fileOpen": "Apri",
@@ -12876,6 +12899,9 @@ I18N.hr = {
 "delImgTitle": "Brisanje slike",
 "delImgSub": "Slika „{name}” bit će izbrisana.",
 "delFileSub": "Dokument „{name}” bit će izbrisan.",
+"delImgSubA": "Ova slika bit će izbrisana.",
+"delFileSubA": "Ovaj dokument bit će izbrisan.",
+"delDocSubA": "Ovaj dokument ({n} str.) bit će izbrisan.",
 "delImgLbl": "Izbriši sliku",
 "delFileLbl": "Izbriši dokument",
 "fileOpen": "Otvori",
@@ -19363,8 +19389,10 @@ document.getElementById('modalDelete').onclick = (e)=>{
   const np = pageCount(item);
   const isFile = isFileItem(item);
   document.querySelector('#delBackdrop h2').textContent = (isFile || np > 1) ? t('delDocTitle') : t('delImgTitle');
-  document.getElementById('delSub').textContent = isFile ? t('delFileSub', {name:item.name})
-    : (np > 1 ? t('delDocSub', {name:item.name, n:np}) : t('delImgSub', {name:item.name}));
+  /* v366: automatsko ime (broj iz telefona) se ne navodi — „Ova slika biće obrisana.“, ne „Slika „Slika“…“ */
+  const aN = autoNameParts(item.name) && !autoNameParts(item.name).tail, A = aN ? 'A' : '';
+  document.getElementById('delSub').textContent = isFile ? t('delFileSub' + A, {name:itemShownName(item)})
+    : (np > 1 ? t('delDocSub' + A, {name:itemShownName(item), n:np}) : t('delImgSub' + A, {name:itemShownName(item)}));
   document.getElementById('delSub').textContent += ' ' + t('delModalTrash', {days:getTrashDays()});
   /* v347 (virtuelni korisnik): dugmad su bila samo na srpskom */
   document.getElementById('delCancelBtn').innerHTML = '<span class="ic">↩️</span>' + escapeHtml(t('cfCancel'));
@@ -21005,7 +21033,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 365;
+const APP_VERSION = 366;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -23955,7 +23983,7 @@ document.getElementById('mkSave').onclick = async ()=>{
       currentGalleryIndex = currentGalleryItems.findIndex(i=>i.id === item.id);
       showModalItem(item, showPg);
     }
-    toast(m.edit ? t('mkUpdated') : t(pdf ? 'mkSavedPdf' : 'mkSaved', {name:item.name}));
+    toast(m.edit ? t('mkUpdated') : t(pdf ? 'mkSavedPdf' : 'mkSaved', {name:itemShownName(item)}));
   }catch(e){ console.error(e); logError(t('mkTitle'), (e && e.message) || String(e)); toastHide(); toast(t('mkErr')); }
   finally{ m.busy = false; }
 };
@@ -24642,7 +24670,7 @@ async function aiRunRead(item){
   aiSetTitle(t('aiReadTitle'));
   aiBody.innerHTML = '<div class="ai-wait"><span class="ai-spin"></span>' +
     '<div class="ai-wait-t">' + escapeHtml(t('aiReading')) + '</div>' +
-    '<div class="ai-wait-s">' + escapeHtml(t('aiReadingSub', {name:item.name, model:model.name})) + '</div>' + aiWaitBar(null) +
+    '<div class="ai-wait-s">' + escapeHtml(t('aiReadingSub', {name:itemShownName(item), model:model.name})) + '</div>' + aiWaitBar(null) +
     '<div class="ai-wait-s">' + escapeHtml(t('aiReadingWait')) + '</div></div>' +
     '<button type="button" class="sheet-cta secondary" id="aiStop">' + escapeHtml(t('aiCancel')) + '</button>';
   document.getElementById('aiStop').onclick = ()=>requestClose();
