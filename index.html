@@ -20460,7 +20460,7 @@ function askPrompt(q, docs){
     'Answer in ' + lang + ', short and concrete (dates as DD.MM.YYYY, amounts with currency). Mention which document an answer comes from by its name when helpful.\n' +
     'In "sources" list the numbers [N] of only the documents the answer is actually based on.\n\n' +
     'QUESTION: ' + q + '\n\nDOCUMENTS:\n' +
-    docs.map((d, k)=>'[' + (k + 1) + '] name: ' + d.it.name + ' | album: ' + (catLabel(d.it.category) || '-') + ' | added: ' + askYmd(d.it.ts) +
+    docs.map((d, k)=>'[' + (k + 1) + '] name: ' + itemShownName(d.it) + ' | album: ' + (catLabel(d.it.category) || '-') + ' | added: ' + askYmd(d.it.ts) +
       (isYmd(d.it.validUntil) ? ' | valid until (user reminder): ' + d.it.validUntil : '') + (d.part ? ' | (only parts of the text)' : '') + '\n' + d.text).join('\n\n');
 }
 async function askRun(){
@@ -21040,7 +21040,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 370;
+const APP_VERSION = 371;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
