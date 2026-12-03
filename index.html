@@ -16034,6 +16034,7 @@ async function ocrRun(){
           }
         }catch(e){
           if(/NEDOSTUPNO/.test(String((e && (e.code || e.message)) || e))){
+            await upisi();   /* v369: započeta grupa se upiše pre stanke (inače tekst ostaje samo u memoriji) */
             _ocrStop = Date.now() + OCR_STANKA;
             clearTimeout(_ocrT); _ocrT = setTimeout(ocrRun, OCR_STANKA + 1000);
             return;
@@ -21039,7 +21040,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 368;
+const APP_VERSION = 369;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -32835,9 +32836,12 @@ function obPlan(){
         /* v202: podsećanje je DANAS, a vreme je već prošlo (npr. podsetnik napravljen posle tog sata) → stiže odmah, jednom */
         const today = new Date(now); today.setHours(0, 0, 0, 0);
         const day = new Date(at); day.setHours(0, 0, 0, 0);
-        if(day.getTime() !== today.getTime() || obFired()[key]) return;
-        at = new Date(now + 20000);
-        out._fire = (out._fire || []).concat(key);
+        if(day.getTime() !== today.getTime()) return;
+        /* v369 (kontrola pre B1): već zakazano „odmah“ ostaje na istom vremenu dok ne stigne — inače odlazak iz Arhive u tih 20 s
+           (obSync na „hidden“) otkaže obaveštenje, a ono je već upisano kao poslato, pa ne stigne nikad */
+        const fired = obFired()[key];
+        if(fired){ if(fired + 20000 <= now - 5000) return; at = new Date(fired + 20000); }
+        else{ at = new Date(now + 20000); out._fire = (out._fire || []).concat(key); }
       }
       const name = itemShownName(it) || t('scNoName'), date = fmtExpDate(it.validUntil, true);
       out.push({id:obNum(key), title:t('obTitle'),
