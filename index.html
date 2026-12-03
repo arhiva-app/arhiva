@@ -15048,7 +15048,7 @@ function renderExpScreen(){
 }
 /* v201: prozor podsetnika jednog dokumenta sa ekrana „podsetnici“ (izmena ili nov) */
 function expEditFor(it){
-  openExpirySheet({name:it.name, value:it.validUntil, note:it.validNote, remind:it.remind,
+  openExpirySheet({name:itemShownName(it), value:it.validUntil, note:it.validNote, remind:it.remind,
     onOpen:()=>requestCloseThen(()=>openFromExpiry(it)),
     onDone:(v, note, rem)=>{ setItemExpiry(it, v, note, rem).then(ok=>{ if(ok){ render(); renderExpScreen(); } }); }});
 }
@@ -15192,7 +15192,7 @@ function openModalExpiry(e){
   if(e) e.stopPropagation();
   const it = items.find(i=>i.id === modalItemId);
   if(!it) return;
-  openExpirySheet({name:it.name, value:it.validUntil, note:it.validNote, remind:it.remind, onDone:(v, note, rem)=>{
+  openExpirySheet({name:itemShownName(it), value:it.validUntil, note:it.validNote, remind:it.remind, onDone:(v, note, rem)=>{
     setItemExpiry(it, v, note, rem).then(ok=>{
       if(!ok) return;
       render();
@@ -18974,12 +18974,12 @@ function fileSaveForSend(it){
 }
 function openFileShareSheet(it){
   if(fileNoShare(it)){
-    openActionSheet(it.name || t('fileKindOther'), (fileCanPdf(it) ? [{icon:'📄', label:t('sendShareAsPdf'), hint:t('sendShareAsPdfHint'), onClick:()=>fileShareAsPdf(it)}] : []).concat([
+    openActionSheet(itemShownName(it) || t('fileKindOther'), (fileCanPdf(it) ? [{icon:'📄', label:t('sendShareAsPdf'), hint:t('sendShareAsPdfHint'), onClick:()=>fileShareAsPdf(it)}] : []).concat([
       {icon:'📥', label:t('fileSave'), hint:t('fileNoShareHint'), onClick:()=>fileSaveForSend(it)}
     ]));
     return;
   }
-  openActionSheet(it.name || t('fileKindOther'), [
+  openActionSheet(itemShownName(it) || t('fileKindOther'), [
     {icon:'📤', label:t('fileShare'), hint:t('fileShareHint'), onClick:()=>fileShareOriginal(it)}
   ].concat(fileCanPdf(it) ? [{icon:'📄', label:t('sendShareAsPdf'), hint:t('sendShareAsPdfHint'), onClick:()=>fileShareAsPdf(it)}] : [], [
     {icon:'📥', label:t('fileSave'), hint:t('fileSaveHint'), onClick:()=>fileSaveOriginal(it)}
@@ -21039,7 +21039,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 367;
+const APP_VERSION = 368;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -24168,7 +24168,7 @@ function openMoreSheet(){
     /* v129: Preimenuj prvi u „Više“ (u donjem redu je Prečica) */
     rows.push({icon:'✏️', label:t('barRename'), hint:t('renMoreHint'), onClick:()=>{ openNameSheet(it, (ok)=>{ if(ok && selectionMode) exitSelection(); }); }});
     rows.push({icon:'🔔', label:t('expRow'), hint: isYmd(it.validUntil) ? expPhrase(it.validUntil) : t('expNone'), onClick:()=>{
-      openExpirySheet({name:it.name, value:it.validUntil, note:it.validNote, remind:it.remind, onDone:(v, note, rem)=>{
+      openExpirySheet({name:itemShownName(it), value:it.validUntil, note:it.validNote, remind:it.remind, onDone:(v, note, rem)=>{
         setItemExpiry(it, v, note, rem).then(ok=>{ if(ok){ if(selectionMode) exitSelection(); else render(); } });
       }});
     }});
@@ -24956,8 +24956,8 @@ function wsJumpBtn(){
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'ws-jump';
   b.innerHTML = WS_JUMP_SVG + '<span class="pj-nm"></span><span aria-hidden="true">\u203A</span>';
-  b.querySelector('.pj-nm').textContent = it.name || '';
-  b.setAttribute('aria-label', t('wsJumpTo', {name:it.name || ''}));
+  b.querySelector('.pj-nm').textContent = itemShownName(it);
+  b.setAttribute('aria-label', t('wsJumpTo', {name:itemShownName(it)}));
   b.onclick = (e)=>{ e.stopPropagation(); wsJumpGo(); };
   return b;
 }
@@ -26341,7 +26341,7 @@ async function wsImportFile(file){
     it = await addFile(file, null, {noDup:true});
     toastHide();
     if(!it){ return; }
-    toast(t('wsImported', {name:it.name || ''}));
+    toast(t('wsImported', {name:itemShownName(it)}));
     if(!_ws) return;
   }
   wsPickChosenThen(it, then || (()=>{}));
@@ -27143,7 +27143,7 @@ function wsPickDocRow(it){
   row.className = 'ws-pick-row';
   const alb = it.category ? (function(){ const c = catById(it.category); const p = c && c.parent ? catById(c.parent) : null; return (p ? p.name + ' / ' : '') + (c ? c.name : ''); })() : t('wsAllImages');
   row.innerHTML = wsThumbHtml(it) + '<div class="ws-pick-tx"><div class="ws-pick-nm"></div><div class="ws-pick-al"></div></div>';
-  row.querySelector('.ws-pick-nm').textContent = it.name || '';
+  row.querySelector('.ws-pick-nm').textContent = itemShownName(it);
   row.querySelector('.ws-pick-al').textContent = alb;
   row.onclick = ()=>{ _wsPick.closing = true; const fn = _wsPick.onPick || wsPickChosen; requestCloseThen(()=>fn(it)); };
   return row;
@@ -31788,7 +31788,7 @@ async function scPin(item){
   const xi = /xiaomi|redmi|poco/i.test(info.proizvodjac || '');
   let r = {};
   if(info.podrzano !== false){
-    try{ r = (await n.napravi({id:item.id, naziv:item.name || t('scNoName'), slika:await scIcon(item)})) || {}; }
+    try{ r = (await n.napravi({id:item.id, naziv:itemShownName(item) || t('scNoName'), slika:await scIcon(item)})) || {}; }
     catch(e){ console.error('precica', e); r = {ok:false}; }
   }
   toastPersist(t('scChecking'));   /* v198: odmah se vidi da se nešto dešava */
@@ -31818,7 +31818,7 @@ async function scRecentPush(){
   for(const id of scRecentIds()){
     const it = items.find(i=>i.id === id);
     if(!it) continue;
-    list.push({id:it.id, naziv:it.name || t('scNoName'), slika:await scIcon(it)});
+    list.push({id:it.id, naziv:itemShownName(it) || t('scNoName'), slika:await scIcon(it)});
     if(list.length >= 4) break;
   }
   const key = JSON.stringify(list.map(x=>[x.id, x.naziv, (x.slika || '').length]));
@@ -32467,16 +32467,16 @@ async function vzPush(){
     if(d2.length !== d.length || s2.length !== sl.length){ r[k].d = d2; r[k].s = s2; ch = true; }
   }
   if(ch) vzSaveRecs(r);
-  const row = (x)=>({id:x.it.id, n:x.it.name || t('scNoName'), d:x.it.validUntil, f:fmtExpDate(x.it.validUntil, false), w:itemWarnDays(x.it), nt:x.it.validNote || ''});
+  const row = (x)=>({id:x.it.id, n:itemShownName(x.it) || t('scNoName'), d:x.it.validUntil, f:fmtExpDate(x.it.validUntil, false), w:itemWarnDays(x.it), nt:x.it.validNote || ''});
   const keys = vzList();
   const per = keys.map(k=>({k, n:vzName(k), mode:vzMode(k), rokovi:vzRokItems(k).slice(0, 60).map(row), docs:vzDocs(k)}));
   const svi = allExpiryItems().slice(0, 60).map(row);
-  const key = JSON.stringify(['v234', !!_vzWids, appLang(), todayYmd(), svi, per.map(p=>[p.k, p.n, p.mode, p.rokovi, p.docs.map(d=>[d.id, d.name, d.pages && d.pages[0] && d.pages[0].file])])]);
+  const key = JSON.stringify(['v234', !!_vzWids, appLang(), todayYmd(), svi, per.map(p=>[p.k, p.n, p.mode, p.rokovi, p.docs.map(d=>[d.id, itemShownName(d), d.pages && d.pages[0] && d.pages[0].file])])]);
   if(key === _vzLast) return;   /* ništa novo — telefon se ne dira */
   const L = {title:'Life Archive', rokovi:t('vzRok'), dokumenti:t('vzDocs'), none:t('vzNoRok'), open:t('vzWOpen'), noDocs:t('vzWNoDocs'),
     gone:t('expGone'), today:t('expToday'), tomorrow:t('expTomorrow'), inN:t('expInShort'), edit:t('vzEdit')};
   const icons = {};
-  const docsOut = async (docs)=>{ const o = []; for(const d of docs){ if(!(d.id in icons)) icons[d.id] = await scIcon(d, 420); o.push({id:d.id, n:d.name || t('scNoName'), s:icons[d.id]}); } return o; };
+  const docsOut = async (docs)=>{ const o = []; for(const d of docs){ if(!(d.id in icons)) icons[d.id] = await scIcon(d, 420); o.push({id:d.id, n:itemShownName(d) || t('scNoName'), s:icons[d.id]}); } return o; };
   let out;
   if(_vzWids){   /* v234: svaki vidžet svoje (ArhivaVidzet.za); svi = podsetnici za vidžet koji Arhiva još nije videla */
     out = {lang:appLang(), L, svi, vidzeti:{}};
@@ -32616,7 +32616,7 @@ function vwRender(){
   docs.forEach(it=>{
     const b = document.createElement('div'); b.className = 'vz-doc'; b.dataset.id = it.id; b.setAttribute('role', 'button');
     b.innerHTML = wsThumbHtml(it) + '<span class="vz-dn"></span>';
-    b.querySelector('.vz-dn').textContent = it.name || t('scNoName');
+    b.querySelector('.vz-dn').textContent = itemShownName(it) || t('scNoName');
     b.onclick = ()=>vwOpenDoc(it);
     g.appendChild(b);
   });
@@ -32724,12 +32724,12 @@ function vzRender(){
     docs.forEach(it=>{
       const b = document.createElement('div'); b.className = 'vz-doc'; b.dataset.id = it.id; b.setAttribute('role', 'button');
       b.innerHTML = wsThumbHtml(it) + '<span class="vz-dn"></span><button type="button" class="vz-x">✕</button>';
-      b.querySelector('.vz-dn').textContent = it.name || t('scNoName');
+      b.querySelector('.vz-dn').textContent = itemShownName(it) || t('scNoName');
       b.onclick = ()=>vzOpenDoc(it);
       const x = b.querySelector('.vz-x'); x.setAttribute('aria-label', t('vzX'));
       x.onclick = async (e)=>{   /* v215; v216: uz potvrdu */
         e.stopPropagation();
-        const go = await askConfirm({icon:'📌', title:t('vzXTitle').replace('{n}', it.name || t('scNoName')), text:t('vzXText'), okIcon:'✕', okLabel:t('vzXOk'), danger:false});
+        const go = await askConfirm({icon:'📌', title:t('vzXTitle').replace('{n}', itemShownName(it) || t('scNoName')), text:t('vzXText'), okIcon:'✕', okLabel:t('vzXOk'), danger:false});
         if(!go) return;
         vzSaveIds(vzIds().filter(y=>y !== it.id)); toast(t('vzRemoved')); vzSoon(0); vzRefresh();
       };
@@ -32839,7 +32839,7 @@ function obPlan(){
         at = new Date(now + 20000);
         out._fire = (out._fire || []).concat(key);
       }
-      const name = it.name || t('scNoName'), date = fmtExpDate(it.validUntil, true);
+      const name = itemShownName(it) || t('scNoName'), date = fmtExpDate(it.validUntil, true);
       out.push({id:obNum(key), title:t('obTitle'),
         body: off === 0 ? t('obBodyToday', {name, date}) : t('obBodyIn', {name, n:off, d:dayWord(off), date}),
         schedule:{at:at.toISOString(), allowWhileIdle:true}, isExactNotification:false, channelId:'rokovi', extra:{id:it.id}});
