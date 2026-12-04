@@ -2836,6 +2836,8 @@ body.intro-on{ overflow:hidden; }
 .rzv-fl[hidden]{ display:none; }
 .rzv-fl-tx{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .rzv-fl-tx::before{ content:'✓ '; color:#5fae63; }
+.rzv-fl.del{ border-color:var(--danger); background:var(--danger-soft); }
+.rzv-fl.del .rzv-fl-tx::before{ content:'🗑 '; color:var(--danger); }
 .rzv-un{ flex:none; min-height:36px; padding:0 12px; border:0; border-radius:10px; background:none; color:var(--brass); font-weight:700; font-size:15px; }
 .rzv-body{ flex:1; min-height:0; overflow-y:auto; padding:10px 14px 12px; }
 .rzv-ph{ display:block; width:100%; height:min(38vh, 320px); border-radius:16px; overflow:hidden; background:var(--surface-2); position:relative; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
@@ -2856,16 +2858,14 @@ body.intro-on{ overflow:hidden; }
 .rzv-q{ flex:1; min-width:0; height:100%; border:0; outline:0; background:none; color:var(--ink); font-size:16px; font-family:var(--font-ui); }
 .rzv-qx{ flex:none; width:40px; height:40px; border:0; background:none; color:var(--ink-dim); font-size:18px; }
 .rzv-al{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; }
-.rzv-a{ min-height:58px; padding:7px 6px; border-radius:14px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font-size:13.5px; font-weight:600; line-height:1.15; display:flex; align-items:center; gap:7px; text-align:left; font-family:var(--font-ui); }
-.rzv-ac{ flex:none; width:24px; height:24px; border-radius:7px; overflow:hidden; background:var(--surface-2); color:var(--ink-faint); display:flex; align-items:center; justify-content:center; }
-.rzv-ac img{ width:100%; height:100%; object-fit:cover; }
-.rzv-at{ flex:1; min-width:0; overflow:hidden; }
+.rzv-a{ position:relative; height:60px; min-width:0; padding:6px 8px; border-radius:14px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font-size:14px; font-weight:600; line-height:1.2; display:flex; align-items:center; justify-content:center; text-align:center; font-family:var(--font-ui); overflow:hidden; }
+.rzv-at{ flex:1; min-width:0; overflow:hidden; text-align:center; }
 .rzv-at > span{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:normal; word-break:normal; }
 .rzv-a.one .rzv-at > span{ display:block; white-space:nowrap; text-overflow:ellipsis; }
 .rzv-at small{ display:block; font-size:11px; font-weight:400; color:var(--ink-dim); }
 .rzv-a.rec{ border-color:var(--brass-soft); }
 .rzv-a.cur{ border:2px solid var(--brass); background:var(--brass-glow); }
-.rzv-a.cur::after{ content:'✓'; flex:none; color:var(--brass); font-weight:700; }
+.rzv-a.cur::after{ content:'✓'; position:absolute; top:3px; right:7px; color:var(--brass); font-weight:700; font-size:13px; }
 .rzv-a.new{ justify-content:center; border-style:dashed; border-color:var(--brass); color:var(--brass); }
 .rzv-a:active{ background:var(--brass-glow); }
 .rzv-na{ margin-top:12px; text-align:center; font-size:13px; color:var(--ink-dim); }
@@ -21417,7 +21417,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 378;
+const APP_VERSION = 379;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -21695,7 +21695,6 @@ function dpfRender(){
    Redosled albuma se određuje na početku (i kad korisnik izabere drugi), a ne menja se posle dodira, da prst uvek nađe isto mesto. */
 const RZV_KEY = 'rzvRecent', RZV_SORT = 'rzvSort';
 const RZV_SORT_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"></path></svg>';
-const RZV_FOLDER_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2.5h8a2 2 0 012 2V17a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path></svg>';
 let _rzv = null;
 function rzvRecent(){ try{ const v = JSON.parse(localStorage.getItem(LS_PREFIX + RZV_KEY) || '[]'); return Array.isArray(v) ? v : []; }catch(e){ return []; } }
 function rzvRecentAdd(id){ const v = [id].concat(rzvRecent().filter(x=>x !== id)).slice(0, 12); try{ localStorage.setItem(LS_PREFIX + RZV_KEY, JSON.stringify(v)); }catch(e){} }
@@ -21758,9 +21757,10 @@ function rzvCur(){
   }
   return null;
 }
-function rzvFlash(tx){
+function rzvFlash(tx, del){
   const R = _rzv; if(!R) return;
   const fl = R.ov.querySelector('.rzv-fl');
+  fl.classList.toggle('del', !!del);   /* v379 (Zoran): korpa crveno, da se razlikuje od premeštanja */
   fl.hidden = !tx; R.ov.querySelector('.rzv-fl-tx').textContent = tx || '';
 }
 function rzvState(it){   /* obaveštenje iznad slike — samo za stavku na ekranu, ako je u ovom razvrstavanju premeštena ili stavljena u korpu */
@@ -21827,14 +21827,12 @@ function rzvAlbums(){
     shown++;
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'rzv-a' + (R.rec.includes(id) ? ' rec' : '') + (it && it.category === id ? ' cur' : ''); b.dataset.cat = id;
-    b.innerHTML = '<span class="rzv-ac">' + RZV_FOLDER_SVG + '</span><span class="rzv-at">' + (p ? '<small></small>' : '') + '<span></span></span>';
+    b.innerHTML = '<span class="rzv-at">' + (p ? '<small></small>' : '') + '<span></span></span>';   /* v379 (Zoran): samo tekst, bez sličice */
     if(p) b.querySelector('small').textContent = p.name + ' ›';
     b.querySelector('.rzv-at > span').textContent = c.name;
     if(!/\s/.test(c.name.trim())) b.classList.add('one');
     b.onclick = ()=>rzvPick(id);
     box.appendChild(b);
-    const cv = coverItemFor(c);
-    if(cv) pageThumbUrl(cv, 0).then(u=>{ if(u && b.isConnected){ const ac = b.querySelector('.rzv-ac'); ac.innerHTML = '<img alt="">'; ac.querySelector('img').src = u; } }).catch(()=>{});
   });
   const na = R.ov.querySelector('.rzv-na');
   na.hidden = !(qn && !shown); na.textContent = t('rzvNoAlb');
@@ -21845,7 +21843,7 @@ function rzvShow(){
   const m = ov.querySelector('.rzv-menu'); if(m) m.remove();
   if(!it){ rzvSummary(); return; }
   ov.classList.remove('end');
-  rzvFlash(rzvState(it));
+  { const st = R.done.get(it.id); rzvFlash(rzvState(it), st && st.kind === 'del'); }
   const inTr = !items.includes(it);
   ov.classList.toggle('in-tr', inTr);
   ov.querySelector('.rzv-dl').disabled = inTr;
@@ -21902,8 +21900,14 @@ function rzvPick(catId){
   if(R.searchOn) rzvSearch(false);
   rzvShow();
 }
-function rzvDelete(){
+async function rzvDelete(){   /* v379: kao svako brisanje — prvo potvrda (isti tekst kao brisanje iz pregleda) */
   const R = _rzv, it = rzvCur(); if(!R || !it || !items.includes(it)) return;
+  const np = pageCount(it), isFile = isFileItem(it);
+  const aN = autoNameParts(it.name) && !autoNameParts(it.name).tail, A = aN ? 'A' : '';
+  const text = (isFile ? t('delFileSub' + A, {name:itemShownName(it)}) : (np > 1 ? t('delDocSub' + A, {name:itemShownName(it), n:np}) : t('delImgSub' + A, {name:itemShownName(it)}))) +
+    ' ' + t('delModalTrash', {days:getTrashDays()});
+  const ok = await askConfirm({icon:'🗑️', title:(isFile || np > 1) ? t('delDocTitle') : t('delImgTitle'), text, okIcon:'🗑️', okLabel:t('barDelete')});
+  if(!ok || _rzv !== R || rzvCur() !== it || !items.includes(it)) return;
   const st = R.done.get(it.id) || {kind:'del', covers:[]};
   it.category = null;   /* u korpi se pamti kao stavka iz „Bez albuma“ (odatle je i došla) */
   moveToTrash([it]);
