@@ -1485,6 +1485,18 @@ html[data-theme="klasicna"] .home-inbox.home-inbox:active{ background:#2A2D32; }
 @media (max-width:350px){ .header-actions.five .icon-btn{ width:35px; height:35px; }
   body.hdr-five .mark-row h1{ font-size:17px; letter-spacing:.3px; } body.hdr-five .mark{ width:12px; height:12px; } }
 .exp-hdr-btn{ position:relative; }
+/* v382 (Zoran 4.12.): stanje Google Drive-a stalno vidljivo — oblak u zaglavlju (samo Android aplikacija); naslov za nijansu manji */
+.dr-hdr-mark{ position:absolute; right:-4px; bottom:-4px; width:17px; height:17px; border-radius:50%; box-sizing:border-box; border:2px solid var(--bg);
+  display:flex; align-items:center; justify-content:center; font-family:var(--font-ui); font-size:10px; font-weight:800; line-height:1; color:#fff; }
+.dr-hdr-btn.ok .dr-hdr-mark{ background:#2e9e5b; }
+.dr-hdr-btn.warn .dr-hdr-mark{ background:#e8912d; }
+.dr-hdr-btn.off .dr-hdr-mark{ background:#8a8a8a; }
+.dr-hdr-btn.off svg{ opacity:.55; }
+body.hdr-dr .mark-row h1{ font-size:23px; letter-spacing:1.4px; }
+[data-theme="klasicna"] body.hdr-dr .mark-row h1{ font-size:27px; letter-spacing:-1px; }
+body.hdr-dr .mark-title{ gap:8px; }
+@media (max-width:380px){ body.hdr-dr .mark-row h1{ font-size:20px; letter-spacing:.6px; } [data-theme="klasicna"] body.hdr-dr .mark-row h1{ font-size:23px; } }
+@media (max-width:350px){ body.hdr-dr .mark-row h1{ font-size:17px; letter-spacing:.3px; } [data-theme="klasicna"] body.hdr-dr .mark-row h1{ font-size:20px; } }
 .exp-hdr-count{ position:absolute; top:-5px; right:-6px; min-width:19px; height:19px; padding:0 5px; border-radius:10px; box-sizing:border-box;
   display:none; align-items:center; justify-content:center; font-family:var(--font-ui); font-size:11px; font-weight:800; line-height:1;
   background:var(--accent); color:var(--on-accent); border:2px solid var(--bg); }
@@ -2472,6 +2484,7 @@ header .icon-btn svg{ width:24px; height:24px; }
   border:1.5px solid color-mix(in srgb, var(--brass) 55%, transparent); }
 .note-bar svg{ width:40px; height:40px; padding:7px; box-sizing:border-box; border:2px solid currentColor; border-radius:50%; }
 .note-bar.warn span{ font-size:17px; -webkit-line-clamp:3; }
+.note-bar.long span{ font-size:17px; -webkit-line-clamp:3; }   /* v382: duži tekst stanja (oblak Drive-a) staje ceo */
 /* v255: poruka dok Arhiva radi — kružić umesto kvačice + traka (puni se kad se zna koliko je urađeno, inače klizi) */
 .note-bar.is-prog{ position:relative; }
 .note-spin{ flex:none; width:40px; height:40px; box-sizing:border-box; border-radius:50%; border:3px solid color-mix(in srgb, var(--brass) 25%, transparent); border-top-color:var(--brass); animation:aiSpin .9s linear infinite; }
@@ -2770,6 +2783,9 @@ body:not(.in-album) .mark-row.fit2 .header-actions .icon-btn{ width:36px !import
 body:not(.in-album) .mark-row.fit3{ gap:4px; }
 body:not(.in-album) .mark-row.fit3 .mark-cnt{ font-size:11px; }
 body:not(.in-album) .mark-row.fit4 .mark-title{ gap:6px; }
+body:not(.in-album) .mark-row.fit5 .header-actions{ gap:3px !important; }
+body:not(.in-album) .mark-row.fit5 .header-actions .icon-btn{ width:34px !important; height:34px !important; }
+body:not(.in-album) .mark-row.fit6 .mark-cnt{ font-size:10px; }
 .home-head .alb-icons{ margin-top:12px; }
 .home-inbox{ display:flex; align-items:center; gap:11px; width:100%; height:50px; box-sizing:border-box; padding:0 14px; margin:8px 0 6px; border-radius:14px;
   background:var(--surface-2); border:1px solid var(--line); color:var(--ink); font-family:var(--font-ui); text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent; }
@@ -3196,6 +3212,9 @@ window.pdfLibP.catch(function(e){ window.__pdfLibErr = true; console.error('pdf.
         </button>
         <button class="icon-btn exp-hdr-btn alert" id="syncHdrBtn" type="button" style="display:none;">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3"></path><polyline points="18 3 18 7 14 7"></polyline><path d="M20 12a8 8 0 0 1-14 5.3"></path><polyline points="6 21 6 17 10 17"></polyline></svg><span class="exp-hdr-count" id="syncHdrCount"></span>
+        </button>
+        <button class="icon-btn exp-hdr-btn dr-hdr-btn" id="drHdrBtn" type="button" style="display:none;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H7a5 5 0 1 1 .9-9.92A6 6 0 0 1 19.5 11a4 4 0 0 1-2 8z"></path></svg><span class="dr-hdr-mark" id="drHdrMark"></span><span class="exp-hdr-count" id="drHdrCount"></span>
         </button>
         <button class="icon-btn" id="settingsBtn" title="Podešavanja">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"></path></svg>
@@ -4699,7 +4718,7 @@ const I18N = {
       ['Korpa', 'Svako brisanje prvo traži potvrdu. Obrisano ide u korpu (Podešavanja → Korpa) i tamo čeka zadati broj dana, a zatim se trajno briše.', 'Kad obrišeš album, njegove slike i dokumenti (i iz podalbuma) idu u korpu kao jedan obrisan album. Iz korpe ga vraćaš celog ili stavku po stavku.', 'U korpi je gore red ikonica: Pretraži (delovi reči, ćirilica i latinica), Sortiraj (po datumu brisanja ili po abecedi), Izaberi sve, Isprazni i Dana (koliko dana korpa čuva obrisano). Ispod su Sve · Slike · Dokumenti.', 'Obrisani albumi su kartice na vrhu: „Vrati album“ vraća ceo album sa podalbumima i svim stavkama; dodir na karticu otvara album, gde možeš izabrati samo neke stavke i vratiti ih ili trajno obrisati.', 'Dodir na sličicu stavke je izbor (kvačica), a dodir na naziv otvara podatke: odakle je obrisana, gde će se vratiti, kada je dodata i obrisana, vrsta, od čega je nastala i rok važenja. Ako album više ne postoji, Life Archive ga pri vraćanju napravi ponovo sa istim imenom.'],
       ['Kvalitet fotografija', 'Podešavanja → Kvalitet fotografija. „Originalni kvalitet“ (podrazumevano) čuva fotografiju tačno onakvu kakva je, u punoj rezoluciji. „Ušteda prostora“ smanjuje fotografije veće od 16 MP na 16 MP i sažima ih, pa zauzimaju mnogo manje mesta, a razlika se na telefonu skoro ne vidi.', 'Izbor važi za fotografije koje dodaš od tada; već dodate ostaju kakve jesu. Video se uvek čuva u originalu. Stranice dokumenata (skener, dokument od više stranica) se i dalje smanjuju, da budu lake i čitljive.'],
       ['Rezervna kopija', 'Podešavanja → Rezervna kopija pravi jedan ZIP fajl sa svim dokumentima i albumima. Čuvaj ga van telefona, npr. na Google Drive-u.', 'Pri vraćanju biraš „Dodaj postojećim“ (samo ono što nedostaje, bez duplikata) ili „Zameni sve“. Oštećen fajl iz kopije se nikad ne uvozi, a kod „Zameni sve“ ništa se ne briše dok kopija nije uspešno vraćena. Traka na vrhu te podseti kad prođe zadati broj dana od poslednje kopije.', 'Fascikla za kopiju: izaberi je jednom, pa izvoz ide pravo u nju, bez pitanja; čuvaju se poslednje 3 kopije, starije se same brišu. Bez fascikle telefon (ili Chrome) pita gde da sačuva. Ako fascikla više nije dostupna, telefon pita, pa kopija ne propada.'],
-      ['Google Drive', 'Samo u Android aplikaciji: Podešavanja → Google Drive → „Poveži Google Drive“. Life Archive tada čuva tvoje podatke i na tvom Drive-u, u fascikli „Life Archive“, a ostale tvoje fajlove ne vidi. Prvi put prenese sve, a posle sama šalje novo i izmenjeno.', 'Svi uređaji sa istim Google nalogom imaju iste podatke: šta dodaš, izmeniš ili izbrišeš na jednom, stiže i na ostale. Kad dva uređaja izmene istu stavku, važi kasnija izmena. Na novom telefonu povežeš isti nalog i preuzmeš sve.', 'Podeli album: dugi pritisak na album → „Podeli album“, upišeš e-adresu i biraš „Samo gleda“ ili „Gleda i komentariše“. Osoba dobija e-poruku sa linkom i album gleda u Google Drive-u, bez Life Archive; pristup ukloniš na istom mestu.', '„Prekini vezu“ ne briše ništa: podaci ostaju i na telefonu i na Drive-u. Dok je Drive povezan, traka-podsetnik za rezervnu kopiju se ne pojavljuje.', 'Podrazumevano se na Drive šalje samo preko Wi-Fi-ja; to se menja u Podešavanja → Google Drive → „Samo preko Wi-Fi“. Ako se slanje velikog fajla prekine (nestane veze ili pređeš na mobilne podatke), nastavlja od mesta gde je stalo, ne iz početka.'],
+      ['Google Drive', 'Samo u Android aplikaciji: Podešavanja → Google Drive → „Poveži Google Drive“. Life Archive tada čuva tvoje podatke i na tvom Drive-u, u fascikli „Life Archive“, a ostale tvoje fajlove ne vidi. Prvi put prenese sve, a posle sama šalje novo i izmenjeno.', 'Svi uređaji sa istim Google nalogom imaju iste podatke: šta dodaš, izmeniš ili izbrišeš na jednom, stiže i na ostale. Kad dva uređaja izmene istu stavku, važi kasnija izmena. Na novom telefonu povežeš isti nalog i preuzmeš sve.', 'Podeli album: dugi pritisak na album → „Podeli album“, upišeš e-adresu i biraš „Samo gleda“ ili „Gleda i komentariše“. Osoba dobija e-poruku sa linkom i album gleda u Google Drive-u, bez Life Archive; pristup ukloniš na istom mestu.', '„Prekini vezu“ ne briše ništa: podaci ostaju i na telefonu i na Drive-u. Dok je Drive povezan, traka-podsetnik za rezervnu kopiju se ne pojavljuje.', 'Podrazumevano se na Drive šalje samo preko Wi-Fi-ja; to se menja u Podešavanja → Google Drive → „Samo preko Wi-Fi“. Ako se slanje velikog fajla prekine (nestane veze ili pređeš na mobilne podatke), nastavlja od mesta gde je stalo, ne iz početka.', 'Stanje Drive-a se uvek vidi na oblaku gore desno, pored Podešavanja: zelena kvačica = usklađeno, narandžasti uzvičnik = nešto čeka (Wi-Fi, ponovna dozvola, greška ili poslednje usklađivanje starije od 7 dana), sivi ✕ = Drive nije povezan. Dodir na oblak kaže stanje rečima, a „Otvori“ vodi u Podešavanja → Google Drive. Broj na oblaku znači izmene stigle sa drugog uređaja; dodir tada otvara njihov spisak.'],
       ['Jezik', 'Podešavanja → Jezik bira srpski, engleski (English), nemački (Deutsch), španski (Español), francuski (Français) italijanski (Italiano) ili hrvatski (Hrvatski). Promena se vidi odmah. Pri prvom pokretanju Life Archive pita za jezik; jezik telefona je već označen.'],
       ['Teme', 'Podešavanja → Tema menja izgled cele aplikacije. Izbor se pamti i čuva u rezervnoj kopiji.'],
       ['Dnevnik grešaka', 'Kad se u Life Archive desi greška, Life Archive je sama zapiše. Tada na dnu Podešavanja, pored broja verzije, stoji crvena oznaka „N greške“. Dodir otvara dnevnik: „kopiraj dnevnik“ kopira sve zapise da ih nalepiš u čet sa Claude-om, „obriši dnevnik“ ih briše. Čuva se poslednjih 20 grešaka; dnevnik ne ide u rezervnu kopiju.', 'Ako Life Archive ne uspe nešto da upiše (npr. memorija telefona je puna), gore se pojavi crveno „NIJE SAČUVANO!“. Tada odmah napravi rezervnu kopiju i oslobodi mesto na telefonu.'],
@@ -5523,7 +5542,7 @@ const I18N = {
       ['Trash', 'Every deletion asks for confirmation first. Deleted items go to the trash (Settings → Trash) and wait there for the set number of days, then they are deleted for good.', 'When you delete an album, its images and documents (also from sub-albums) go to the trash as one deleted album. From the trash you restore it whole or item by item.', 'At the top of the trash is a row of icons: Search (parts of words, Cyrillic and Latin), Sort (by deletion date or by name), Select all, Empty and Days (how many days the trash keeps deleted items). Below are All · Images · Documents.', 'Deleted albums are cards at the top: “Restore album” brings back the whole album with its sub-albums and all items; tapping the card opens the album, where you can select only some items and restore them or delete them for good.', 'Tapping an item thumbnail selects it (check mark), and tapping its name opens its details: where it was deleted from, where it will return, when it was added and deleted, type, what it was made from and validity date. If the album no longer exists, Life Archive creates it again with the same name when restoring.'],
       ['Photo quality', 'Settings → Photo quality. “Original quality” (the default) keeps each photo exactly as it is, at full resolution. “Storage saver” reduces photos larger than 16 MP to 16 MP and compresses them, so they take much less space, and on a phone the difference is hard to see.', 'The choice applies to photos you add from then on; photos already added stay as they are. Videos are always kept in original quality. Document pages (scanner, multi-page document) are still reduced, so they stay light and readable.'],
       ['Backup', 'Settings → Backup makes one ZIP file with all documents and albums. Keep it off the phone, for example on Google Drive.', 'When restoring, choose “Add to existing” (only what is missing, no duplicates) or “Replace all”. A damaged file is never imported, and with “Replace all” nothing is deleted until the backup is restored successfully. A bar at the top reminds you when the set number of days has passed since the last backup.', 'Backup folder: choose it once, and the export goes straight into it without asking; the last 3 backups are kept and older ones are deleted automatically. Without a folder the phone (or Chrome) asks where to save. If the folder is no longer available, the phone asks, so the backup is never lost.'],
-      ['Google Drive', 'Only in the Android app: Settings → Google Drive → “Connect Google Drive”. Life Archive then keeps your data on your Drive too, in the “Life Archive” folder, and does not see your other files. The first time it uploads everything, and afterwards it sends new and changed items by itself.', 'All devices with the same Google account have the same data: what you add, change or delete on one reaches the others. When two devices change the same item, the later change wins. On a new phone connect the same account and download everything.', 'Share album: long-press an album → “Share album”, type an email address and choose “View only” or “View and comment”. The person gets an email with a link and views the album in Google Drive, without Life Archive; you remove access in the same place.', '“Disconnect” deletes nothing: the data stays both on the phone and on Drive. While Drive is connected, the backup reminder bar does not appear.', 'By default, uploads to Drive happen only on Wi-Fi; you can change this in Settings → Google Drive → “Wi-Fi only”. If uploading a large file is interrupted (the connection drops or you switch to mobile data), it continues from where it stopped, not from the start.'],
+      ['Google Drive', 'Only in the Android app: Settings → Google Drive → “Connect Google Drive”. Life Archive then keeps your data on your Drive too, in the “Life Archive” folder, and does not see your other files. The first time it uploads everything, and afterwards it sends new and changed items by itself.', 'All devices with the same Google account have the same data: what you add, change or delete on one reaches the others. When two devices change the same item, the later change wins. On a new phone connect the same account and download everything.', 'Share album: long-press an album → “Share album”, type an email address and choose “View only” or “View and comment”. The person gets an email with a link and views the album in Google Drive, without Life Archive; you remove access in the same place.', '“Disconnect” deletes nothing: the data stays both on the phone and on Drive. While Drive is connected, the backup reminder bar does not appear.', 'By default, uploads to Drive happen only on Wi-Fi; you can change this in Settings → Google Drive → “Wi-Fi only”. If uploading a large file is interrupted (the connection drops or you switch to mobile data), it continues from where it stopped, not from the start.', 'Drive status is always visible on the cloud at the top right, next to Settings: green tick = in sync, orange exclamation mark = something is waiting (Wi-Fi, permission needed again, an error, or the last sync is older than 7 days), grey ✕ = Drive is not connected. Tap the cloud to see the status in words; “Open” takes you to Settings → Google Drive. A number on the cloud means changes arrived from another device; tapping it then opens their list.'],
       ['Language', 'Settings → Language chooses Serbian (Srpski), English, German (Deutsch), Spanish (Español), French (Français), Italian (Italiano) or Croatian (Hrvatski). The change is visible right away. On first start Life Archive asks for your language, with your phone’s language already selected.'],
       ['Themes', 'Settings → Theme changes the look of the whole app. The choice is remembered and saved in the backup.'],
       ['Error log', 'When an error happens in Life Archive, Life Archive records it itself. Then at the bottom of Settings, next to the version number, a red label “N errors” appears. Tapping it opens the log: “copy log” copies all records so you can paste them into the chat with Claude, “clear log” removes them. The last 20 errors are kept; the log is not part of the backup.', 'If Life Archive cannot save something (e.g. the phone storage is full), a red “NOT SAVED!” appears at the top. Then make a backup right away and free up space on the phone.'],
@@ -7010,7 +7029,8 @@ I18N.de = {
 "Alle Geräte mit demselben Google-Konto haben dieselben Daten: was du auf einem hinzufügst, änderst oder löschst, kommt auch auf den anderen an. Ändern zwei Geräte dasselbe Element, gewinnt die spätere Änderung. Verbinde auf einem neuen Telefon dasselbe Konto und lade alles herunter.",
 "Album teilen: lange auf ein Album drücken → „Album teilen“, eine E-Mail-Adresse eingeben und „Nur ansehen“ oder „Ansehen und kommentieren“ wählen. Die Person bekommt eine E-Mail mit einem Link und sieht das Album in Google Drive an, ohne Life Archive; den Zugriff entfernst du an derselben Stelle.",
 "„Trennen“ löscht nichts: die Daten bleiben sowohl auf dem Telefon als auch in Drive. Solange Drive verbunden ist, erscheint die Erinnerungsleiste für die Sicherung nicht.",
-"Standardmäßig wird nur über WLAN auf Drive hochgeladen; das änderst du unter Einstellungen → Google Drive → „Nur über WLAN“. Wird das Hochladen einer großen Datei unterbrochen (Verbindung weg oder Wechsel zu mobilen Daten), geht es dort weiter, wo es aufgehört hat, nicht von vorn."
+"Standardmäßig wird nur über WLAN auf Drive hochgeladen; das änderst du unter Einstellungen → Google Drive → „Nur über WLAN“. Wird das Hochladen einer großen Datei unterbrochen (Verbindung weg oder Wechsel zu mobilen Daten), geht es dort weiter, wo es aufgehört hat, nicht von vorn.",
+"Der Drive-Status ist immer an der Wolke oben rechts neben den Einstellungen zu sehen: grüner Haken = synchronisiert, oranges Ausrufezeichen = etwas wartet (WLAN, erneute Berechtigung, ein Fehler oder die letzte Synchronisierung ist älter als 7 Tage), graues ✕ = Drive ist nicht verbunden. Tippe auf die Wolke, um den Status in Worten zu sehen; „Öffnen“ führt zu Einstellungen → Google Drive. Eine Zahl an der Wolke bedeutet Änderungen von einem anderen Gerät; ein Tippen öffnet dann ihre Liste."
 ],
 [
 "Sprache",
@@ -8784,7 +8804,8 @@ I18N.es = {
 "Todos los dispositivos con la misma cuenta de Google tienen los mismos datos: lo que añades, cambias o eliminas en uno llega a los demás. Cuando dos dispositivos cambian el mismo elemento, gana el cambio más reciente. En un teléfono nuevo conecta la misma cuenta y descárgalo todo.",
 "Compartir álbum: mantén pulsado un álbum → “Compartir álbum”, escribe una dirección de correo y elige “Solo ver” o “Ver y comentar”. La persona recibe un correo con un enlace y ve el álbum en Google Drive, sin Life Archive; quitas el acceso en el mismo lugar.",
 "“Desconectar” no elimina nada: los datos se quedan tanto en el teléfono como en Drive. Mientras Drive está conectado, no aparece la barra de aviso de la copia de seguridad.",
-"Por defecto, a Drive solo se sube con Wi-Fi; puedes cambiarlo en Ajustes → Google Drive → «Solo con Wi-Fi». Si la subida de un archivo grande se interrumpe (se corta la conexión o pasas a datos móviles), continúa desde donde se quedó, no desde el principio."
+"Por defecto, a Drive solo se sube con Wi-Fi; puedes cambiarlo en Ajustes → Google Drive → «Solo con Wi-Fi». Si la subida de un archivo grande se interrumpe (se corta la conexión o pasas a datos móviles), continúa desde donde se quedó, no desde el principio.",
+"El estado de Drive se ve siempre en la nube de arriba a la derecha, junto a Ajustes: marca verde = sincronizado, exclamación naranja = algo está esperando (Wi-Fi, permiso de nuevo, un error o la última sincronización tiene más de 7 días), ✕ gris = Drive no está conectado. Toca la nube para ver el estado en palabras; «Abrir» te lleva a Ajustes → Google Drive. Un número en la nube indica cambios llegados de otro dispositivo; al tocarla se abre su lista."
 ],
 [
 "Idioma",
@@ -10558,7 +10579,8 @@ I18N.fr = {
 "Tous les appareils avec le même compte Google ont les mêmes données : ce que tu ajoutes, modifies ou supprimes sur l’un arrive sur les autres. Quand deux appareils modifient le même élément, c’est la modification la plus récente qui l’emporte. Sur un nouveau téléphone, connecte le même compte et télécharge tout.",
 "Partager un album : appui long sur un album → « Partager l’album », saisis une adresse e-mail et choisis « Lecture seule » ou « Lecture et commentaires ». La personne reçoit un e-mail avec un lien et voit l’album dans Google Drive, sans Life Archive ; tu retires l’accès au même endroit.",
 "« Déconnecter » ne supprime rien : les données restent à la fois sur le téléphone et dans Drive. Tant que Drive est connecté, la barre de rappel de sauvegarde n’apparaît pas.",
-"Par défaut, l’envoi vers Drive se fait uniquement en Wi-Fi ; tu peux le changer dans Paramètres → Google Drive → « Wi-Fi uniquement ». Si l’envoi d’un gros fichier est interrompu (connexion perdue ou passage aux données mobiles), il reprend là où il s’est arrêté, pas depuis le début."
+"Par défaut, l’envoi vers Drive se fait uniquement en Wi-Fi ; tu peux le changer dans Paramètres → Google Drive → « Wi-Fi uniquement ». Si l’envoi d’un gros fichier est interrompu (connexion perdue ou passage aux données mobiles), il reprend là où il s’est arrêté, pas depuis le début.",
+"L’état de Drive est toujours visible sur le nuage en haut à droite, à côté des Réglages : coche verte = synchronisé, point d’exclamation orange = quelque chose attend (Wi-Fi, autorisation à renouveler, une erreur ou dernière synchronisation de plus de 7 jours), ✕ gris = Drive n’est pas connecté. Touche le nuage pour voir l’état en mots ; « Ouvrir » mène à Réglages → Google Drive. Un nombre sur le nuage indique des modifications venues d’un autre appareil ; le toucher ouvre alors leur liste."
 ],
 [
 "Langue",
@@ -12332,7 +12354,8 @@ I18N.it = {
 "Tutti i dispositivi con lo stesso account Google hanno gli stessi dati: ciò che aggiungi, modifichi o elimini su uno arriva sugli altri. Quando due dispositivi modificano lo stesso elemento, vince la modifica più recente. Su un nuovo telefono collega lo stesso account e scarica tutto.",
 "Condividi album: tieni premuto un album → “Condividi album”, inserisci un indirizzo e-mail e scegli “Solo visualizzazione” o “Visualizzazione e commenti”. La persona riceve un’e-mail con un link e vede l’album in Google Drive, senza Life Archive; togli l’accesso nello stesso punto.",
 "“Scollega” non elimina nulla: i dati restano sia sul telefono sia in Drive. Finché Drive è collegato, la barra di promemoria del backup non compare.",
-"Per impostazione predefinita su Drive si carica solo con il Wi-Fi; puoi cambiarlo in Impostazioni → Google Drive → «Solo con Wi-Fi». Se il caricamento di un file grande si interrompe (cade la connessione o passi ai dati mobili), riprende da dove si era fermato, non dall’inizio."
+"Per impostazione predefinita su Drive si carica solo con il Wi-Fi; puoi cambiarlo in Impostazioni → Google Drive → «Solo con Wi-Fi». Se il caricamento di un file grande si interrompe (cade la connessione o passi ai dati mobili), riprende da dove si era fermato, non dall’inizio.",
+"Lo stato di Drive è sempre visibile sulla nuvola in alto a destra, accanto a Impostazioni: spunta verde = sincronizzato, punto esclamativo arancione = qualcosa è in attesa (Wi-Fi, nuova autorizzazione, un errore o ultima sincronizzazione più vecchia di 7 giorni), ✕ grigia = Drive non è collegato. Tocca la nuvola per leggere lo stato a parole; «Apri» porta a Impostazioni → Google Drive. Un numero sulla nuvola indica modifiche arrivate da un altro dispositivo; toccandola si apre il loro elenco."
 ],
 [
 "Lingua",
@@ -14074,7 +14097,8 @@ I18N.hr = {
 "Svi uređaji s istim Google računom imaju iste podatke: što dodaš, izmijeniš ili izbrišeš na jednom, stiže i na ostale. Kad dva uređaja izmijene istu stavku, vrijedi kasnija izmjena. Na novom telefonu povežeš isti račun i preuzmeš sve.",
 "Podijeli album: dugi pritisak na album → „Podijeli album”, upišeš e-adresu i biraš „Samo gleda” ili „Gleda i komentira”. Osoba dobiva e-poruku s poveznicom i album gleda u Google Driveu, bez Life Archive; pristup ukloniš na istom mjestu.",
 "„Prekini vezu” ne briše ništa: podaci ostaju i na telefonu i na Driveu. Dok je Drive povezan, traka-podsjetnik za sigurnosnu kopiju ne pojavljuje se.",
-"Zadano se na Drive šalje samo preko Wi-Fi-ja; to mijenjaš u Postavke → Google Drive → „Samo preko Wi-Fi-ja“. Ako se slanje velike datoteke prekine (nestane veze ili prijeđeš na mobilne podatke), nastavlja od mjesta gdje je stalo, ne iz početka."
+"Zadano se na Drive šalje samo preko Wi-Fi-ja; to mijenjaš u Postavke → Google Drive → „Samo preko Wi-Fi-ja“. Ako se slanje velike datoteke prekine (nestane veze ili prijeđeš na mobilne podatke), nastavlja od mjesta gdje je stalo, ne iz početka.",
+"Stanje Drive-a uvijek se vidi na oblaku gore desno, pokraj Postavki: zelena kvačica = usklađeno, narančasti uskličnik = nešto čeka (Wi-Fi, ponovno dopuštenje, pogreška ili posljednje usklađivanje starije od 7 dana), sivi ✕ = Drive nije povezan. Dodir na oblak kaže stanje riječima, a „Otvori” vodi u Postavke → Google Drive. Broj na oblaku znači izmjene stigle s drugog uređaja; dodir tada otvara njihov popis."
 ],
 [
 "Jezik",
@@ -15368,6 +15392,7 @@ function updateExpHeader(){
   expHdrBtn.classList.toggle('expired', due.some(x=>x.days < 0));
   document.getElementById('expHdrCount').textContent = due.length > 99 ? '99+' : String(due.length);
   syUpdateHeader();
+  if(typeof drHdrUpdate === 'function') drHdrUpdate();   /* v382 */
   vzSoon();   /* v214: vidžet prati rokove i izabrane dokumente */
 }
 expHdrBtn.onclick = ()=>openExpScreen();
@@ -16764,14 +16789,14 @@ function fitMarkRow(){
   /* v177: broj se nikad ne sakriva; kad ne staje ceo, red se sam prilagodi ekranu korak po korak:
      1 manji razmaci · 2 dugmad 36 px · 3 sitnija slova broja (svaka tema i širina telefona) */
   const r = document.querySelector('.mark-row'), c = document.getElementById('markCnt'); if(!r || !c) return;
-  const lv = ['fit1', 'fit2', 'fit3', 'fit4'];
+  const lv = ['fit1', 'fit2', 'fit3', 'fit4', 'fit5', 'fit6'];   /* v382: 5 dugmad 34 px, 6 broj 10 px */
   const zs = [r.querySelector('h1'), r.querySelector('.mark')].filter(Boolean);
   r.classList.remove('cnt-off', ...lv); zs.forEach(e=>{ e.style.zoom = ''; });
   if(!c.textContent || r.offsetParent === null || currentFolder) return;
   const cut = ()=>c.scrollWidth > c.clientWidth + 1 || Array.from(c.children).some(sp=>sp.scrollWidth > sp.clientWidth + 1);
   for(const k of lv){ if(!cut()) break; r.classList.add(k); }
-  /* v182: 5 — naslov i znak se smanjuju samo koliko treba (dugmad ostaju iste veličine), najviše do 60 % */
-  for(let z = 0.96; cut() && z >= 0.6; z -= 0.04) zs.forEach(e=>{ e.style.zoom = z.toFixed(2); });
+  /* v182: 5 — naslov i znak se smanjuju samo koliko treba (dugmad ostaju iste veličine); v382: najviše do ~50 % (uski telefon, oblak i velik broj) */
+  for(let z = 0.96; cut() && z >= 0.5; z -= 0.04) zs.forEach(e=>{ e.style.zoom = z.toFixed(2); });
 }
 /* v126: „Bez albuma“ — ladica (stavke koje još nisu u albumu) */
 const INBOX_SVG_HOME = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>';
@@ -17136,7 +17161,7 @@ function saveFailOn(){ return !!(_note && _note.saveFail && Date.now() < _note.u
 function showNote(text, ms, opt){
   opt = opt || {};
   if(!opt.saveFail && saveFailOn()) return;
-  _note = {text, sticky:!!opt.sticky, prog:opt.prog || null, action:opt.action || null, warn: opt.warn != null ? opt.warn : (opt.sticky ? false : noteIsWarn(String(text))),
+  _note = {text, sticky:!!opt.sticky, prog:opt.prog || null, action:opt.action || null, long:!!opt.long, warn: opt.warn != null ? opt.warn : (opt.sticky ? false : noteIsWarn(String(text))),
     saveFail:!!opt.saveFail, until:opt.saveFail ? Date.now() + (ms || 4000) - 100 : 0};
   clearTimeout(_noteTimer);
   _noteHideWait = false;
@@ -17152,7 +17177,7 @@ function hideNote(){
 function buildNoteBar(){
   const el = document.createElement('div');
   const prog = _note.sticky && !_note.warn && !_note.saveFail;   /* v255: dok Arhiva radi — kružić i traka, ne kvačica */
-  el.className = 'note-bar' + (_note.warn ? ' warn' : '') + (_note.saveFail ? ' save-fail' : '') + (prog ? ' is-prog' : ''); el.setAttribute('role', 'status');
+  el.className = 'note-bar' + (_note.warn ? ' warn' : '') + (_note.saveFail ? ' save-fail' : '') + (prog ? ' is-prog' : '') + (_note.long ? ' long' : ''); el.setAttribute('role', 'status');
   el.innerHTML = prog ? '<i class="note-spin"></i><span></span><div class="note-prog"><i></i></div>' : (_note.warn
     ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="6.5" x2="12" y2="13.5"></line><line x1="12" y1="17.5" x2="12.01" y2="17.5"></line></svg>'
     : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>')
@@ -21419,7 +21444,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 381;
+const APP_VERSION = 382;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -33927,6 +33952,7 @@ function drSave(){
   if(_drIdb){ h = Object.assign({}, _dr); delete h.files; delete h.skip; }
   try{ localStorage.setItem(DR_KEY, JSON.stringify(h)); }catch(e){ drMapErr(e); }
   if(_drIdb) drFlush();
+  drHdrUpdate();
 }
 /* upis razlike _dr.files/_dr.skip u bazu uređaja; true = sve upisano */
 function drFlush(){
@@ -34449,8 +34475,9 @@ function syAdd(list){
 function syUpdateHeader(){
   const b = document.getElementById('syncHdrBtn'); if(!b) return;
   const n = syLoad().length;
-  b.style.display = (n && !selectionMode) ? 'flex' : 'none';
+  b.style.display = (n && !selectionMode && !document.body.classList.contains('hdr-dr')) ? 'flex' : 'none';   /* v382: uz oblak — broj je na oblaku */
   document.getElementById('syncHdrCount').textContent = n > 99 ? '99+' : String(n);
+  if(window.__drHdrOk) drHdrUpdate();
 }
 function syDesc(c){
   const d = (v)=>v ? fmtExpDate(v, false) : t('syNone');
@@ -34861,7 +34888,38 @@ function drWire(){
   const w = document.getElementById('drWifiRow');
   if(w) w.onclick = ()=>{ _dr.wifi = !drWifiOnly(); if(!_dr.wifi && _dr.err === 'wifi') _dr.err = null; drSave(); drRefresh(); drSoon(500); };
 }
-function drRefresh(){ const b = document.getElementById('drSet'); if(b){ b.innerHTML = drSettingsHtml(); drWire(); } }
+function drRefresh(){ const b = document.getElementById('drSet'); if(b){ b.innerHTML = drSettingsHtml(); drWire(); } drHdrUpdate(); }
+/* v382 (Zoran 4.12.): oblak u zaglavlju — zeleno usklađeno, narandžasto nešto čeka (Wi-Fi, greška, dozvola, kopija starija od 7 dana), sivo isključeno.
+   Dodir: obaveštenje gore sa istim tekstom kao pločica Google Drive i „Otvori“ → Podešavanja › Google Drive. */
+function drHdrState(){
+  if(!_dr.on) return 'off';
+  if(_drPull || (_drProg && _drProg.total)) return 'ok';
+  if(_dr.need || _dr.err || (_dr.last && Date.now() - _dr.last > 7 * 86400000)) return 'warn';
+  return 'ok';
+}
+function drHdrUpdate(){
+  const b = document.getElementById('drHdrBtn'); if(!b || !window.__drHdrOk) return;   /* tek posle drLoad (_dr) */
+  const show = !!drNative() && !selectionMode;
+  const was = b.style.display === 'flex';
+  b.style.display = show ? 'flex' : 'none';
+  document.body.classList.toggle('hdr-dr', show);
+  if(was !== show && typeof fitMarkRow === 'function') fitMarkRow();   /* broj stavki uvek ceo (v177) */
+  if(!show) return;
+  /* „Sa drugog uređaja“ je spojeno sa oblakom: broj izmena gore desno na oblaku, posebnog dugmeta nema (mesto za broj stavki) */
+  const sy = document.getElementById('syncHdrBtn'); if(sy) sy.style.display = 'none';
+  const n = syLoad().length;
+  b.classList.toggle('alert', n > 0);
+  document.getElementById('drHdrCount').textContent = n > 99 ? '99+' : String(n);
+  const st = drHdrState();
+  ['ok', 'warn', 'off'].forEach(c=>b.classList.toggle(c, c === st));
+  document.getElementById('drHdrMark').textContent = st === 'ok' ? '✓' : st === 'warn' ? '!' : '✕';
+  b.title = t('drTile'); b.setAttribute('aria-label', t('drTile'));
+}
+function drHdrTap(){
+  if(syLoad().length){ openSyncScreen(); return; }   /* ima izmena sa drugog uređaja → spisak, kao ranije dugme */
+  const st = drHdrState();
+  showNote(t('drTile') + ': ' + drTileSub(), 6000, {long:true, warn: st !== 'ok', action:{label:t('expNoticeOpen'), fn:()=>{ openSettings(); openSettingsSub('drive'); }}});
+}
 /* tok prvog prenosa: kartica, a dok je ekran Drive-a otvoren i obaveštenje gore */
 function drProgress(){
   drRefresh();
@@ -34872,6 +34930,8 @@ function drProgress(){
 async function drBoot(){
   if(!drNative()) return;
   await drLoad();
+  window.__drHdrOk = true; drHdrUpdate();   /* v382 */
+  document.getElementById('drHdrBtn').onclick = drHdrTap;
   Skladiste.kadIzmena = ()=>{ _drDirty = true; drSoon(); };
   document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'visible') drSoon(1500); });
   window.addEventListener('online', ()=>drSoon(1000));
