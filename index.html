@@ -2823,11 +2823,6 @@ body.intro-on{ overflow:hidden; }
 .dpf-pv-k.on{ background:#5fae63; border-color:#5fae63; color:#fff; }
 .dpf-pv-d.on{ border-color:#c96a6a; color:#e79a9a; background:rgba(201,106,106,.15); }
 /* v375/v376: razvrstavanje „Bez albuma“ */
-.rzv-ban{ display:flex; align-items:center; gap:12px; width:calc(100% - 4px); margin:2px 2px 14px; padding:13px 14px; border-radius:16px; border:1.5px solid var(--brass); background:var(--brass-glow); color:var(--ink); text-align:left; font-family:var(--font-ui); cursor:pointer; }
-.rzv-ban-ic{ flex:none; color:var(--brass); display:flex; }
-.rzv-ban-tx{ flex:1; min-width:0; font-size:13.5px; line-height:1.3; color:var(--ink-dim); }
-.rzv-ban-tx b{ display:block; font-size:16px; color:var(--ink); margin-bottom:2px; }
-.rzv-ban-go{ flex:none; padding:10px 16px; border-radius:12px; background:var(--accent); color:var(--on-accent); font-weight:700; font-size:15px; }
 .rzv{ position:fixed; inset:0; z-index:54; background:var(--bg); color:var(--ink); display:flex; flex-direction:column; font-family:var(--font-ui); }
 .rzv-top{ flex:none; display:flex; align-items:center; gap:8px; padding:calc(6px + env(safe-area-inset-top, 0px)) 12px 6px; border-bottom:1px solid var(--line); }
 .rzv-x{ flex:none; width:44px; height:44px; border:0; background:none; color:var(--ink); font-size:22px; }
@@ -2835,6 +2830,8 @@ body.intro-on{ overflow:hidden; }
 .rzv-tn{ min-width:0; font-size:17px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .rzv-td{ flex:none; font-size:13.5px; color:var(--ink-dim); }
 .rzv-n{ flex:none; color:var(--ink-dim); font-size:14px; padding-right:6px; }
+.rzv-ibtn{ flex:none; width:40px; height:40px; }
+.rzv-info{ flex:none; margin:8px 14px 0; }
 .rzv-fl{ flex:none; display:flex; align-items:center; gap:8px; margin:8px 14px 0; padding:6px 6px 6px 12px; border-radius:12px; border:1px solid #5fae63; background:rgba(95,174,99,.12); font-size:14.5px; }
 .rzv-fl[hidden]{ display:none; }
 .rzv-fl-tx{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -2859,10 +2856,12 @@ body.intro-on{ overflow:hidden; }
 .rzv-q{ flex:1; min-width:0; height:100%; border:0; outline:0; background:none; color:var(--ink); font-size:16px; font-family:var(--font-ui); }
 .rzv-qx{ flex:none; width:40px; height:40px; border:0; background:none; color:var(--ink-dim); font-size:18px; }
 .rzv-al{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; }
-.rzv-a{ min-height:58px; padding:7px; border-radius:14px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font-size:14px; font-weight:600; line-height:1.15; display:flex; align-items:center; gap:7px; text-align:left; font-family:var(--font-ui); }
-.rzv-ac{ flex:none; width:30px; height:30px; border-radius:8px; overflow:hidden; background:var(--surface-2); color:var(--ink-faint); display:flex; align-items:center; justify-content:center; }
+.rzv-a{ min-height:58px; padding:7px 6px; border-radius:14px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font-size:13.5px; font-weight:600; line-height:1.15; display:flex; align-items:center; gap:7px; text-align:left; font-family:var(--font-ui); }
+.rzv-ac{ flex:none; width:24px; height:24px; border-radius:7px; overflow:hidden; background:var(--surface-2); color:var(--ink-faint); display:flex; align-items:center; justify-content:center; }
 .rzv-ac img{ width:100%; height:100%; object-fit:cover; }
-.rzv-at{ flex:1; min-width:0; overflow-wrap:anywhere; }
+.rzv-at{ flex:1; min-width:0; overflow:hidden; }
+.rzv-at > span{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:normal; word-break:normal; }
+.rzv-a.one .rzv-at > span{ display:block; white-space:nowrap; text-overflow:ellipsis; }
 .rzv-at small{ display:block; font-size:11px; font-weight:400; color:var(--ink-dim); }
 .rzv-a.rec{ border-color:var(--brass-soft); }
 .rzv-a.cur{ border:2px solid var(--brass); background:var(--brass-glow); }
@@ -4694,7 +4693,7 @@ const I18N = {
       ['Vidžet na početnom ekranu', 'U Android aplikaciji, Life Archive ima vidžet za početni ekran telefona. Postavljaš ga kao i ostale vidžete: dug pritisak na prazno mesto ekrana → Vidžeti → Life Archive. Podrazumevano je veličine ikonice: znak Life Archive i broj podsetnika koji traže pažnju (isti broj kao na zvoncetu; crven ako je neki datum prošao). Dugim pritiskom na vidžet i povlačenjem ivica ga povećavaš: tada pokazuje tri najbliža podsetnika, a još veći i do 4 izabrana dokumenta.', 'Dokument staviš na vidžet ovako: označi ga u albumu, pa Prečica → Na vidžetu. Dodir na vidžet otvara prozor preko celog ekrana sa izabranim podsetnicima i dokumentima — samo za gledanje, i bez PIN-a kad je Life Archive zaključana (zaključan telefon je zaštita); dodir na dokument ga otvara. Menja se u Life Archive: „Uredi ›“ gore desno (PIN ako je zaključana) otvara ekran tog vidžeta. Dodir na ime u naslovu ga menja (pa Sačuvaj). Možeš postaviti i više vidžeta — svaki ima svoje ime, podsetnike i dokumente; kod Prečice tada biraš na koji vidžet ide dokument. Tu biraš koji podsetnici su na vidžetu: Svi, Izabrani (kvačica pored svakog) ili Nijedan (tada samo dokumenti, bez broja); ✕ skida dokument sa vidžeta (uz potvrdu; dokument ostaje u Life Archive), a „Dodaj dokument“ dodaje nov.'],
       ['Zaključavanje', 'Samo u Android aplikaciji: Podešavanja → Zaključavanje. Biraš „Bez zaključavanja“, „PIN (4 cifre)“ ili „Šablon“, a uz to i biometriju (otisak prsta). Life Archive se zaključava pri svakom pokretanju i kad se ugasi ekran telefona; može i kad si u drugoj aplikaciji duže od zadatog vremena.', 'Na svaka 3 dana Life Archive traži PIN (ili šablon) i kad je biometrija uključena, da ga ne zaboraviš. Ako zaboraviš PIN, otključaj šablonom Life Archive (i obrnuto) ili otiskom prsta, odnosno PIN-om telefona, pa postavi nov.'],
       ['Pronađi duplikate', 'Podešavanja → Pronađi duplikate traži dva slučaja: potpuno isti fajl (pod drugim imenom ili u drugom albumu) i istu sliku u drugoj veličini ili kvalitetu. Radi na telefonu, bez interneta i bez AI.', 'Za svaku grupu Life Archive predloži šta da ostane (zeleno) i šta u korpu (crveno); krug u uglu menja izbor, a dodir na sliku otvara je preko celog ekrana, gde dva prsta uvećavaju i gde možeš odmah izabrati Zadrži ili U korpu. Ništa se ne briše samo — tek dugme dole premešta označeno u korpu, odakle se može vratiti.', 'Izmene napravljene u Označi ili Okreni i iseci se ne nude kao duplikat — namerno su napravljene.'],
-      ['Razvrstavanje „Bez albuma“', 'Kad u „Bez albuma“ ima bar dve stavke, na vrhu je traka „Razvrstaj jedno po jedno“. Posle „Kreni“ gore vidiš naziv i datum stavke, a ispod slike sve albume: jedan dodir na album premešta stavku i odmah dolazi sledeća. „+ Novi album“ je uvek prvi.', 'Prevlačenjem slike levo-desno (ili strelicama) ideš napred i nazad; stavka koju preskočiš ostaje u „Bez albuma“. Kad se vratiš na stavku koju si premestio ili stavio u korpu, iznad slike piše gde je otišla i „Vrati“, koje je vraća u „Bez albuma“; dodir na drugi album je premešta tamo. Dodir na sliku otvara je preko celog ekrana.', 'Lupa traži album po imenu; ako ga nema, „+ Novi album“ ga pravi sa upisanim imenom. Ikonica pored lupe bira redosled albuma: poslednje korišćeni, po abecedi ili kao na početnom ekranu; izbor se pamti, a redosled se ne menja dok razvrstavaš. Na kraju piše koliko je stavki otišlo u koji album; dodir na red otvara taj album.'],
+      ['Razvrstavanje „Bez albuma“', 'U „Bez albuma“ je u gornjem redu ikonica „Razvrstaj“. Ona prikazuje jednu po jednu stavku: gore su naziv i datum, a ispod slike svi albumi. Dodir na album premešta stavku tamo; slika ostaje na ekranu, a gore piše gde je otišla, uz „Vrati“. „+ Novi album“ je uvek prvi.', 'Prevlačenjem slike levo-desno (ili strelicama) ideš na sledeću i prethodnu; stavka koju preskočiš ostaje u „Bez albuma“. Kad se vratiš na stavku koju si premestio ili stavio u korpu, piše gde je otišla i „Vrati“, koje je vraća u „Bez albuma“; dodir na drugi album je premešta tamo. Dodir na sliku otvara je preko celog ekrana, a ⓘ gore ponovo prikazuje kratko objašnjenje.', 'Lupa traži album po imenu; ako ga nema, „+ Novi album“ ga pravi sa upisanim imenom. Ikonica pored lupe bira redosled albuma: poslednje korišćeni, po abecedi ili kao na početnom ekranu; izbor se pamti, a redosled se ne menja dok razvrstavaš. Na kraju piše koliko je stavki otišlo u koji album; dodir na red otvara taj album.'],
       ['Korpa', 'Svako brisanje prvo traži potvrdu. Obrisano ide u korpu (Podešavanja → Korpa) i tamo čeka zadati broj dana, a zatim se trajno briše.', 'Kad obrišeš album, njegove slike i dokumenti (i iz podalbuma) idu u korpu kao jedan obrisan album. Iz korpe ga vraćaš celog ili stavku po stavku.', 'U korpi je gore red ikonica: Pretraži (delovi reči, ćirilica i latinica), Sortiraj (po datumu brisanja ili po abecedi), Izaberi sve, Isprazni i Dana (koliko dana korpa čuva obrisano). Ispod su Sve · Slike · Dokumenti.', 'Obrisani albumi su kartice na vrhu: „Vrati album“ vraća ceo album sa podalbumima i svim stavkama; dodir na karticu otvara album, gde možeš izabrati samo neke stavke i vratiti ih ili trajno obrisati.', 'Dodir na sličicu stavke je izbor (kvačica), a dodir na naziv otvara podatke: odakle je obrisana, gde će se vratiti, kada je dodata i obrisana, vrsta, od čega je nastala i rok važenja. Ako album više ne postoji, Life Archive ga pri vraćanju napravi ponovo sa istim imenom.'],
       ['Kvalitet fotografija', 'Podešavanja → Kvalitet fotografija. „Originalni kvalitet“ (podrazumevano) čuva fotografiju tačno onakvu kakva je, u punoj rezoluciji. „Ušteda prostora“ smanjuje fotografije veće od 16 MP na 16 MP i sažima ih, pa zauzimaju mnogo manje mesta, a razlika se na telefonu skoro ne vidi.', 'Izbor važi za fotografije koje dodaš od tada; već dodate ostaju kakve jesu. Video se uvek čuva u originalu. Stranice dokumenata (skener, dokument od više stranica) se i dalje smanjuju, da budu lake i čitljive.'],
       ['Rezervna kopija', 'Podešavanja → Rezervna kopija pravi jedan ZIP fajl sa svim dokumentima i albumima. Čuvaj ga van telefona, npr. na Google Drive-u.', 'Pri vraćanju biraš „Dodaj postojećim“ (samo ono što nedostaje, bez duplikata) ili „Zameni sve“. Oštećen fajl iz kopije se nikad ne uvozi, a kod „Zameni sve“ ništa se ne briše dok kopija nije uspešno vraćena. Traka na vrhu te podseti kad prođe zadati broj dana od poslednje kopije.', 'Fascikla za kopiju: izaberi je jednom, pa izvoz ide pravo u nju, bez pitanja; čuvaju se poslednje 3 kopije, starije se same brišu. Bez fascikle telefon (ili Chrome) pita gde da sačuva. Ako fascikla više nije dostupna, telefon pita, pa kopija ne propada.'],
@@ -5518,7 +5517,7 @@ const I18N = {
       ['Home screen widget', 'In the Android app, Life Archive has a widget for the phone’s home screen. Place it like any other widget: long-press an empty spot → Widgets → Life Archive. By default it is the size of an icon: the Life Archive sign and the number of reminders that need attention (the same number as on the bell; red if a date has passed). Long-press the widget and drag its edges to make it bigger: then it shows the three nearest reminders, and when even bigger, up to 4 chosen documents.', 'To put a document on the widget, select it in its album, then Shortcut → On the widget. Tapping the widget opens a full-screen window with the chosen reminders and documents — for viewing only, and without the PIN when Life Archive is locked (a locked phone is the protection); tapping a document opens it. Changes are made in Life Archive: “Edit ›” at the top right (PIN if locked) opens that widget’s screen. Tap the name in the title to change it (then Save). You can place several widgets — each has its own name, reminders and documents; with Shortcut you then choose which widget a document goes to. There you choose which reminders are on the widget: All, Chosen (a checkbox next to each) or None (then only documents, without a number); ✕ removes a document from the widget (after confirming; it stays in Life Archive), and “Add a document” adds one.'],
       ['App lock', 'Only in the Android app: Settings → App lock. Choose “No lock”, “PIN (4 digits)” or “Pattern”, plus biometrics (fingerprint) if you like. Life Archive locks every time it starts and when the phone screen turns off; it can also lock when you are in another app for longer than the set time.', 'Every 3 days Life Archive asks for the PIN (or pattern) even with biometrics on, so you do not forget it. If you forget the PIN, unlock with the Life Archive pattern (or the other way round) or with the phone fingerprint or PIN, then set a new one.'],
       ['Find duplicates', 'Settings → Find duplicates looks for two cases: an identical file (under another name or in another album) and the same image in another size or quality. It works on the phone, without internet and without AI.', 'For each group Life Archive suggests what stays (green) and what goes to the trash (red); the circle in the corner changes the choice, and tapping the image opens it full screen, where two fingers zoom and you can choose Keep or To trash right away. Nothing is deleted on its own — only the button at the bottom moves the marked items to the trash, where they can be restored.', 'Edits made with Markup or Rotate & crop are not offered as duplicates — they were made on purpose.'],
-      ['Sorting “No album”', 'When “No album” has at least two items, a bar at the top says “Sort one by one”. After “Start” you see the item’s name and date at the top and all your albums below the image: one tap on an album moves the item and the next one comes right away. “+ New album” is always first.', 'Swipe the image left or right (or use the arrows) to go forward and back; an item you pass over stays in “No album”. When you come back to an item you moved or put in the trash, above the image you see where it went and “Undo”, which returns it to “No album”; tapping another album moves it there. Tapping the image opens it full screen.', 'The magnifier finds an album by name; if there is none, “+ New album” makes it with the typed name. The icon next to it chooses the album order: last used, by name or as on the home screen; the choice is remembered, and the order does not change while you sort. At the end you see how many items went to which album; tapping a row opens that album.'],
+      ['Sorting “No album”', 'In “No album”, the top row has the “Organize” icon. It shows one item at a time: the name and date at the top, all your albums below the image. Tapping an album moves the item there; the image stays on screen, and above it you see where it went, with “Undo”. “+ New album” is always first.', 'Swipe the image left or right (or use the arrows) for the next and previous item; an item you pass over stays in “No album”. When you come back to an item you moved or put in the trash, you see where it went and “Undo”, which returns it to “No album”; tapping another album moves it there. Tapping the image opens it full screen, and ⓘ at the top shows the short explanation again.', 'The magnifier finds an album by name; if there is none, “+ New album” makes it with the typed name. The icon next to it chooses the album order: last used, by name or as on the home screen; the choice is remembered, and the order does not change while you sort. At the end you see how many items went to which album; tapping a row opens that album.'],
       ['Trash', 'Every deletion asks for confirmation first. Deleted items go to the trash (Settings → Trash) and wait there for the set number of days, then they are deleted for good.', 'When you delete an album, its images and documents (also from sub-albums) go to the trash as one deleted album. From the trash you restore it whole or item by item.', 'At the top of the trash is a row of icons: Search (parts of words, Cyrillic and Latin), Sort (by deletion date or by name), Select all, Empty and Days (how many days the trash keeps deleted items). Below are All · Images · Documents.', 'Deleted albums are cards at the top: “Restore album” brings back the whole album with its sub-albums and all items; tapping the card opens the album, where you can select only some items and restore them or delete them for good.', 'Tapping an item thumbnail selects it (check mark), and tapping its name opens its details: where it was deleted from, where it will return, when it was added and deleted, type, what it was made from and validity date. If the album no longer exists, Life Archive creates it again with the same name when restoring.'],
       ['Photo quality', 'Settings → Photo quality. “Original quality” (the default) keeps each photo exactly as it is, at full resolution. “Storage saver” reduces photos larger than 16 MP to 16 MP and compresses them, so they take much less space, and on a phone the difference is hard to see.', 'The choice applies to photos you add from then on; photos already added stay as they are. Videos are always kept in original quality. Document pages (scanner, multi-page document) are still reduced, so they stay light and readable.'],
       ['Backup', 'Settings → Backup makes one ZIP file with all documents and albums. Keep it off the phone, for example on Google Drive.', 'When restoring, choose “Add to existing” (only what is missing, no duplicates) or “Replace all”. A damaged file is never imported, and with “Replace all” nothing is deleted until the backup is restored successfully. A bar at the top reminds you when the set number of days has passed since the last backup.', 'Backup folder: choose it once, and the export goes straight into it without asking; the last 3 backups are kept and older ones are deleted automatically. Without a folder the phone (or Chrome) asks where to save. If the folder is no longer available, the phone asks, so the backup is never lost.'],
@@ -5755,7 +5754,7 @@ Object.assign(I18N.sr, {
   copiedTo: 'Kopirano u „{name}“.', bkSaved: 'Rezervna kopija sačuvana.', bkDirFallback: 'Fascikla nije dostupna — kopija sačuvana preuzimanjem.',
   inTrashImg: 'Ova slika je u korpi (Podešavanja → korpa).', bkDirOffWeb: 'Rezervna kopija ide ponovo preko preuzimanja.', restoredAlbum: 'Vraćeni album', itemDefault: 'Stavka',
   addedPart: 'Sačuvano {a} od {b}. Ostali nisu sačuvani.', rcvPart: 'Sačuvano {a} od {b}. Ostali nisu sačuvani — Life Archive će ih pokušati ponovo.',
-  dpfTile:'Pronađi duplikate', dpfTileSub:'Iste slike i fajlovi · ništa se ne briše samo', dpfScan:'Tražim duplikate… {n} / {m}', dpfNone:'Nema duplikata.', dpfSum:'Grupa: {g} · predloženo za korpu: {n} ({mb})', dpfX:'Potpuno isti fajl', dpfXSub:'Sigurno isti sadržaj, drugo ime ili album', dpfS:'Ista slika, druga veličina', dpfSSub:'Verovatno ista — pogledaj pre brisanja', dpfKeep:'✓ Zadrži', dpfDel:'🗑 U korpu', dpfHint:'Krug = zadrži · dodir na sliku otvara je preko celog ekrana', dpfGo:'Premesti označene u korpu ({n})', dpfDone:'Premešteno u korpu: {n}.', dpfOne:'Bar jedna stavka iz grupe ostaje.', rzvBan:'Razvrstaj jedno po jedno', rzvBanSub:'Vidiš stavku, dodirneš album, ide sledeća', rzvGo:'Kreni', rzvHead:'Razvrstavanje', rzvPut:'Stavi u album', rzvRecent:'poslednje korišćeni prvi', rzvNew:'+ Novi album', rzvBack:'Nazad na stavke', rzvDel:'🗑 U korpu', rzvMoved:'{name} → {alb}', rzvTrashed:'{name} → korpa', rzvDone:'Gotovo', rzvEmpty:'„Bez albuma“ je prazan', rzvLeft:'U „Bez albuma“ ostalo: {n}', rzvInTrash:'U korpi', rzvRowHint:'Dodir na album otvara ga', rzvClose:'Zatvori', rzvTap:'prevuci levo-desno · dodir na sliku = ceo ekran', rzvSrch:'Traži album', rzvSortT:'Redosled albuma', rzvSortRec:'Poslednje korišćeni', rzvSortHome:'Kao na početnom ekranu', rzvNoAlb:'Nema takvog albuma — „+ Novi album“ ga pravi sa ovim imenom.',
+  dpfTile:'Pronađi duplikate', dpfTileSub:'Iste slike i fajlovi · ništa se ne briše samo', dpfScan:'Tražim duplikate… {n} / {m}', dpfNone:'Nema duplikata.', dpfSum:'Grupa: {g} · predloženo za korpu: {n} ({mb})', dpfX:'Potpuno isti fajl', dpfXSub:'Sigurno isti sadržaj, drugo ime ili album', dpfS:'Ista slika, druga veličina', dpfSSub:'Verovatno ista — pogledaj pre brisanja', dpfKeep:'✓ Zadrži', dpfDel:'🗑 U korpu', dpfHint:'Krug = zadrži · dodir na sliku otvara je preko celog ekrana', dpfGo:'Premesti označene u korpu ({n})', dpfDone:'Premešteno u korpu: {n}.', dpfOne:'Bar jedna stavka iz grupe ostaje.', rzvIco:'Razvrstaj', rzvInfo:'Gore je stavka, ispod nje albumi. Dodir na album premešta stavku tamo — slika ostaje na ekranu, a gore piše gde je otišla, uz „Vrati“. Prevuci levo-desno (ili strelice ‹ ›) za sledeću i prethodnu. Lupa traži album, ikonica pored nje menja redosled albuma.', rzvHead:'Razvrstavanje', rzvPut:'Stavi u album', rzvRecent:'poslednje korišćeni prvi', rzvNew:'+ Novi album', rzvBack:'Nazad na stavke', rzvDel:'🗑 U korpu', rzvMoved:'{name} → {alb}', rzvTrashed:'{name} → korpa', rzvDone:'Gotovo', rzvEmpty:'„Bez albuma“ je prazan', rzvLeft:'U „Bez albuma“ ostalo: {n}', rzvInTrash:'U korpi', rzvRowHint:'Dodir na album otvara ga', rzvClose:'Zatvori', rzvTap:'prevuci levo-desno · dodir na sliku = ceo ekran', rzvSrch:'Traži album', rzvSortT:'Redosled albuma', rzvSortRec:'Poslednje korišćeni', rzvSortHome:'Kao na početnom ekranu', rzvNoAlb:'Nema takvog albuma — „+ Novi album“ ga pravi sa ovim imenom.',
   trTile: 'Korpa', langTile: 'Jezik · language', langHint: 'Promena se vidi odmah. Pri prvom pokretanju Life Archive pita za jezik; jezik telefona je već označen.',
   setTitle: 'Podešavanja', backAria: 'Nazad', cfOkDef: 'U redu', cfCancel: 'Otkaži',
   themeTile: 'Tema', themeHint: 'Promena se vidi odmah. Izbor se pamti i čuva u rezervnoj kopiji.',
@@ -5789,7 +5788,7 @@ Object.assign(I18N.en, {
   copiedTo: 'Copied to “{name}”.', bkSaved: 'Backup saved.', bkDirFallback: 'Folder not available — backup saved as a download.',
   inTrashImg: 'This image is in the trash (Settings → trash).', bkDirOffWeb: 'The backup is saved as a download again.', restoredAlbum: 'Restored album', itemDefault: 'Item',
   addedPart: 'Saved {a} of {b}. The rest were not saved.', rcvPart: 'Saved {a} of {b}. The rest were not saved — Life Archive will try them again.',
-  dpfTile:'Find duplicates', dpfTileSub:'Identical images and files · nothing is deleted on its own', dpfScan:'Looking for duplicates… {n} / {m}', dpfNone:'No duplicates.', dpfSum:'Groups: {g} · suggested for the trash: {n} ({mb})', dpfX:'Identical file', dpfXSub:'Surely the same content, different name or album', dpfS:'Same image, different size', dpfSSub:'Probably the same — take a look before deleting', dpfKeep:'✓ Keep', dpfDel:'🗑 To trash', dpfHint:'Circle = keep · tap the image to open it full screen', dpfGo:'Move marked to trash ({n})', dpfDone:'Moved to trash: {n}.', dpfOne:'At least one item of the group stays.', rzvBan:'Sort one by one', rzvBanSub:'See an item, tap an album, the next one comes', rzvGo:'Start', rzvHead:'Sorting', rzvPut:'Put in album', rzvRecent:'last used first', rzvNew:'+ New album', rzvBack:'Back to the items', rzvDel:'🗑 To trash', rzvMoved:'{name} → {alb}', rzvTrashed:'{name} → trash', rzvDone:'Done', rzvEmpty:'“No album” is empty', rzvLeft:'Left in “No album”: {n}', rzvInTrash:'In the trash', rzvRowHint:'Tap an album to open it', rzvClose:'Close', rzvTap:'swipe left-right · tap the image = full screen', rzvSrch:'Find album', rzvSortT:'Album order', rzvSortRec:'Last used', rzvSortHome:'As on the home screen', rzvNoAlb:'No such album — “+ New album” makes it with this name.',
+  dpfTile:'Find duplicates', dpfTileSub:'Identical images and files · nothing is deleted on its own', dpfScan:'Looking for duplicates… {n} / {m}', dpfNone:'No duplicates.', dpfSum:'Groups: {g} · suggested for the trash: {n} ({mb})', dpfX:'Identical file', dpfXSub:'Surely the same content, different name or album', dpfS:'Same image, different size', dpfSSub:'Probably the same — take a look before deleting', dpfKeep:'✓ Keep', dpfDel:'🗑 To trash', dpfHint:'Circle = keep · tap the image to open it full screen', dpfGo:'Move marked to trash ({n})', dpfDone:'Moved to trash: {n}.', dpfOne:'At least one item of the group stays.', rzvIco:'Organize', rzvInfo:'The item is at the top, the albums below it. Tapping an album moves the item there — the image stays on screen, and above it you see where it went, with “Undo”. Swipe left or right (or use the arrows ‹ ›) for the next and previous item. The magnifier finds an album, the icon next to it changes the album order.', rzvHead:'Sorting', rzvPut:'Put in album', rzvRecent:'last used first', rzvNew:'+ New album', rzvBack:'Back to the items', rzvDel:'🗑 To trash', rzvMoved:'{name} → {alb}', rzvTrashed:'{name} → trash', rzvDone:'Done', rzvEmpty:'“No album” is empty', rzvLeft:'Left in “No album”: {n}', rzvInTrash:'In the trash', rzvRowHint:'Tap an album to open it', rzvClose:'Close', rzvTap:'swipe left-right · tap the image = full screen', rzvSrch:'Find album', rzvSortT:'Album order', rzvSortRec:'Last used', rzvSortHome:'As on the home screen', rzvNoAlb:'No such album — “+ New album” makes it with this name.',
   trTile: 'Trash', langTile: 'Language', langHint: 'The change is visible right away. On first start Life Archive asks for your language, with your phone’s language already selected.',
   setTitle: 'Settings', backAria: 'Back', cfOkDef: 'OK', cfCancel: 'Cancel',
   themeTile: 'Theme', themeHint: 'The change is visible right away. Your choice is remembered and saved in the backup.',
@@ -6980,8 +6979,8 @@ I18N.de = {
 ],
 [
 "„Ohne Album“ einsortieren",
-"Wenn in „Ohne Album“ mindestens zwei Elemente liegen, steht oben die Leiste „Einzeln einsortieren“. Nach „Los“ siehst du oben Name und Datum des Elements und unter dem Bild alle Alben: Ein Tippen auf ein Album verschiebt das Element, und sofort kommt das nächste. „+ Neues Album“ steht immer an erster Stelle.",
-"Wische das Bild nach links oder rechts (oder nutze die Pfeile), um vor- und zurückzugehen; ein übergangenes Element bleibt in „Ohne Album“. Kehrst du zu einem Element zurück, das du verschoben oder in den Papierkorb gelegt hast, steht über dem Bild, wohin es ging, und „Rückgängig“, das es nach „Ohne Album“ zurückbringt; ein Tippen auf ein anderes Album verschiebt es dorthin. Tippen auf das Bild öffnet es im Vollbild.",
+"In „Ohne Album“ steht in der oberen Reihe das Symbol „Einordnen“. Es zeigt ein Element nach dem anderen: oben Name und Datum, unter dem Bild alle Alben. Ein Tippen auf ein Album verschiebt das Element dorthin; das Bild bleibt auf dem Bildschirm, und darüber steht, wohin es ging, mit „Rückgängig“. „+ Neues Album“ steht immer an erster Stelle.",
+"Wische das Bild nach links oder rechts (oder nutze die Pfeile) für das nächste und vorherige Element; ein übergangenes Element bleibt in „Ohne Album“. Kehrst du zu einem Element zurück, das du verschoben oder in den Papierkorb gelegt hast, steht dort, wohin es ging, und „Rückgängig“, das es nach „Ohne Album“ zurückbringt; ein Tippen auf ein anderes Album verschiebt es dorthin. Tippen auf das Bild öffnet es im Vollbild, und ⓘ oben zeigt die kurze Erklärung erneut.",
 "Die Lupe sucht ein Album nach Namen; gibt es keins, legt „+ Neues Album“ es mit dem eingegebenen Namen an. Das Symbol daneben wählt die Reihenfolge der Alben: zuletzt benutzt, nach Name oder wie auf dem Startbildschirm; die Wahl wird gespeichert, und beim Einsortieren ändert sich die Reihenfolge nicht. Am Ende steht, wie viele Elemente in welches Album gegangen sind; Tippen auf eine Zeile öffnet das Album."
 ],
 [
@@ -7381,9 +7380,8 @@ I18N.de = {
 "dpfGo": "Markierte in den Papierkorb ({n})",
 "dpfDone": "In den Papierkorb verschoben: {n}.",
 "dpfOne": "Mindestens ein Element der Gruppe bleibt.",
-"rzvBan": "Einzeln einsortieren",
-"rzvBanSub": "Element sehen, Album antippen, das nächste kommt",
-"rzvGo": "Los",
+"rzvIco": "Einordnen",
+"rzvInfo": "Oben ist das Element, darunter die Alben. Ein Tippen auf ein Album verschiebt das Element dorthin – das Bild bleibt auf dem Bildschirm, und darüber steht, wohin es ging, mit „Rückgängig“. Wische nach links oder rechts (oder nutze die Pfeile ‹ ›) für das nächste und vorherige Element. Die Lupe sucht ein Album, das Symbol daneben ändert die Reihenfolge der Alben.",
 "rzvHead": "Einsortieren",
 "rzvPut": "In Album legen",
 "rzvRecent": "zuletzt benutzte zuerst",
@@ -8755,8 +8753,8 @@ I18N.es = {
 ],
 [
 "Ordenar “Sin álbum”",
-"Cuando “Sin álbum” tiene al menos dos elementos, arriba aparece la barra “Ordenar uno por uno”. Tras “Empezar” ves arriba el nombre y la fecha del elemento, y debajo de la imagen todos los álbumes: un toque en un álbum mueve el elemento y enseguida llega el siguiente. “+ Nuevo álbum” siempre va primero.",
-"Desliza la imagen a izquierda o derecha (o usa las flechas) para avanzar y retroceder; un elemento que pasas se queda en “Sin álbum”. Al volver a un elemento que moviste o enviaste a la papelera, encima de la imagen ves adónde fue y “Deshacer”, que lo devuelve a “Sin álbum”; un toque en otro álbum lo mueve allí. Al tocar la imagen se abre a pantalla completa.",
+"En “Sin álbum”, la fila superior tiene el icono “Clasificar”. Muestra un elemento cada vez: arriba el nombre y la fecha, y debajo de la imagen todos los álbumes. Un toque en un álbum mueve el elemento allí; la imagen se queda en pantalla y arriba ves adónde fue, con “Deshacer”. “+ Nuevo álbum” siempre va primero.",
+"Desliza la imagen a izquierda o derecha (o usa las flechas) para el siguiente y el anterior; un elemento que pasas se queda en “Sin álbum”. Al volver a un elemento que moviste o enviaste a la papelera, ves adónde fue y “Deshacer”, que lo devuelve a “Sin álbum”; un toque en otro álbum lo mueve allí. Al tocar la imagen se abre a pantalla completa, y ⓘ arriba vuelve a mostrar la breve explicación.",
 "La lupa busca un álbum por nombre; si no existe, “+ Nuevo álbum” lo crea con el nombre escrito. El icono de al lado elige el orden de los álbumes: usados por última vez, por nombre o como en la pantalla de inicio; la elección se recuerda, y el orden no cambia mientras ordenas. Al final ves cuántos elementos fueron a cada álbum; al tocar una fila se abre ese álbum."
 ],
 [
@@ -9156,9 +9154,8 @@ I18N.es = {
 "dpfGo": "Mover marcados a la papelera ({n})",
 "dpfDone": "Movido a la papelera: {n}.",
 "dpfOne": "Al menos un elemento del grupo se queda.",
-"rzvBan": "Ordenar uno por uno",
-"rzvBanSub": "Ves un elemento, tocas un álbum, llega el siguiente",
-"rzvGo": "Empezar",
+"rzvIco": "Clasificar",
+"rzvInfo": "Arriba está el elemento y debajo los álbumes. Un toque en un álbum mueve el elemento allí: la imagen se queda en pantalla y arriba ves adónde fue, con “Deshacer”. Desliza a izquierda o derecha (o usa las flechas ‹ ›) para el siguiente y el anterior. La lupa busca un álbum y el icono de al lado cambia el orden de los álbumes.",
 "rzvHead": "Ordenar",
 "rzvPut": "Poner en álbum",
 "rzvRecent": "los últimos usados primero",
@@ -10530,8 +10527,8 @@ I18N.fr = {
 ],
 [
 "Trier «\u00a0Sans album\u00a0»",
-"Quand «\u00a0Sans album\u00a0» contient au moins deux éléments, une barre «\u00a0Trier un par un\u00a0» apparaît en haut. Après «\u00a0Commencer\u00a0», tu vois en haut le nom et la date de l’élément, et sous l’image tous les albums\u00a0: un toucher sur un album déplace l’élément et le suivant arrive aussitôt. «\u00a0+ Nouvel album\u00a0» est toujours en premier.",
-"Fais glisser l’image à gauche ou à droite (ou utilise les flèches) pour avancer et reculer\u00a0; un élément que tu passes reste dans «\u00a0Sans album\u00a0». Quand tu reviens sur un élément que tu as déplacé ou mis à la corbeille, au-dessus de l’image tu vois où il est allé et «\u00a0Annuler\u00a0», qui le remet dans «\u00a0Sans album\u00a0»\u00a0; un toucher sur un autre album l’y déplace. Toucher l’image l’ouvre en plein écran.",
+"Dans «\u00a0Sans album\u00a0», la rangée du haut contient l’icône «\u00a0Classer\u00a0». Elle montre un élément à la fois\u00a0: en haut le nom et la date, sous l’image tous les albums. Un toucher sur un album y déplace l’élément\u00a0; l’image reste à l’écran, et au-dessus tu vois où il est allé, avec «\u00a0Annuler\u00a0». «\u00a0+ Nouvel album\u00a0» est toujours en premier.",
+"Fais glisser l’image à gauche ou à droite (ou utilise les flèches) pour l’élément suivant et précédent\u00a0; un élément que tu passes reste dans «\u00a0Sans album\u00a0». Quand tu reviens sur un élément que tu as déplacé ou mis à la corbeille, tu vois où il est allé et «\u00a0Annuler\u00a0», qui le remet dans «\u00a0Sans album\u00a0»\u00a0; un toucher sur un autre album l’y déplace. Toucher l’image l’ouvre en plein écran, et ⓘ en haut affiche de nouveau la courte explication.",
 "La loupe cherche un album par son nom\u00a0; s’il n’existe pas, «\u00a0+ Nouvel album\u00a0» le crée avec le nom saisi. L’icône à côté choisit l’ordre des albums\u00a0: derniers utilisés, par nom ou comme sur l’écran d’accueil\u00a0; le choix est mémorisé, et l’ordre ne change pas pendant le tri. À la fin, tu vois combien d’éléments sont allés dans chaque album\u00a0; toucher une ligne ouvre cet album."
 ],
 [
@@ -10931,9 +10928,8 @@ I18N.fr = {
 "dpfGo": "Mettre les éléments marqués à la corbeille ({n})",
 "dpfDone": "Mis à la corbeille : {n}.",
 "dpfOne": "Au moins un élément du groupe reste.",
-"rzvBan": "Trier un par un",
-"rzvBanSub": "Tu vois un élément, tu touches un album, le suivant arrive",
-"rzvGo": "Commencer",
+"rzvIco": "Classer",
+"rzvInfo": "L’élément est en haut, les albums en dessous. Un toucher sur un album y déplace l’élément — l’image reste à l’écran, et au-dessus tu vois où il est allé, avec «\u00a0Annuler\u00a0». Fais glisser à gauche ou à droite (ou utilise les flèches ‹ ›) pour l’élément suivant et précédent. La loupe cherche un album, l’icône à côté change l’ordre des albums.",
 "rzvHead": "Tri",
 "rzvPut": "Mettre dans un album",
 "rzvRecent": "derniers utilisés d’abord",
@@ -12305,8 +12301,8 @@ I18N.it = {
 ],
 [
 "Riordinare “Senza album”",
-"Quando “Senza album” contiene almeno due elementi, in alto compare la barra “Ordina uno alla volta”. Dopo “Inizia” vedi in alto il nome e la data dell’elemento e sotto l’immagine tutti gli album: un tocco su un album sposta l’elemento e arriva subito il successivo. “+ Nuovo album” è sempre il primo.",
-"Scorri l’immagine a sinistra o a destra (o usa le frecce) per andare avanti e indietro; un elemento che salti resta in “Senza album”. Quando torni su un elemento che hai spostato o messo nel cestino, sopra l’immagine vedi dove è andato e “Annulla”, che lo riporta in “Senza album”; un tocco su un altro album lo sposta lì. Toccando l’immagine si apre a schermo intero.",
+"In “Senza album”, la riga in alto ha l’icona “Smista”. Mostra un elemento alla volta: in alto il nome e la data, sotto l’immagine tutti gli album. Un tocco su un album sposta lì l’elemento; l’immagine resta sullo schermo e sopra vedi dove è andato, con “Annulla”. “+ Nuovo album” è sempre il primo.",
+"Scorri l’immagine a sinistra o a destra (o usa le frecce) per il successivo e il precedente; un elemento che salti resta in “Senza album”. Quando torni su un elemento che hai spostato o messo nel cestino, vedi dove è andato e “Annulla”, che lo riporta in “Senza album”; un tocco su un altro album lo sposta lì. Toccando l’immagine si apre a schermo intero, e ⓘ in alto mostra di nuovo la breve spiegazione.",
 "La lente cerca un album per nome; se non c’è, “+ Nuovo album” lo crea con il nome scritto. L’icona accanto sceglie l’ordine degli album: ultimi usati, per nome o come nella schermata iniziale; la scelta viene ricordata, e l’ordine non cambia mentre riordini. Alla fine vedi quanti elementi sono andati in ogni album; toccando una riga si apre quell’album."
 ],
 [
@@ -12706,9 +12702,8 @@ I18N.it = {
 "dpfGo": "Sposta i selezionati nel cestino ({n})",
 "dpfDone": "Spostati nel cestino: {n}.",
 "dpfOne": "Almeno un elemento del gruppo resta.",
-"rzvBan": "Ordina uno alla volta",
-"rzvBanSub": "Vedi un elemento, tocchi un album, arriva il successivo",
-"rzvGo": "Inizia",
+"rzvIco": "Smista",
+"rzvInfo": "In alto c’è l’elemento, sotto gli album. Un tocco su un album sposta lì l’elemento: l’immagine resta sullo schermo e sopra vedi dove è andato, con “Annulla”. Scorri a sinistra o a destra (o usa le frecce ‹ ›) per il successivo e il precedente. La lente cerca un album, l’icona accanto cambia l’ordine degli album.",
 "rzvHead": "Riordino",
 "rzvPut": "Metti nell’album",
 "rzvRecent": "ultimi usati per primi",
@@ -14048,8 +14043,8 @@ I18N.hr = {
 ],
 [
 "Razvrstavanje „Bez albuma”",
-"Kad u „Bez albuma” ima barem dvije stavke, na vrhu je traka „Razvrstaj jednu po jednu”. Nakon „Kreni” gore vidiš naziv i datum stavke, a ispod slike sve albume: jedan dodir na album premješta stavku i odmah dolazi sljedeća. „+ Novi album” je uvijek prvi.",
-"Povlačenjem slike lijevo-desno (ili strelicama) ideš naprijed i natrag; stavka koju preskočiš ostaje u „Bez albuma”. Kad se vratiš na stavku koju si premjestio ili stavio u koš, iznad slike piše kamo je otišla i „Vrati”, koje je vraća u „Bez albuma”; dodir na drugi album je premješta tamo. Dodir na sliku otvara je preko cijelog zaslona.",
+"U „Bez albuma” je u gornjem redu ikona „Razvrstaj”. Ona prikazuje jednu po jednu stavku: gore su naziv i datum, a ispod slike svi albumi. Dodir na album premješta stavku tamo; slika ostaje na zaslonu, a gore piše kamo je otišla, uz „Vrati”. „+ Novi album” je uvijek prvi.",
+"Povlačenjem slike lijevo-desno (ili strelicama) ideš na sljedeću i prethodnu; stavka koju preskočiš ostaje u „Bez albuma”. Kad se vratiš na stavku koju si premjestio ili stavio u koš, piše kamo je otišla i „Vrati”, koje je vraća u „Bez albuma”; dodir na drugi album je premješta tamo. Dodir na sliku otvara je preko cijelog zaslona, a ⓘ gore ponovno prikazuje kratko objašnjenje.",
 "Povećalo traži album po imenu; ako ga nema, „+ Novi album” ga stvara s upisanim imenom. Ikona pokraj povećala bira redoslijed albuma: posljednje korišteni, po abecedi ili kao na početnom zaslonu; izbor se pamti, a redoslijed se ne mijenja dok razvrstavaš. Na kraju piše koliko je stavki otišlo u koji album; dodir na red otvara taj album."
 ],
 [
@@ -14481,9 +14476,8 @@ I18N.hr = {
 "dpfGo": "Premjesti označene u koš ({n})",
 "dpfDone": "Premješteno u koš: {n}.",
 "dpfOne": "Barem jedna stavka iz grupe ostaje.",
-"rzvBan": "Razvrstaj jednu po jednu",
-"rzvBanSub": "Vidiš stavku, dodirneš album, dolazi sljedeća",
-"rzvGo": "Kreni",
+"rzvIco": "Razvrstaj",
+"rzvInfo": "Gore je stavka, ispod nje albumi. Dodir na album premješta stavku tamo — slika ostaje na zaslonu, a gore piše kamo je otišla, uz „Vrati”. Povuci lijevo-desno (ili strelice ‹ ›) za sljedeću i prethodnu. Povećalo traži album, ikona pokraj njega mijenja redoslijed albuma.",
 "rzvHead": "Razvrstavanje",
 "rzvPut": "Stavi u album",
 "rzvRecent": "posljednje korišteni prvi",
@@ -16518,6 +16512,8 @@ function sysLabel(){ return t(SYS_KEYS[allKind] || 'sysAll'); }
 /* Ikonica za dodavanje slika/dokumenata sa telefona (razlikuje se od ikonice "Novi album") */
 const FOLDER_PLUS_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A2 2 0 0 1 5 5.5h4l2 2h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><line x1="12" y1="10.5" x2="12" y2="16"></line><line x1="9.25" y1="13.25" x2="14.75" y2="13.25"></line></svg>';
 const PHOTO_PLUS_SVG = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h8"></path><polyline points="3 17 8.5 12 13 16.5 15.5 14 20 18"></polyline><circle cx="8.5" cy="9.5" r="1.3"></circle><line x1="19" y1="2.5" x2="19" y2="8.5"></line><line x1="16" y1="5.5" x2="22" y2="5.5"></line></svg>';
+/* v378: ikonica „Razvrstaj“ (gornji red u „Bez albuma“ i razvrstavanje) */
+const RZV_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="13" height="16" rx="2"></rect><path d="M19 8v10a2 2 0 0 1-2 2"></path><polyline points="7 12 9.5 14.5 13 10"></polyline></svg>';
 const SEARCH_SVG = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>';
 const SORT_SVG = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16"></path><polyline points="3.5 16.5 7 20 10.5 16.5"></polyline><path d="M17 20V4"></path><polyline points="13.5 7.5 17 4 20.5 7.5"></polyline></svg>';
 const ZS_ICO_SVG = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"></rect><line x1="8" y1="8" x2="16" y2="8"></line><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="16" x2="12.5" y2="16"></line><text x="16.5" y="18.5" font-size="6.5" text-anchor="middle" stroke="none" fill="currentColor" font-weight="700">Σ</text></svg>';
@@ -17595,11 +17591,11 @@ function _renderView(){
       ico('alb-ico-sort', SORT_SVG, t('icoSort'), ()=>openSortChoice());
       ico('alb-ico-merge', MERGE_SVG, t('icoMerge'), ()=>startMerge());
       ico('alb-ico-list', ZS_ICO_SVG, t('icoList'), ()=>startZsPick());   /* v156: Zbirni spisak, isti način kao Spoji */
+      if(currentFolder === INBOX && totalHere) ico('alb-ico-rzv', RZV_SVG.replace('width="26" height="26"', 'width="25" height="25"'), t('rzvIco'), ()=>rzvStart());   /* v378 (Zoran 4.12.): umesto trake */
       albumHead.appendChild(row);
     }
     albumHeaderZone.appendChild(albumHead);
     if(searchOpen && _ask && !selectionMode){ askRender(); return; }   /* v160 */
-    if(currentFolder === INBOX && !selectionMode && !searchOpen && !q && totalHere >= 2) contentArea.appendChild(rzvBanner());   /* v375 */
 
     /* Podalbumi na vrhu, ispod njih slike samog albuma */
     const shownSubs = q ? subs.filter(c=>hitWords(normalizeSr(c.name), q)) : subs;
@@ -21421,7 +21417,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 377;
+const APP_VERSION = 378;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -21698,23 +21694,12 @@ function dpfRender(){
    v377: „Vrati“ važi za stavku na ekranu (nestaje na sledećoj, vraća se kad se vratiš na nju), lupa kao glavna pretraga (hitWords), bez „Preskoči“.
    Redosled albuma se određuje na početku (i kad korisnik izabere drugi), a ne menja se posle dodira, da prst uvek nađe isto mesto. */
 const RZV_KEY = 'rzvRecent', RZV_SORT = 'rzvSort';
-const RZV_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="13" height="16" rx="2"></rect><path d="M19 8v10a2 2 0 0 1-2 2"></path><polyline points="7 12 9.5 14.5 13 10"></polyline></svg>';
 const RZV_SORT_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"></path></svg>';
 const RZV_FOLDER_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2.5h8a2 2 0 012 2V17a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path></svg>';
 let _rzv = null;
 function rzvRecent(){ try{ const v = JSON.parse(localStorage.getItem(LS_PREFIX + RZV_KEY) || '[]'); return Array.isArray(v) ? v : []; }catch(e){ return []; } }
 function rzvRecentAdd(id){ const v = [id].concat(rzvRecent().filter(x=>x !== id)).slice(0, 12); try{ localStorage.setItem(LS_PREFIX + RZV_KEY, JSON.stringify(v)); }catch(e){} }
 function rzvSortMode(){ let v = ''; try{ v = localStorage.getItem(LS_PREFIX + RZV_SORT) || ''; }catch(e){} return v === 'abc' || v === 'home' ? v : 'rec'; }
-function rzvBanner(){
-  const b = document.createElement('button');
-  b.type = 'button'; b.className = 'rzv-ban';
-  b.innerHTML = '<span class="rzv-ban-ic">' + RZV_SVG + '</span><span class="rzv-ban-tx"><b></b><span></span></span><span class="rzv-ban-go"></span>';
-  b.querySelector('b').textContent = t('rzvBan');
-  b.querySelector('.rzv-ban-tx span').textContent = t('rzvBanSub');
-  b.querySelector('.rzv-ban-go').textContent = t('rzvGo');
-  b.onclick = ()=>rzvStart();
-  return b;
-}
 function rzvOrder(){
   const mode = rzvSortMode(), tree = [];
   const abc = (arr)=>arr.slice().sort((a, b)=>normalizeSr(a.name).localeCompare(normalizeSr(b.name)));
@@ -21731,7 +21716,8 @@ function rzvStart(){
   const ids = src.filter(i=>!i.category).map(i=>i.id);
   if(!ids.length) return;
   const ov = document.createElement('div'); ov.className = 'rzv'; ov.id = 'rzv';
-  ov.innerHTML = '<div class="rzv-top"><button type="button" class="rzv-x" aria-label="' + escapeHtml(t('backAria')) + '">✕</button><span class="rzv-ttl"><span class="rzv-tn"></span><small class="rzv-td"></small></span><span class="rzv-n"></span></div>' +
+  ov.innerHTML = '<div class="rzv-top"><button type="button" class="rzv-x" aria-label="' + escapeHtml(t('backAria')) + '">✕</button><span class="rzv-ttl"><span class="rzv-tn"></span><small class="rzv-td"></small></span><button type="button" class="icon-btn rzv-ibtn"></button><span class="rzv-n"></span></div>' +
+    '<div class="ibox rzv-info"></div>' +
     '<div class="rzv-fl" hidden><span class="rzv-fl-tx"></span><button type="button" class="rzv-un"></button></div>' +
     '<div class="rzv-body"><div class="rzv-main"></div>' +
       '<div class="rzv-pick"><div class="rzv-lbl"><span class="rzv-lt"></span><button type="button" class="rzv-ib rzv-sb" aria-label="' + escapeHtml(t('rzvSrch')) + '">' + SEARCH_SVG + '</button>' +
@@ -21744,6 +21730,9 @@ function rzvStart(){
   const q = ov.querySelector('.rzv-q');
   q.placeholder = t('rzvSrch');
   document.body.appendChild(ov);
+  { /* v378: kratko objašnjenje — otvoreno samo pri prvom razvrstavanju, posle ga otvara ⓘ (kao u Radionici) */
+    let first = false; try{ first = !localStorage.getItem(LS_PREFIX + 'rzvInfoSeen'); localStorage.setItem(LS_PREFIX + 'rzvInfoSeen', '1'); }catch(e){}
+    const box = ov.querySelector('.rzv-info'); iboxSet(box, t('rzvInfo'), first); iboxAttach(box, ov.querySelector('.rzv-ibtn')); }
   const ord = rzvOrder();
   _rzv = {ids, k:0, done:new Map(), ov, req:0, order:ord.ids, rec:ord.rec, q:''};   /* done: id → {kind:'mv'|'del', covers:[[albumId, naslovna pre]]} */
   let done = false;
@@ -21841,6 +21830,7 @@ function rzvAlbums(){
     b.innerHTML = '<span class="rzv-ac">' + RZV_FOLDER_SVG + '</span><span class="rzv-at">' + (p ? '<small></small>' : '') + '<span></span></span>';
     if(p) b.querySelector('small').textContent = p.name + ' ›';
     b.querySelector('.rzv-at > span').textContent = c.name;
+    if(!/\s/.test(c.name.trim())) b.classList.add('one');
     b.onclick = ()=>rzvPick(id);
     box.appendChild(b);
     const cv = coverItemFor(c);
@@ -21885,8 +21875,10 @@ function rzvShow(){
   rzvAlbums();
   if(!R.searchOn) ov.querySelector('.rzv-body').scrollTop = 0;
 }
+function rzvInfoShut(){ const R = _rzv; const box = R && R.ov.querySelector('.rzv-info'); if(box && !box.classList.contains('shut') && box._ib){ box.classList.add('shut'); box._ib.lbl(); } }   /* v378: objašnjenje se skloni na prvi korak, da albumi stanu */
 function rzvGo(d){
   const R = _rzv; if(!R) return;
+  rzvInfoShut();
   const k = R.k + d;
   if(k < 0) return;
   R.k = Math.min(k, R.ids.length);
@@ -21896,6 +21888,7 @@ function rzvGo(d){
 function rzvCoverNote(st, catId, it){ const cat = catById(catId); if(!cat) return; const cb = cat.cover; maybeAutoCover(catId, it); if(cat.cover !== cb) st.covers.push([catId, cb]); }
 function rzvPick(catId){
   const R = _rzv, it = rzvCur(); if(!R || !it || !catById(catId)) return;
+  rzvInfoShut();
   const st = R.done.get(it.id) || {kind:'mv', covers:[]};
   if(!items.includes(it)) restoreFromTrash([it]);   /* bila u korpi (u ovom razvrstavanju) — dodir na album je vraća i premešta */
   if(it.category !== catId){
@@ -21905,7 +21898,7 @@ function rzvPick(catId){
   }
   st.kind = 'mv'; R.done.set(it.id, st);
   rzvRecentAdd(catId);
-  R.k++;
+  /* v378 (Zoran 4.12.): stavka ostaje na ekranu sa obaveštenjem; dalje se lista prstom ili strelicom */
   if(R.searchOn) rzvSearch(false);
   rzvShow();
 }
