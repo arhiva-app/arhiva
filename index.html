@@ -2845,6 +2845,9 @@ body.intro-on{ overflow:hidden; }
 .rzv-ph.vid::after{ content:'▶'; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:56px; height:56px; border-radius:50%; background:rgba(0,0,0,.55); color:#fff; font-size:22px; line-height:56px; text-align:center; pointer-events:none; }
 .rzv-ar{ position:absolute; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; border:0; background:rgba(0,0,0,.45); color:#fff; font-size:22px; line-height:1; }
 .rzv-ar.l{ left:8px; } .rzv-ar.r{ right:8px; }
+.rzv-pg{ position:absolute; left:10px; top:10px; padding:4px 9px; border-radius:9px; background:rgba(0,0,0,.6); color:#fff; font-size:12.5px; font-weight:600; pointer-events:none; }
+.dpf-pv.vid, .rzv-vst{ touch-action:auto; }
+.rzv-vst video{ width:100%; max-height:calc(100% - 70px); background:#000; }
 .rzv-ar:disabled{ opacity:.25; }
 .rzv-sub{ margin-top:7px; text-align:center; font-size:12.5px; color:var(--ink-dim); }
 .rzv-lbl{ position:relative; display:flex; align-items:center; gap:8px; margin:12px 2px 8px; }
@@ -21851,7 +21854,8 @@ function rzvShow(){
   ov.querySelector('.rzv-n').textContent = (R.k + 1) + ' / ' + R.ids.length;
   const vid = it.type === 'video', many = R.ids.length > 1;
   main.innerHTML = '<div class="rzv-ph' + (vid ? ' vid' : '') + '" role="button" tabindex="0" aria-label="' + escapeHtml(t('rzvTap')) + '"><img alt="" draggable="false">' +
-    (many ? '<button type="button" class="rzv-ar l" aria-label="‹"' + (R.k ? '' : ' disabled') + '>‹</button><button type="button" class="rzv-ar r" aria-label="›">›</button>' : '') + '</div>' +
+    (many ? '<button type="button" class="rzv-ar l" aria-label="‹"' + (R.k ? '' : ' disabled') + '>‹</button><button type="button" class="rzv-ar r" aria-label="›">›</button>' : '') +
+    (pageCount(it) > 1 ? '<span class="rzv-pg">' + escapeHtml(t('pgCount', {n:pageCount(it)})) + '</span>' : '') + '</div>' +   /* v380: dokument sa više strana */
     '<div class="rzv-sub"></div>';
   main.querySelector('.rzv-sub').textContent = t('rzvTap');
   const ph = main.querySelector('.rzv-ph'), img = ph.querySelector('img'), my = ++R.req;
@@ -21867,7 +21871,7 @@ function rzvShow(){
     if(!st || e.pointerId !== st.id) return;
     const dx = e.clientX - st.x, dy = e.clientY - st.y; st = null;
     if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3){ rzvGo(dx < 0 ? 1 : -1); return; }
-    if(Math.abs(dx) < 10 && Math.abs(dy) < 10 && !vid) rzvZoom(it, img.src);
+    if(Math.abs(dx) < 10 && Math.abs(dy) < 10){ if(vid) rzvVideo(it); else rzvZoom(it, img.src); }   /* v380: video se pušta preko celog ekrana */
   });
   rzvAlbums();
   if(!R.searchOn) ov.querySelector('.rzv-body').scrollTop = 0;
@@ -21961,6 +21965,18 @@ function rzvSummary(){
   main.querySelector('.rzv-hint').textContent = per.size ? t('rzvRowHint') : '';
   const cl = main.querySelector('.rzv-cl'); cl.textContent = t('rzvClose'); cl.onclick = ()=>requestClose();
   const bk = main.querySelector('.rzv-bk'); if(bk){ bk.textContent = '‹ ' + t('rzvBack'); bk.onclick = ()=>{ R.k = R.ids.length - 1; rzvShow(); }; }
+}
+function rzvVideo(it){
+  const ov = document.createElement('div'); ov.className = 'dpf-pv vid'; ov.id = 'rzvPv';
+  ov.innerHTML = '<div class="dpf-pv-top"><button type="button" class="dpf-pv-x" aria-label="' + escapeHtml(t('backAria')) + '">✕</button><span class="dpf-pv-nm"></span></div>' +
+    '<div class="dpf-pv-st rzv-vst"><video controls playsinline autoplay preload="metadata"></video></div>';
+  ov.querySelector('.dpf-pv-nm').textContent = itemShownName(it);
+  const v = ov.querySelector('video'); let url = '';
+  if(it.thumb) v.poster = it.thumb;
+  document.body.appendChild(ov);
+  getFileBlob(it, 0).then(b=>{ if(!ov.isConnected) return; url = URL.createObjectURL(b); v.src = url; }).catch(e=>console.error(e));
+  let done = false; pushBack(()=>{ if(done) return; done = true; try{ v.pause(); }catch(e){} v.removeAttribute('src'); if(url) URL.revokeObjectURL(url); ov.remove(); });
+  ov.querySelector('.dpf-pv-x').onclick = ()=>requestClose();
 }
 function rzvZoom(it, src){
   const ov = document.createElement('div'); ov.className = 'dpf-pv'; ov.id = 'rzvPv';
