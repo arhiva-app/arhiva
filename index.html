@@ -21749,7 +21749,7 @@ function rzvStart(){
   let done = false;
   const close = ()=>{ if(done) return; done = true; ov.remove(); _rzv = null; render(); };
   pushBack(close);
-  ov.querySelector('.rzv-x').onclick = ()=>requestClose();
+  ov.querySelector('.rzv-x').onclick = ()=>{ if(_rzv && _rzv.searchOn) requestCloseThen(()=>requestClose()); else requestClose(); };
   ov.querySelector('.rzv-un').onclick = ()=>rzvUndo();
   ov.querySelector('.rzv-dl').onclick = ()=>rzvDelete();
   ov.querySelector('.rzv-sb').onclick = ()=>rzvSearch(!_rzv.searchOn);
@@ -21781,7 +21781,15 @@ function rzvState(it){   /* obaveštenje iznad slike — samo za stavku na ekran
   if(st.kind === 'del') return t('rzvTrashed', {name});
   return it.category && catById(it.category) ? t('rzvMoved', {name, alb:rzvAlbName(it.category)}) : '';
 }
-function rzvSearch(on){
+function rzvSearch(on){   /* v377: lupa je svoj korak nazad — Android „nazad“ zatvara samo lupu, razvrstavanje ostaje */
+  const R = _rzv; if(!R) return;
+  if(on){
+    if(R.searchOn) return;
+    rzvSearchSet(true);
+    pushBack(()=>rzvSearchSet(false));
+  }else if(R.searchOn) requestClose();
+}
+function rzvSearchSet(on){
   const R = _rzv; if(!R) return;
   R.searchOn = !!on;
   const q = R.ov.querySelector('.rzv-q');
