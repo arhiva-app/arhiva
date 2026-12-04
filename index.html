@@ -2065,7 +2065,7 @@ button.trash-name{ display:block; width:100%; text-align:left; border:none; back
 .pe-same input:checked + .pe-same-box::after{ content:''; width:6px; height:11px; border:solid var(--on-accent); border-width:0 2.5px 2.5px 0; transform:translateY(-1px) rotate(45deg); }
 .pe-same-t{ display:flex; flex-direction:column; font:500 15px/1.3 var(--font-ui); color:var(--ink); }
 .pe-same-t small{ font-weight:400; font-size:12.5px; color:var(--ink-dim); margin-top:2px; }
-.we-p{ padding:8px 10px; border-radius:10px; font-size:15px; line-height:1.55; color:var(--ink); cursor:pointer; overflow-wrap:anywhere; border-left:3px solid transparent; }
+.we-p{ padding:8px 10px; border-radius:10px; font-size:15px; line-height:1.55; color:var(--ink); cursor:pointer; overflow-wrap:anywhere; border-left:3px solid transparent; white-space:pre-line; }   /* v384: meki prelom = nov red */
 .we-p:active{ background:var(--surface-2); }
 .we-p.we-h{ font-weight:700; font-size:16.5px; margin-top:6px; }
 .we-p.we-list{ padding-left:26px; position:relative; }
@@ -2083,7 +2083,7 @@ button.trash-name{ display:block; width:100%; text-align:left; border:none; back
 .we-p.we-blank, .we-cell.we-blank{ color:var(--ink-dim); font-style:italic; }
 .we-tbl-wrap{ overflow-x:auto; margin:6px 0; }
 .we-tbl{ border-collapse:collapse; width:100%; font-size:14px; }
-.we-cell{ border:1px solid var(--line); padding:8px; vertical-align:top; color:var(--ink); cursor:pointer; overflow-wrap:anywhere; min-width:60px; }
+.we-cell{ border:1px solid var(--line); padding:8px; vertical-align:top; color:var(--ink); cursor:pointer; overflow-wrap:anywhere; min-width:60px; white-space:pre-line; }
 .we-cell.we-blank::after{ content:'—'; }
 .we-cell.we-ed{ background:color-mix(in srgb, var(--brass) 12%, transparent); box-shadow:inset 3px 0 0 var(--brass); }
 #weSheet .sheet{ max-height:92vh; max-height:92dvh; overflow-y:auto; overscroll-behavior:contain; box-sizing:border-box; }
@@ -4639,7 +4639,7 @@ const I18N = {
     wsFldRen: 'Preimenovano: {list}.',
     wsFldDiscardTitle: 'Odbaci nov izbor polja?',
     wsFldDiscardText: 'Nov šablon neće biti napravljen. Postojeći šablon ostaje kakav je.',
-    wsFldKind_name: 'Ime', wsFldKind_address: 'Adresa', wsFldKind_idnum: 'JMBG / broj', wsFldKind_date: 'Datum',
+    wsFldKind_name: 'Ime', wsFldKind_address: 'Adresa', wsFldKind_idnum: 'Broj', wsFldKind_date: 'Datum',
     wsFldKind_amount: 'Iznos', wsFldKind_phone: 'Telefon', wsFldKind_email: 'E-pošta', wsFldKind_text: 'Tekst',
     wsNewVer: 'Napravljena verzija {n}.',
     wsEditHint: 'Ispravi tekst pa dodirni „Gotovo“. Svaka izmena je nova verzija.',
@@ -5463,7 +5463,7 @@ const I18N = {
     wsFldRen: 'Renamed: {list}.',
     wsFldDiscardTitle: 'Discard the new field selection?',
     wsFldDiscardText: 'No new template will be made. The existing template stays as it is.',
-    wsFldKind_name: 'Name', wsFldKind_address: 'Address', wsFldKind_idnum: 'ID number', wsFldKind_date: 'Date',
+    wsFldKind_name: 'Name', wsFldKind_address: 'Address', wsFldKind_idnum: 'Number', wsFldKind_date: 'Date',
     wsFldKind_amount: 'Amount', wsFldKind_phone: 'Phone', wsFldKind_email: 'E-mail', wsFldKind_text: 'Text',
     wsNewVer: 'Version {n} is ready.',
     wsEditHint: 'Correct the text, then tap “Done”. Every edit is a new version.',
@@ -6797,7 +6797,7 @@ I18N.de = {
 "wsFldDiscardText": "Es wird keine neue Vorlage erstellt. Die vorhandene Vorlage bleibt, wie sie ist.",
 "wsFldKind_name": "Name",
 "wsFldKind_address": "Adresse",
-"wsFldKind_idnum": "Ausweisnummer",
+"wsFldKind_idnum": "Nummer",
 "wsFldKind_date": "Datum",
 "wsFldKind_amount": "Betrag",
 "wsFldKind_phone": "Telefon",
@@ -8572,7 +8572,7 @@ I18N.es = {
 "wsFldDiscardText": "No se creará ninguna plantilla nueva. La plantilla existente queda como está.",
 "wsFldKind_name": "Nombre",
 "wsFldKind_address": "Dirección",
-"wsFldKind_idnum": "Número de documento",
+"wsFldKind_idnum": "Número",
 "wsFldKind_date": "Fecha",
 "wsFldKind_amount": "Importe",
 "wsFldKind_phone": "Teléfono",
@@ -10347,7 +10347,7 @@ I18N.fr = {
 "wsFldDiscardText": "Aucun nouveau modèle ne sera créé. Le modèle existant reste tel quel.",
 "wsFldKind_name": "Nom",
 "wsFldKind_address": "Adresse",
-"wsFldKind_idnum": "Numéro de pièce d’identité",
+"wsFldKind_idnum": "Numéro",
 "wsFldKind_date": "Date",
 "wsFldKind_amount": "Montant",
 "wsFldKind_phone": "Téléphone",
@@ -12122,7 +12122,7 @@ I18N.it = {
 "wsFldDiscardText": "Non verrà creato alcun nuovo modello. Il modello esistente resta com’è.",
 "wsFldKind_name": "Nome",
 "wsFldKind_address": "Indirizzo",
-"wsFldKind_idnum": "Numero del documento",
+"wsFldKind_idnum": "Numero",
 "wsFldKind_date": "Data",
 "wsFldKind_amount": "Importo",
 "wsFldKind_phone": "Telefono",
@@ -13865,7 +13865,7 @@ I18N.hr = {
 "wsFldDiscardText": "Novi predložak neće biti izrađen. Postojeći predložak ostaje kakav jest.",
 "wsFldKind_name": "Ime",
 "wsFldKind_address": "Adresa",
-"wsFldKind_idnum": "OIB / broj",
+"wsFldKind_idnum": "Broj",
 "wsFldKind_date": "Datum",
 "wsFldKind_amount": "Iznos",
 "wsFldKind_phone": "Telefon",
@@ -21444,7 +21444,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 383;
+const APP_VERSION = 384;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -28157,7 +28157,9 @@ function wsRenderPick(){
     return;
   }
   if(!alb){
-    const recent = items.slice().sort(byDate).slice(0, 4);
+    /* v384: „Poslednji“ = poslednje DODATO u Arhivu (vreme iz id-a stavke), ne datum nastanka (star Word iz 2013 uvezen danas je ovde) */
+    const added = (it)=>{ const m = /^i(\d{13})/.exec(it.id || ''); return m ? +m[1] : (it.ts || 0); };
+    const recent = items.slice().sort((a, b)=>added(b) - added(a)).slice(0, 4);
     if(recent.length){ wsPickSec(list, t('wsPickRecent')); recent.forEach(it=>list.appendChild(wsPickDocRow(it))); }
     wsPickSec(list, t('wsPickAlbums'));
     wsPickOrdered(categories.filter(c=>!c.parent)).forEach(c=>list.appendChild(wsPickAlbRow(c.id, c.name)));
@@ -29236,7 +29238,9 @@ function wfFillRes(tp, vals){
    Sparen deo: menjaju se samo znakovi podatka, i kad je podatak razbijen u više w:t (npr. deo podebljan).
    Deo koji je korisnik u šablonu ručno izmenio: ceo tekst ide u prvi w:t tog dela (formatiranje prvog dela teksta). */
 const W_NS = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
-function wdUnit(ps){
+/* v384: nl=true (samo Izmeni Word, wdModel) — meki prelom reda (w:br / w:cr, Shift+Enter u Word-u) je '\n' u tekstu dela,
+   pa se vidi kao nov red i čuva pri snimanju; šabloni i AI (wdUnits, wdTplUnits) i dalje vide razmak */
+function wdUnit(ps, nl){
   const chars = [];
   ps.forEach((p, pi)=>{
     if(pi) chars.push({c:' ', node:null});
@@ -29249,16 +29253,23 @@ function wdUnit(ps){
     while((el = tw.nextNode())){
       if(el.namespaceURI !== W_NS) continue;
       if(el.localName === 't'){ const s = el.textContent; for(let i = 0; i < s.length; i++) chars.push({c:s[i], node:el, off:i}); }
-      else if(el.localName === 'tab' || el.localName === 'br' || el.localName === 'cr') chars.push({c:' ', node:null, el});
+      else if(el.localName === 'tab' || el.localName === 'br' || el.localName === 'cr'){
+        const brk = nl && el.localName !== 'tab' && !(el.localName === 'br' && /^(page|column)$/.test(el.getAttributeNS(W_NS, 'type') || ''));
+        chars.push({c:brk ? '\n' : ' ', node:null, el});
+      }
     }
   });
   let norm = '';
   const map = [];
   chars.forEach((ch, i)=>{
-    if(/[\s\u00a0]/.test(ch.c)){ if(norm && norm[norm.length - 1] !== ' '){ norm += ' '; map.push(i); } }
+    if(ch.c === '\n'){
+      if(norm.endsWith(' ')){ norm = norm.slice(0, -1); map.pop(); }
+      if(norm){ norm += '\n'; map.push(i); }
+    }
+    else if(/[\s\u00a0]/.test(ch.c)){ if(norm && !/[ \n]$/.test(norm)){ norm += ' '; map.push(i); } }
     else{ norm += ch.c; map.push(i); }
   });
-  if(norm.endsWith(' ')){ norm = norm.slice(0, -1); map.pop(); }
+  while(/[ \n]$/.test(norm)){ norm = norm.slice(0, -1); map.pop(); }
   return {ps, chars, norm, map};
 }
 function wdUnits(body){
@@ -29365,6 +29376,7 @@ function wdRewrite(u, text){
   });
   if(!ts.length) return false;
   ts.forEach((x, i)=>wdSetText(x, i ? '' : text));
+  wdBreakRuns(ts[0]);   /* v384 */
   return true;
 }
 /* ---------- v134: PDF sa tekstom — tekst sa položajem svakog znaka, popunjavanje u izgledu originala ---------- */
@@ -29989,13 +30001,13 @@ function wdModel(body){
   const walk = (el)=>{
     kids(el).forEach(c=>{
       if(c.localName === 'p'){
-        const u = wdUnit([c]);
+        const u = wdUnit([c], true);
         if(!u.norm) return;
         u.kind = 'p'; u.p = c; u.i = units.length; units.push(u);
         blocks.push({type:'p', u, head:wdIsHead(c), list:wdIsList(c)});
       }else if(c.localName === 'tbl'){
         const rows = kids(c, 'tr').map(tr=>kids(tr, 'tc').map(tc=>{
-          const u = wdUnit(Array.from(tc.getElementsByTagNameNS(W_NS, 'p')));
+          const u = wdUnit(Array.from(tc.getElementsByTagNameNS(W_NS, 'p')), true);
           u.kind = 'cell'; u.i = units.length; units.push(u);
           return u;
         })).filter(r=>r.length);
@@ -30007,9 +30019,30 @@ function wdModel(body){
   return {blocks, units};
 }
 /* izmena teksta jednog dela: menja se samo sredina koja se razlikuje; početak i kraj zadržavaju svoje formatiranje */
+function wdNlNorm(s){ return String(s || '').split(/\r\n|\r|\n/).map(l=>l.replace(/\s+/g, ' ').trim()).join('\n').replace(/^\n+|\n+$/g, ''); }
+/* tekst sa '\n' u w:t → delovi istog formata razdvojeni sa w:br (meki prelom) */
+function wdBreakRuns(tn){
+  const s = tn.textContent;
+  if(s.indexOf('\n') < 0) return;
+  const r = tn.parentNode;
+  const parts = s.split('\n');
+  wdSetText(tn, parts[0]);
+  if(!r || r.localName !== 'r' || !r.parentNode){ wdSetText(tn, parts.join(' ')); return; }
+  const d = r.ownerDocument, rp = wdKid(r, 'rPr');
+  const rest = []; for(let x = tn.nextSibling; x; x = x.nextSibling) rest.push(x);
+  let after = r, last = null;
+  parts.slice(1).forEach(pt=>{
+    const nr = d.createElementNS(W_NS, 'w:r');
+    if(rp) nr.appendChild(rp.cloneNode(true));
+    nr.appendChild(d.createElementNS(W_NS, 'w:br'));
+    if(pt){ const tt = d.createElementNS(W_NS, 'w:t'); wdSetText(tt, pt); nr.appendChild(tt); }
+    after.parentNode.insertBefore(nr, after.nextSibling); after = nr; last = nr;
+  });
+  if(last) rest.forEach(x=>last.appendChild(x));
+}
 function wdEditText(u, nt){
   const old = u.norm;
-  nt = String(nt || '').replace(/\s+/g, ' ').trim();
+  nt = wdNlNorm(nt);
   if(nt === old) return;
   let p = 0;
   while(p < old.length && p < nt.length && old[p] === nt[p]) p++;
@@ -30044,6 +30077,7 @@ function wdEditText(u, nt){
     let r = '';
     for(let i = 0; i < str.length; i++){ if(e.ins.has(i)) r += e.ins.get(i); if(!e.del.has(i)) r += str[i]; }
     wdSetText(node, r + e.after);
+    wdBreakRuns(node);   /* v384 */
   });
 }
 /* nov pasus: kopija pasusa (stil, uvlačenje, spisak) bez sadržaja, sa jednim delom teksta u formatu prvog teksta */
@@ -30064,6 +30098,7 @@ function wdNewP(base, text){
   wdSetText(tt, text);
   r.appendChild(tt);
   c.appendChild(r);
+  wdBreakRuns(tt);   /* v384 */
   return c;
 }
 function wdCanEdit(it){ return !!it && it.type === 'doc' && String(it.ext || '').toLowerCase() === 'docx'; }
@@ -31407,8 +31442,9 @@ function weSet(fn){
     if(pn) weEdit(pn.u, pn.k);
   });
 }
+function weTxVal(){ return _we && !_we.pdf && !_we.xl ? wdNlNorm(weTx.value) : weTx.value.replace(/\s+/g, ' ').trim(); }   /* v384: Word čuva meke prelome */
 document.getElementById('weOk').onclick = ()=>weSet((u, k)=>{
-  const v = weTx.value.replace(/\s+/g, ' ').trim();
+  const v = weTxVal();
   if(u.kind === 'pin'){ if(v){ _we.pins.set(u.pin.id, Object.assign({}, u.pin, {text:v})); _we.pinFresh = u.pin.id; } else _we.pins.delete(u.pin.id); return; }
   if(k < 0 && peSameOn()) peSameUnits(u).forEach(o=>{ if(v === o.norm) _we.edits.delete(o.i); else if(!v) _we.edits.set(o.i, {text:o.norm, del:true}); else _we.edits.set(o.i, {text:v, del:false}); });
   if(k >= 0){ const a = _we.adds.get(u.i); if(v) a[k] = v; else a.splice(k, 1); if(!a.length) _we.adds.delete(u.i); return; }
@@ -31418,7 +31454,7 @@ document.getElementById('weOk').onclick = ()=>weSet((u, k)=>{
 });
 document.getElementById('weAdd').onclick = ()=>weSet((u, k)=>{
   /* prvo se primeni tekst iz prozora, pa se ispod doda prazan nov pasus koji se odmah otvara */
-  const v = weTx.value.replace(/\s+/g, ' ').trim();
+  const v = weTxVal();
   const a = _we.adds.get(u.i) || [];
   if(k >= 0){ if(v) a[k] = v; }
   else if(v !== u.norm){ if(v) _we.edits.set(u.i, {text:v, del:false}); else _we.edits.set(u.i, {text:u.norm, del:true}); }
@@ -31609,6 +31645,8 @@ function pasusTxt(n){
   if(!isSr()) return n + ' ' + plw('par', n);
   const d = n % 10, h = n % 100; return n + ((d === 1 && h !== 11) ? ' pasus' : ' pasusa');
 }
+/* v384: meki prelom (\n) ide AI-u kao <br> u istom redu (jedan deo = jedan red), vraća se nazad u \n */
+function weAiBr(s){ return String(s || '').replace(/\n/g, ' <br> '); }
 function weAiDocText(){
   const out = [];
   if(_we.xl){
@@ -31628,10 +31666,10 @@ function weAiDocText(){
     if(b.type === 'p'){
       const e = _we.edits.get(b.u.i);
       if(e && e.del) return;
-      out.push('[' + b.u.i + ']' + (b.head ? ' (heading)' : '') + (b.list ? ' (list item)' : '') + ' ' + weTextOf(b.u));
+      out.push('[' + b.u.i + ']' + (b.head ? ' (heading)' : '') + (b.list ? ' (list item)' : '') + ' ' + weAiBr(weTextOf(b.u)));
       (_we.adds.get(b.u.i) || []).filter(Boolean).forEach(tx=>out.push('[' + b.u.i + '+] (new paragraph, already added by the user) ' + tx));
     }else{
-      b.rows.forEach((r, ri)=>r.forEach((u, ci)=>out.push('[' + u.i + '] (table cell, row ' + (ri + 1) + ', column ' + (ci + 1) + ') ' + weTextOf(u))));
+      b.rows.forEach((r, ri)=>r.forEach((u, ci)=>out.push('[' + u.i + '] (table cell, row ' + (ri + 1) + ', column ' + (ci + 1) + ') ' + weAiBr(weTextOf(u)))));
     }
   });
   return out.join('\n');
@@ -31672,6 +31710,7 @@ function weAiPrompt(doc, req){
       '- To remove a whole paragraph, return it with an empty text. Table cells are never removed; change their text instead.\n' +
       '- Add a new paragraph only if the request clearly asks to add something: "after" is the number of the paragraph after which it goes (only paragraphs, not table cells). Write it in the language and style of the document.\n' +
       '- Parts marked [n+] were added by the user; do not return them.\n' +
+      '- <br> inside a part is a line break within that paragraph: keep every <br> where it is unless the request is about it.\n' +
       '- Never invent data that is not in the request or in the document.\n' +
       '- If the request is unclear or cannot be done in this document, return no changes and explain why in "message", briefly, in ' + wsLangName() + '.',
     'REQUEST:\n"""\n' + req + '\n"""'
@@ -31777,7 +31816,7 @@ async function weAiRun(){
 /* upis odgovora: samo postojeći delovi, samo stvarne promene; vraća broj izmenjenih delova */
 function weAiApply(j){
   const units = _we.m.units;
-  const clean = (v)=>String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+  const clean = (v)=>!_we.pdf && !_we.xl ? wdNlNorm(String(v == null ? '' : v).replace(/\s*<br\s*\/?>\s*/gi, '\n')) : String(v == null ? '' : v).replace(/\s+/g, ' ').trim();   /* v384: Word čuva meke prelome */
   let n = 0;
   const seen = new Set();
   j.changes.forEach(c=>{
