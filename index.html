@@ -2862,8 +2862,7 @@ body.intro-on{ overflow:hidden; }
 .rzv-at{ flex:1; min-width:0; overflow:hidden; text-align:center; }
 .rzv-at > span{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:normal; word-break:normal; }
 .rzv-a.one .rzv-at > span{ display:block; white-space:nowrap; text-overflow:ellipsis; }
-.rzv-at small{ display:block; font-size:11px; font-weight:400; color:var(--ink-dim); }
-.rzv-a.rec{ border-color:var(--brass-soft); }
+.rzv-at small{ display:block; font-size:11px; font-weight:400; color:var(--ink-dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }   /* v380: nadređeni album u jednom redu */
 .rzv-a.cur{ border:2px solid var(--brass); background:var(--brass-glow); }
 .rzv-a.cur::after{ content:'✓'; position:absolute; top:3px; right:7px; color:var(--brass); font-weight:700; font-size:13px; }
 .rzv-a.new{ justify-content:center; border-style:dashed; border-color:var(--brass); color:var(--brass); }
@@ -21417,7 +21416,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 379;
+const APP_VERSION = 380;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -21826,7 +21825,7 @@ function rzvAlbums(){
     if(qn && !hitWords(normalizeSr((p ? p.name + ' ' : '') + c.name), qn)) return;   /* v377: kao glavna pretraga — deo reči bilo gde, bilo kojim redom */
     shown++;
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'rzv-a' + (R.rec.includes(id) ? ' rec' : '') + (it && it.category === id ? ' cur' : ''); b.dataset.cat = id;
+    b.type = 'button'; b.className = 'rzv-a' + (it && it.category === id ? ' cur' : '');   /* v380: bez okvira za poslednje korišćene — zlatni okvir znači samo „ovde je“ */ b.dataset.cat = id;
     b.innerHTML = '<span class="rzv-at">' + (p ? '<small></small>' : '') + '<span></span></span>';   /* v379 (Zoran): samo tekst, bez sličice */
     if(p) b.querySelector('small').textContent = p.name + ' ›';
     b.querySelector('.rzv-at > span').textContent = c.name;
