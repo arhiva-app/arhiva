@@ -1688,6 +1688,9 @@ button.trash-name{ display:block; width:100%; text-align:left; border:none; back
 .dr-sheet table{ border-collapse:collapse; font-family:var(--font-ui); font-size:calc(13px * var(--dr-k)); color:var(--ink); }
 .dr-sheet td, .dr-sheet th{ border:1px solid var(--line); padding:.45em .65em; white-space:pre-wrap; min-width:4.5em; max-width:22em; vertical-align:top; }
 .dr-sheet tr:first-child td{ background:var(--surface-2); font-weight:700; }
+/* v386: veliki Excel — prikazano prvih N redova */
+.dr-more{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:12px 2px 4px; font-family:var(--font-ui); font-size:14px; color:var(--ink-dim); }
+.dr-more button{ margin-left:auto; height:40px; padding:0 16px; border-radius:10px; border:1px solid var(--brass); background:none; color:var(--brass); font:inherit; font-size:15px; font-weight:600; cursor:pointer; }
 .dr-msg{ text-align:center; color:var(--ink-dim); font-family:var(--font-ui); font-size:15px; padding:40px 16px; }
 .dr-body .modal-load{ position:relative; left:auto; top:auto; margin:60px auto; display:block; }
 #aiSheet .sheet{ max-height:92vh; max-height:92dvh; overflow-y:auto; overscroll-behavior:contain; box-sizing:border-box; }
@@ -4309,6 +4312,7 @@ const I18N = {
     fileShareNo: 'Chrome ne može da podeli ovu vrstu fajla, pa je sačuvan na telefon.',
     fileShareErr: 'Deljenje nije uspelo.',
     drErr: 'Dokument ne može da se prikaže u Life Archive. Možeš ga podeliti ili sačuvati na telefon.',
+    pdfPageErr: 'Stranica nije prikazana. Pokušaj ponovo.', drRowsRange: 'Redovi {a}–{b} od {total}.', drRowsTop: 'Na početak', drRowsShown: 'Prikazano prvih {n} od {total} redova.', drRowsMore: 'Prikaži još {n}',
     drEmpty: 'Dokument je prazan.',
     drSheetEmpty: 'List je prazan.',
     pdfLocked: 'PDF je zaključan lozinkom. „Otvori“ ga šalje drugoj aplikaciji.',
@@ -5133,6 +5137,7 @@ const I18N = {
     fileShareNo: 'Chrome cannot share this type of file, so it was saved to the phone.',
     fileShareErr: 'Sharing failed.',
     drErr: 'The document cannot be shown in Life Archive. You can share it or save it to the phone.',
+    pdfPageErr: 'The page was not shown. Try again.', drRowsRange: 'Rows {a}–{b} of {total}.', drRowsTop: 'Back to top', drRowsShown: 'Showing the first {n} of {total} rows.', drRowsMore: 'Show {n} more',
     drEmpty: 'The document is empty.',
     drSheetEmpty: 'The sheet is empty.',
     pdfLocked: 'The PDF is password protected. “Open” sends it to another app.',
@@ -6213,6 +6218,11 @@ I18N.de = {
 "fileShareNo": "Chrome kann diesen Dateityp nicht teilen, daher wurde sie auf dem Telefon gespeichert.",
 "fileShareErr": "Teilen fehlgeschlagen.",
 "drErr": "Das Dokument kann in Life Archive nicht angezeigt werden. Du kannst es teilen oder auf dem Telefon speichern.",
+"pdfPageErr": "Die Seite wurde nicht angezeigt. Versuche es erneut.",
+"drRowsRange": "Zeilen {a}–{b} von {total}.",
+"drRowsTop": "Zum Anfang",
+"drRowsShown": "Die ersten {n} von {total} Zeilen werden angezeigt.",
+"drRowsMore": "{n} weitere anzeigen",
 "drEmpty": "Das Dokument ist leer.",
 "drSheetEmpty": "Das Blatt ist leer.",
 "pdfLocked": "Das PDF ist mit einem Passwort geschützt. „Öffnen“ sendet es an eine andere App.",
@@ -7988,6 +7998,11 @@ I18N.es = {
 "fileShareNo": "Chrome no puede compartir este tipo de archivo, así que se guardó en el teléfono.",
 "fileShareErr": "No se pudo compartir.",
 "drErr": "El documento no se puede mostrar en Life Archive. Puedes compartirlo o guardarlo en el teléfono.",
+"pdfPageErr": "La página no se mostró. Inténtalo de nuevo.",
+"drRowsRange": "Filas {a}–{b} de {total}.",
+"drRowsTop": "Al principio",
+"drRowsShown": "Se muestran las primeras {n} de {total} filas.",
+"drRowsMore": "Mostrar {n} más",
 "drEmpty": "El documento está vacío.",
 "drSheetEmpty": "La hoja está vacía.",
 "pdfLocked": "El PDF está protegido con contraseña. “Abrir” lo envía a otra app.",
@@ -9763,6 +9778,11 @@ I18N.fr = {
 "fileShareNo": "Chrome ne peut pas partager ce type de fichier, il a donc été enregistré sur le téléphone.",
 "fileShareErr": "Le partage a échoué.",
 "drErr": "Le document ne peut pas être affiché dans Life Archive. Tu peux le partager ou l’enregistrer sur le téléphone.",
+"pdfPageErr": "La page ne s’est pas affichée. Réessaie.",
+"drRowsRange": "Lignes {a} à {b} sur {total}.",
+"drRowsTop": "Au début",
+"drRowsShown": "Affichage des {n} premières lignes sur {total}.",
+"drRowsMore": "Afficher {n} de plus",
 "drEmpty": "Le document est vide.",
 "drSheetEmpty": "La feuille est vide.",
 "pdfLocked": "Le PDF est protégé par un mot de passe. « Ouvrir » l’envoie à une autre app.",
@@ -11538,6 +11558,11 @@ I18N.it = {
 "fileShareNo": "Chrome non può condividere questo tipo di file, quindi è stato salvato sul telefono.",
 "fileShareErr": "Condivisione non riuscita.",
 "drErr": "Il documento non può essere mostrato in Life Archive. Puoi condividerlo o salvarlo sul telefono.",
+"pdfPageErr": "La pagina non è stata mostrata. Riprova.",
+"drRowsRange": "Righe {a}–{b} di {total}.",
+"drRowsTop": "All’inizio",
+"drRowsShown": "Sono mostrate le prime {n} di {total} righe.",
+"drRowsMore": "Mostra altre {n}",
 "drEmpty": "Il documento è vuoto.",
 "drSheetEmpty": "Il foglio è vuoto.",
 "pdfLocked": "Il PDF è protetto da password. “Apri” lo invia a un’altra app.",
@@ -13281,6 +13306,11 @@ I18N.hr = {
 "fileShareNo": "Chrome ne može podijeliti ovu vrstu datoteke, pa je spremljena na telefon.",
 "fileShareErr": "Dijeljenje nije uspjelo.",
 "drErr": "Dokument se ne može prikazati u Life Archive. Možeš ga podijeliti ili spremiti na telefon.",
+"pdfPageErr": "Stranica nije prikazana. Pokušaj ponovno.",
+"drRowsRange": "Retci {a}–{b} od {total}.",
+"drRowsTop": "Na početak",
+"drRowsShown": "Prikazano je prvih {n} od {total} redaka.",
+"drRowsMore": "Prikaži još {n}",
 "drEmpty": "Dokument je prazan.",
 "drSheetEmpty": "List je prazan.",
 "pdfLocked": "PDF je zaključan lozinkom. „Otvori” ga šalje drugoj aplikaciji.",
@@ -18690,6 +18720,12 @@ function showModalPdf(item, page){
       load.hidden = true;
       dfPdfAfterShow();   /* v307 */
       if(pg + 1 < n) pdfPageUrl(item, pg + 1).catch(()=>{});   /* sledeća stranica unapred */
+    }, err=>{
+      /* v386: nije uspela samo OVA stranica (npr. memorija) — PDF nije oštećen; sledeće otvaranje crta ponovo */
+      console.error('PDF stranica nije nacrtana', err);
+      if(req !== _modalReq) return;
+      load.hidden = true;
+      toast(t('pdfPageErr'));
     });
   }).catch(e=>{
     console.error('PDF se ne može prikazati', e);
@@ -18726,6 +18762,8 @@ function drSanitize(html){
   });
   return tpl.innerHTML;
 }
+const DR_ROWS = 1000;
+function drNum(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, appLang() === 'en' ? ',' : '.'); }
 function drMsg(txt){ document.getElementById('drBody').innerHTML = '<div class="dr-msg">' + escapeHtml(txt) + '</div>'; }
 /* v226: prikaz Word/Excel u pregledu ide i sa stavke: briše se pri svakoj drugoj stavci i pri zatvaranju pregleda */
 /* v254: video u pregledu — pušta se iz skladišta (adresa se oslobađa pri izlasku ili prelasku na drugu stavku) */
@@ -18825,17 +18863,39 @@ async function docRender(it){
       if(req !== _drReq) return;
       const names = wb.SheetNames || [];
       if(!names.length){ drMsg(t('drEmpty')); return; }
-      const show = (name)=>{
+      /* v386: veliki list se ne crta ceo (30.000 redova = ~40 s i 270.000 elemenata na telefonu) — prvih DR_ROWS redova,
+         ispod „Prikaži još“; pretraga ide kroz ceo list (dfSheetFold) i sama doda redove do pogotka */
+      const show = (name, win)=>{
         const ws = wb.Sheets[name];
+        const S = _drSheets;
+        const same = S && S.cur === name;
         tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('active', b.dataset.sheet === name));
-        if(!ws || !ws['!ref'] || !XLSX.utils.sheet_to_json(ws, {header:1, blankrows:false}).length){ drMsg(t('drSheetEmpty')); return; }
-        const html = drSanitize(XLSX.utils.sheet_to_html(ws, {editable:false, header:'', footer:''}));
-        body.innerHTML = '<div class="dr-sheet">' + html + '</div>';
-        body.scrollTop = 0;
-        if(_drSheets) _drSheets.cur = name;
+        if(!ws || !ws['!ref'] || !Object.keys(ws).some(k=>k[0] !== '!' && ws[k] && ws[k].v != null && ws[k].v !== '')){ if(S) S.cur = name; drMsg(t('drSheetEmpty')); return; }
+        const ref = ws['!ref'], rg = XLSX.utils.decode_range(ref), total = rg.e.r - rg.s.r + 1;
+        const w = win || (S && S.win[name]) || {from:0, to:DR_ROWS};
+        const from = Math.max(0, Math.min(w.from, total - 1)), to = Math.min(total, Math.max(from + 1, w.to));
+        let raw;
+        if(from > 0 || to < total){ ws['!ref'] = XLSX.utils.encode_range({s:{r:rg.s.r + from, c:rg.s.c}, e:{r:rg.s.r + to - 1, c:rg.e.c}}); try{ raw = XLSX.utils.sheet_to_html(ws, {editable:false, header:'', footer:''}); }finally{ ws['!ref'] = ref; } }
+        else raw = XLSX.utils.sheet_to_html(ws, {editable:false, header:'', footer:''});
+        const keep = (same && !win) || (same && win && win.keep) ? body.scrollTop : 0;
+        body.innerHTML = (from > 0 ? '<div class="dr-more dr-top"><span></span><button type="button"></button></div>' : '') + '<div class="dr-sheet">' + drSanitize(raw) + '</div>' + (to < total ? '<div class="dr-more dr-bot"><span></span><button type="button"></button></div>' : '');
+        const top = body.querySelector('.dr-top');
+        if(top){
+          top.querySelector('span').textContent = t('drRowsRange', {a:drNum(from + 1), b:drNum(to), total:drNum(total)});
+          const b = top.querySelector('button'); b.textContent = t('drRowsTop');
+          b.onclick = (e)=>{ e.stopPropagation(); show(name, {from:0, to:DR_ROWS}); };
+        }
+        const bot = body.querySelector('.dr-bot');
+        if(bot){
+          bot.querySelector('span').textContent = from > 0 ? '' : t('drRowsShown', {n:drNum(to), total:drNum(total)});
+          const b = bot.querySelector('button'); b.textContent = t('drRowsMore', {n:drNum(Math.min(DR_ROWS, total - to))});
+          b.onclick = (e)=>{ e.stopPropagation(); show(name, {from, to:to + DR_ROWS, keep:true}); };
+        }
+        body.scrollTop = keep;
+        if(S){ S.cur = name; S.win[name] = {from, to}; }
         dfAfterRender();
       };
-      _drSheets = {req, wb, names, cur:null, show};
+      _drSheets = {req, wb, names, cur:null, show, win:{}};
       dfCanFind(it, true);
       if(names.length > 1){
         names.forEach(n=>{
@@ -19014,22 +19074,26 @@ function dfMark(root, qf){
   });
   return out.filter(x=>x.length);
 }
+/* v386: tekst celog lista iz podataka (ne iz prikaza, koji može biti skraćen); rs = početak svakog reda, za red pogotka */
 function dfSheetFold(name){
   const S = _drSheets;
   if(!_df.sheets) _df.sheets = new Map();
   if(_df.sheets.has(name)) return _df.sheets.get(name);
-  let fo = {f:'', m:[], e:[]};
+  let r = {fo:{f:'', m:[], e:[]}, rs:[]};
   try{
     const ws = S.wb.Sheets[name];
     if(ws && ws['!ref']){
-      const d = document.createElement('div');
-      d.innerHTML = drSanitize(XLSX.utils.sheet_to_html(ws, {editable:false, header:'', footer:''}));
-      fo = dfFold(dfDomText(d).s);
+      const rows = XLSX.utils.sheet_to_json(ws, {header:1, raw:false, blankrows:true, defval:''});
+      let s = ''; const rs = [];
+      rows.forEach(row=>{ rs.push(s.length); (row || []).forEach(c=>{ const v = String(c == null ? '' : c); if(v){ if(s) s += '\u0001'; s += v; } }); });
+      r = {fo:dfFold(s), rs};
     }
   }catch(e){ console.error(e); }
-  _df.sheets.set(name, fo);
-  return fo;
+  _df.sheets.set(name, r);
+  return r;
 }
+function dfRowOf(sf, a){ let lo = 0, hi = sf.rs.length - 1, k = 0; while(lo <= hi){ const mid = (lo + hi) >> 1; if(sf.rs[mid] <= a){ k = mid; lo = mid + 1; } else hi = mid - 1; } return k; }
+function dfRoot(body){ return body.querySelector('.dr-sheet') || body; }
 function dfDocRun(req){
   clearTimeout(_df.tm);
   _df.tm = setTimeout(()=>{
@@ -19039,12 +19103,12 @@ function dfDocRun(req){
     _df.marks = null;
     if(!_df.qf){ _df.hits = []; _df.cur = -1; dfNavState(); return; }
     const S = _drSheets && _drSheets.req === _drReq ? _drSheets : null;
-    if(S && S.names.length > 1){
-      /* svi listovi: pogoci redom po listovima; prikazani list se boji */
+    if(S){
+      /* svi listovi, ceo list (i redovi koji još nisu prikazani): pogoci redom po listovima; prikazani deo se boji */
       const hits = [];
-      S.names.forEach(nm=>{ const c = dfFind(dfSheetFold(nm), _df.qf).length; for(let i = 0; i < c; i++) hits.push({sheet:nm, i}); });
+      S.names.forEach(nm=>{ const sf = dfSheetFold(nm); dfFind(sf.fo, _df.qf).forEach((h, i)=>hits.push({sheet:nm, i, row:dfRowOf(sf, h[0])})); });
       _df.hits = hits;
-      const marks = dfMark(body, _df.qf);
+      const marks = dfMark(dfRoot(body), _df.qf);
       _df.marks = {sheet:S.cur, list:marks};
       const first = hits.findIndex(h=>h.sheet === S.cur);
       _df.cur = hits.length ? (first >= 0 ? first : 0) : -1;
@@ -19063,9 +19127,9 @@ function dfAfterRender(){
   if(!_df.on || _df.kind !== 'doc' || !_df.qf) return;
   const S = _drSheets && _drSheets.req === _drReq ? _drSheets : null;
   const body = document.getElementById('drBody');
-  const marks = dfMark(body, _df.qf);
+  const marks = dfMark(dfRoot(body), _df.qf);
   _df.marks = {sheet:S ? S.cur : null, list:marks};
-  if(!S || S.names.length < 2){ _df.hits = marks.map((m, i)=>({sheet:null, i})); if(_df.cur >= _df.hits.length) _df.cur = _df.hits.length - 1; if(_df.cur < 0 && _df.hits.length) _df.cur = 0; }
+  if(!S){ _df.hits = marks.map((m, i)=>({sheet:null, i})); if(_df.cur >= _df.hits.length) _df.cur = _df.hits.length - 1; if(_df.cur < 0 && _df.hits.length) _df.cur = 0; }
   else if(_df.cur < 0 || !_df.hits[_df.cur] || _df.hits[_df.cur].sheet !== S.cur){ const k = _df.hits.findIndex(h=>h.sheet === S.cur); if(k >= 0) _df.cur = k; }
   dfFocusCur();
 }
@@ -19075,7 +19139,15 @@ function dfFocusCur(){
   body.querySelectorAll('mark.df-cur').forEach(m=>m.classList.remove('df-cur'));
   const h = _df.hits[_df.cur];
   if(!h || !_df.marks) return;
-  const ms = _df.marks.list[h.i];
+  let mi = h.i;
+  const S = _drSheets && _drSheets.req === _drReq ? _drSheets : null;
+  if(S && h.sheet && h.sheet === S.cur && h.row != null){
+    /* v386: veliki list je prikazan u delovima — pogodak van prikazanih redova: prikaži redove oko njega (show zove dfAfterRender → ovde) */
+    const w = S.win[h.sheet] || {from:0, to:Infinity};
+    if(h.row < w.from || h.row >= w.to){ const f = Math.max(0, h.row - 100); S.show(h.sheet, {from:f, to:f + DR_ROWS}); return; }
+    mi = h.i - _df.hits.filter(x=>x.sheet === h.sheet && x.row < w.from).length;
+  }
+  const ms = _df.marks.list[mi];
   if(!ms || !ms.length) return;
   ms.forEach(m=>m.classList.add('df-cur'));
   const br = body.getBoundingClientRect(), r = ms[0].getBoundingClientRect();
@@ -21463,7 +21535,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 385;
+const APP_VERSION = 386;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
