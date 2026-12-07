@@ -1401,6 +1401,18 @@ html[data-theme="klasicna"] .home-inbox.home-inbox:active{ background:#2A2D32; }
 .guide-item[open] summary{ color:var(--title-color); }
 .guide-item p{ margin:0; padding:0 14px 12px; font-size:14px; line-height:1.55; color:var(--ink); }
 .guide-item p:last-child{ padding-bottom:16px; }
+/* v392: uputstvo — grupe, rečenica po red, lupa */
+.gd-search{ margin:0 0 6px; }
+.gd-grp{ margin:18px 4px 8px; font:700 12.5px/1.3 var(--font-ui); letter-spacing:.6px; text-transform:uppercase; color:var(--brass); }
+.guide-item .gd-body{ padding:0 14px 14px; }
+.guide-item .gd-p{ margin:0 0 12px; }
+.guide-item .gd-p:last-child{ margin-bottom:0; }
+.gd-s{ margin:0 0 5px; font-size:14.5px; line-height:1.5; color:var(--ink); }
+.gd-s:last-child{ margin-bottom:0; }
+.guide-item p.gd-s, .guide-item p.gd-s:last-child{ padding:0; }
+.gd-s b, .ih-ch-body .gd-s b{ color:var(--title-color); font-weight:700; }
+.ih-ch-body .gd-p{ margin:0 0 16px; }
+.ih-ch-body .gd-s{ font-size:15px; }
 [data-theme="ponoc"] .guide-list{ background:var(--card-shine), var(--surface); }
 
 /* =========================================================
@@ -15333,6 +15345,133 @@ Object.assign(I18N.es, { ih_zsSetup: ['La IA lee los documentos elegidos y crea 
 Object.assign(I18N.fr, { ih_zsSetup: ['L’IA lit les documents choisis et crée un tableau ; les documents ne changent pas.', 'Dépenses — date, vendeur et montant ; le total est en bas.', 'Échéances — nom et date d’expiration.', 'Personnalisé… — saisis tes colonnes, séparées par des virgules.'], ih_zsRes: ['En rouge — l’IA n’a pas trouvé cette valeur.', 'Toucher une valeur — une fenêtre avec l’image de ce document : compare et corrige.', 'Signe crayon — saisi ou corrigé à la main.', 'PDF ou Enregistrer en Excel — la liste est enregistrée comme nouveau document.'] });
 Object.assign(I18N.it, { ih_zsSetup: ['L’IA legge i documenti scelti e crea una tabella; i documenti non cambiano.', 'Spese — data, venditore e importo; in fondo c’è il totale.', 'Scadenze — nome e data di scadenza.', 'Personalizzato… — scrivi le tue colonne, separate da virgole.'], ih_zsRes: ['In rosso — l’IA non ha trovato quel valore.', 'Tocca un valore — una finestra con l’immagine di quel documento: confronta e correggi.', 'Segno della matita — inserito o corretto a mano.', 'PDF o Salva come Excel — l’elenco viene salvato come nuovo documento.'] });
 Object.assign(I18N.hr, { ih_zsSetup: ['AI čita odabrane dokumente i stvara jednu tablicu; dokumenti se ne mijenjaju.', 'Troškovi — datum, prodavatelj i iznos; dolje je zbroj.', 'Rokovi — naziv i datum isteka.', 'Svoje… — sam upišeš stupce, odvojene zarezom.'], ih_zsRes: ['Crveno — tu vrijednost AI nije pronašao.', 'Dodir na vrijednost — prozor sa slikom tog dokumenta: usporedi i ispravi.', 'Znak olovke — upisano ili ispravljeno ručno.', 'PDF ili Spremi kao Excel — popis se sprema kao novi dokument.'] });
+/* v392 (Zoran 8.12.): kratki ⓘ AI radionice — red po dugme; uputstvo podeljeno na grupe i manja poglavlja */
+Object.assign(I18N.sr, {
+  guideGroups: ['Osnove', 'Dodavanje i sređivanje', 'Rad sa dokumentima', 'AI', 'Sigurnost i kopije', 'Podešavanja i ostalo'],
+  guideWsParts: ['AI radionica', 'Šablon od dokumenta', 'Popunjavanje šablona', 'Izmeni Word, PDF i Excel', 'Rezultat i čuvanje', 'AI ključ i trošak'],
+  guideSearchPh: 'Pretraži uputstvo', guideNone: 'Nijedno poglavlje ne sadrži te reči.',
+  ih_wsNoSrc: ['Dodirni zadatak, pa izaberi dokument: iz Life Archive, sa telefona ili ga slikaj.', 'Napravi šablon — od dokumenta (ugovor, zahtev…) pravi šablon za nove slučajeve.', 'Moji šabloni — tvoji šabloni; „Popuni šablon“ pravi nov dokument.', 'Izmeni — ispraviš tekst Word, PDF ili Excel dokumenta, rukom ili rečima AI-ju.', 'Prevedi, Sažetak, Iznosi — prevod, kratak sadržaj ili iznosi iz dokumenta.', 'Polje dole — upiši svoj zadatak svojim rečima.'],
+  ih_wsDoc: ['Original se nikad ne menja; rezultat čuvaš kao nov dokument.', 'Napravi šablon — od dokumenta (ugovor, zahtev…) pravi šablon za nove slučajeve.', 'Moji šabloni — tvoji šabloni; „Popuni šablon“ pravi nov dokument.', 'Izmeni — ispraviš tekst Word, PDF ili Excel dokumenta, rukom ili rečima AI-ju.', 'Prevedi, Sažetak, Iznosi — prevod, kratak sadržaj ili iznosi iz dokumenta.', 'Polje dole — upiši svoj zadatak svojim rečima.', '✕ na kartici originala — biraš drugi dokument.'],
+  ih_wsFld: ['Označi podatke koji se menjaju za svaki nov slučaj; neoznačeni ostaju kao u originalu.', 'Dodir na red — uključuje ili isključuje kvačicu.', 'Dodaj polje koje nedostaje — podatak koji AI nije našao.', 'Sačuvaj šablon — šablon ide u „Moji šabloni“.'],
+  ih_wsFldNew: ['Ovaj dokument već ima šablon „{name}“; on ostaje kakav je, a ovaj se čuva pored njega.', 'Označi podatke koji se menjaju za svaki nov slučaj; neoznačeni ostaju kao u originalu.', 'Dodaj polje koje nedostaje — podatak koji AI nije našao.', 'Sačuvaj šablon — šablon ide u „Moji šabloni“.'],
+  ih_wsAdd: ['Dodirni prvu, pa poslednju reč podatka; označi se sve između.', 'Isti tekst se menja i na drugim mestima u dokumentu.', 'Zeleno — polja koja već postoje.', 'Ništa se ne šalje AI-ju.'],
+  ih_wsTplDoc: ['Šabloni dokumenta „{name}“.', 'Nov šablon od ovog dokumenta — prvi put AI čita dokument, posle se polja otvaraju odmah, bez troška.', 'Popuni šablon — pravi nov dokument od šablona.', 'Sačuvan šablon se nikad ne menja; nov se čuva pored njega.'],
+  ih_wsTplAll: ['Dokumenti od kojih si pravio šablone; broj kaže koliko šablona ima.', 'Dodir na dokument — otvara njegove šablone.', 'Šablon od dokumenta… — prvo biraš dokument.', 'Dugme gore — redovi ili pločice; lupa traži po nazivu.'],
+  ih_wfWord: ['Upiši podatke u polja, ili ih prepusti AI-ju.', 'Slikaj, Galerija, Life Archive — izvor za AI (npr. lična karta).', 'Popuni pomoću AI — AI upisuje samo u prazna polja.', 'Napravi dokument — nov Word sa izgledom originala; šablon ostaje isti.'],
+  ih_wfPdfOrig: ['Upiši podatke u polja, ili ih prepusti AI-ju.', 'Slikaj, Galerija, Life Archive — izvor za AI (npr. lična karta).', 'Popuni pomoću AI — AI upisuje samo u prazna polja.', 'Napravi dokument — nov PDF sa izgledom originala; menjaju se samo podaci.'],
+  ih_wfPdf: ['Upiši podatke u polja, ili ih prepusti AI-ju.', 'Slikaj, Galerija, Life Archive — izvor za AI (npr. lična karta).', 'Popuni pomoću AI — AI upisuje samo u prazna polja.', 'Napravi dokument — nov PDF; šablon ostaje isti.'],
+  ih_we: ['Dodirni pasus ili ćeliju tabele — ispraviš tekst.', 'Polje ✦ dole — napiši šta da AI promeni.', '↶ ↷ — vraćaju izmene korak po korak.', 'Sačuvaj (gore desno) — nov Word sa izgledom originala; original ostaje isti.'],
+  ih_xe: ['Gore biraš list; dodirni ćeliju da ispraviš vrednost.', 'ƒ — ćelija sa formulom; sama se preračuna.', 'Polje ✦ dole — napiši šta da AI promeni.', '↶ ↷ — vraćaju izmene korak po korak.', 'Sačuvaj (gore desno) — nov Excel sa izgledom originala; original ostaje isti.'],
+  ih_pe: ['Dodirni podatak ili pasus — ispraviš ga.', '＋ Dopiši u prazno polje — upiši tekst u prazno mesto obrasca.', 'Polje ✦ dole — napiši šta da AI promeni.', '↶ ↷ — vraćaju izmene korak po korak.', 'Sačuvaj (gore desno) — nov PDF sa izgledom originala; original ostaje isti.']
+});
+Object.assign(I18N.en, {
+  guideGroups: ['Basics', 'Adding and organizing', 'Working with documents', 'AI', 'Safety and backups', 'Settings and more'],
+  guideWsParts: ['AI workshop', 'Template from a document', 'Filling in a template', 'Edit Word, PDF and Excel', 'Result and saving', 'AI key and cost'],
+  guideSearchPh: 'Search the guide', guideNone: 'No chapter contains these words.',
+  ih_wsNoSrc: ['Tap a task, then choose a document: from Life Archive, from the phone, or take a photo.', 'Make template — turns a document (contract, request…) into a template for new cases.', 'My templates — your templates; “Fill in template” makes a new document.', 'Edit — correct the text of a Word, PDF or Excel document, by hand or in your own words to AI.', 'Translate, Summary, Amounts — a translation, a short summary or the amounts in the document.', 'Field at the bottom — type your own task in your own words.'],
+  ih_wsDoc: ['The original never changes; you save the result as a new document.', 'Make template — turns a document (contract, request…) into a template for new cases.', 'My templates — your templates; “Fill in template” makes a new document.', 'Edit — correct the text of a Word, PDF or Excel document, by hand or in your own words to AI.', 'Translate, Summary, Amounts — a translation, a short summary or the amounts in the document.', 'Field at the bottom — type your own task in your own words.', '✕ on the original’s card — choose another document.'],
+  ih_wsFld: ['Check the data that changes for each new case; unchecked data stays as in the original.', 'Tap a row — checks or unchecks it.', 'Add a missing field — data that AI did not find.', 'Save template — the template goes to “My templates”.'],
+  ih_wsFldNew: ['This document already has the template “{name}”; it stays as it is, and this one is saved next to it.', 'Check the data that changes for each new case; unchecked data stays as in the original.', 'Add a missing field — data that AI did not find.', 'Save template — the template goes to “My templates”.'],
+  ih_wsAdd: ['Tap the first, then the last word of the data; everything between is marked.', 'The same text is also changed in other places in the document.', 'Green — fields that already exist.', 'Nothing is sent to AI.'],
+  ih_wsTplDoc: ['Templates of the document “{name}”.', 'New template from this document — AI reads the document the first time; afterwards the fields open right away, at no cost.', 'Fill in template — makes a new document from the template.', 'A saved template never changes; a new one is saved next to it.'],
+  ih_wsTplAll: ['Documents you made templates from; the number shows how many templates each has.', 'Tap a document — opens its templates.', 'Template from a document… — first choose a document.', 'Button at the top — rows or tiles; the magnifier searches by name.'],
+  ih_wfWord: ['Type the data into the fields, or leave it to AI.', 'Camera, Gallery, Life Archive — a source for AI (e.g. an ID card).', 'Fill in with AI — AI writes only into empty fields.', 'Make document — a new Word with the original’s look; the template stays the same.'],
+  ih_wfPdfOrig: ['Type the data into the fields, or leave it to AI.', 'Camera, Gallery, Life Archive — a source for AI (e.g. an ID card).', 'Fill in with AI — AI writes only into empty fields.', 'Make document — a new PDF with the original’s look; only the data changes.'],
+  ih_wfPdf: ['Type the data into the fields, or leave it to AI.', 'Camera, Gallery, Life Archive — a source for AI (e.g. an ID card).', 'Fill in with AI — AI writes only into empty fields.', 'Make document — a new PDF; the template stays the same.'],
+  ih_we: ['Tap a paragraph or a table cell — correct the text.', 'Field ✦ at the bottom — write what AI should change.', '↶ ↷ — undo and redo changes step by step.', 'Save (top right) — a new Word with the original’s look; the original stays the same.'],
+  ih_xe: ['Choose a sheet at the top; tap a cell to correct its value.', 'ƒ — a cell with a formula; it recalculates by itself.', 'Field ✦ at the bottom — write what AI should change.', '↶ ↷ — undo and redo changes step by step.', 'Save (top right) — a new Excel with the original’s look; the original stays the same.'],
+  ih_pe: ['Tap a piece of data or a paragraph — correct it.', '＋ Write in an empty field — type text into an empty spot of a form.', 'Field ✦ at the bottom — write what AI should change.', '↶ ↷ — undo and redo changes step by step.', 'Save (top right) — a new PDF with the original’s look; the original stays the same.']
+});
+Object.assign(I18N.de, {
+  guideGroups: ['Grundlagen', 'Hinzufügen und Ordnen', 'Arbeiten mit Dokumenten', 'KI', 'Sicherheit und Sicherungen', 'Einstellungen und mehr'],
+  guideWsParts: ['KI-Werkstatt', 'Vorlage aus einem Dokument', 'Vorlage ausfüllen', 'Word, PDF und Excel bearbeiten', 'Ergebnis und Speichern', 'KI-Schlüssel und Kosten'],
+  guideSearchPh: 'Anleitung durchsuchen', guideNone: 'Kein Kapitel enthält diese Wörter.',
+  ih_wsNoSrc: ['Tippe auf eine Aufgabe und wähle dann ein Dokument: aus Life Archive, vom Telefon oder fotografiere es.', 'Vorlage erstellen — macht aus einem Dokument (Vertrag, Antrag…) eine Vorlage für neue Fälle.', 'Meine Vorlagen — deine Vorlagen; „Vorlage ausfüllen“ erstellt ein neues Dokument.', 'Bearbeiten — korrigiere den Text eines Word-, PDF- oder Excel-Dokuments, von Hand oder mit eigenen Worten an die KI.', 'Übersetzen, Zusammenfassung, Beträge — Übersetzung, kurze Zusammenfassung oder die Beträge im Dokument.', 'Feld unten — schreibe deine eigene Aufgabe in eigenen Worten.'],
+  ih_wsDoc: ['Das Original ändert sich nie; das Ergebnis speicherst du als neues Dokument.', 'Vorlage erstellen — macht aus einem Dokument (Vertrag, Antrag…) eine Vorlage für neue Fälle.', 'Meine Vorlagen — deine Vorlagen; „Vorlage ausfüllen“ erstellt ein neues Dokument.', 'Bearbeiten — korrigiere den Text eines Word-, PDF- oder Excel-Dokuments, von Hand oder mit eigenen Worten an die KI.', 'Übersetzen, Zusammenfassung, Beträge — Übersetzung, kurze Zusammenfassung oder die Beträge im Dokument.', 'Feld unten — schreibe deine eigene Aufgabe in eigenen Worten.', '✕ auf der Karte des Originals — anderes Dokument wählen.'],
+  ih_wsFld: ['Markiere die Daten, die sich für jeden neuen Fall ändern; nicht markierte bleiben wie im Original.', 'Tippen auf eine Zeile — setzt oder entfernt das Häkchen.', 'Fehlendes Feld hinzufügen — Daten, die die KI nicht gefunden hat.', 'Vorlage speichern — die Vorlage kommt in „Meine Vorlagen“.'],
+  ih_wsFldNew: ['Dieses Dokument hat schon die Vorlage „{name}“; sie bleibt, wie sie ist, und diese wird daneben gespeichert.', 'Markiere die Daten, die sich für jeden neuen Fall ändern; nicht markierte bleiben wie im Original.', 'Fehlendes Feld hinzufügen — Daten, die die KI nicht gefunden hat.', 'Vorlage speichern — die Vorlage kommt in „Meine Vorlagen“.'],
+  ih_wsAdd: ['Tippe auf das erste, dann auf das letzte Wort der Angabe; alles dazwischen wird markiert.', 'Derselbe Text wird auch an anderen Stellen im Dokument geändert.', 'Grün — Felder, die es schon gibt.', 'Nichts wird an die KI gesendet.'],
+  ih_wsTplDoc: ['Vorlagen des Dokuments „{name}“.', 'Neue Vorlage aus diesem Dokument — beim ersten Mal liest die KI das Dokument, danach öffnen sich die Felder sofort und kostenlos.', 'Vorlage ausfüllen — erstellt ein neues Dokument aus der Vorlage.', 'Eine gespeicherte Vorlage ändert sich nie; eine neue wird daneben gespeichert.'],
+  ih_wsTplAll: ['Dokumente, aus denen du Vorlagen erstellt hast; die Zahl zeigt, wie viele Vorlagen es gibt.', 'Tippen auf ein Dokument — öffnet seine Vorlagen.', 'Vorlage aus einem Dokument… — zuerst ein Dokument wählen.', 'Knopf oben — Zeilen oder Kacheln; die Lupe sucht nach Namen.'],
+  ih_wfWord: ['Gib die Daten in die Felder ein oder überlasse sie der KI.', 'Kamera, Galerie, Life Archive — Quelle für die KI (z. B. Personalausweis).', 'Mit KI ausfüllen — die KI schreibt nur in leere Felder.', 'Dokument erstellen — ein neues Word im Aussehen des Originals; die Vorlage bleibt gleich.'],
+  ih_wfPdfOrig: ['Gib die Daten in die Felder ein oder überlasse sie der KI.', 'Kamera, Galerie, Life Archive — Quelle für die KI (z. B. Personalausweis).', 'Mit KI ausfüllen — die KI schreibt nur in leere Felder.', 'Dokument erstellen — ein neues PDF im Aussehen des Originals; nur die Daten ändern sich.'],
+  ih_wfPdf: ['Gib die Daten in die Felder ein oder überlasse sie der KI.', 'Kamera, Galerie, Life Archive — Quelle für die KI (z. B. Personalausweis).', 'Mit KI ausfüllen — die KI schreibt nur in leere Felder.', 'Dokument erstellen — ein neues PDF; die Vorlage bleibt gleich.'],
+  ih_we: ['Tippe auf einen Absatz oder eine Tabellenzelle — korrigiere den Text.', 'Feld ✦ unten — schreibe, was die KI ändern soll.', '↶ ↷ — Änderungen Schritt für Schritt rückgängig machen und wiederholen.', 'Speichern (oben rechts) — ein neues Word im Aussehen des Originals; das Original bleibt gleich.'],
+  ih_xe: ['Oben wählst du das Blatt; tippe auf eine Zelle, um den Wert zu korrigieren.', 'ƒ — eine Zelle mit Formel; sie rechnet sich selbst neu.', 'Feld ✦ unten — schreibe, was die KI ändern soll.', '↶ ↷ — Änderungen Schritt für Schritt rückgängig machen und wiederholen.', 'Speichern (oben rechts) — ein neues Excel im Aussehen des Originals; das Original bleibt gleich.'],
+  ih_pe: ['Tippe auf eine Angabe oder einen Absatz — korrigiere sie.', '＋ In ein leeres Feld schreiben — Text in eine leere Stelle eines Formulars schreiben.', 'Feld ✦ unten — schreibe, was die KI ändern soll.', '↶ ↷ — Änderungen Schritt für Schritt rückgängig machen und wiederholen.', 'Speichern (oben rechts) — ein neues PDF im Aussehen des Originals; das Original bleibt gleich.']
+});
+Object.assign(I18N.es, {
+  guideGroups: ['Lo básico', 'Añadir y organizar', 'Trabajar con documentos', 'IA', 'Seguridad y copias', 'Ajustes y más'],
+  guideWsParts: ['Taller de IA', 'Plantilla a partir de un documento', 'Rellenar una plantilla', 'Editar Word, PDF y Excel', 'Resultado y guardado', 'Clave de IA y coste'],
+  guideSearchPh: 'Buscar en la guía', guideNone: 'Ningún capítulo contiene esas palabras.',
+  ih_wsNoSrc: ['Toca una tarea y luego elige un documento: de Life Archive, del teléfono o hazle una foto.', 'Crear plantilla — convierte un documento (contrato, solicitud…) en una plantilla para casos nuevos.', 'Mis plantillas — tus plantillas; “Rellenar plantilla” crea un documento nuevo.', 'Editar — corrige el texto de un Word, PDF o Excel, a mano o con tus palabras a la IA.', 'Traducir, Resumen, Importes — una traducción, un resumen breve o los importes del documento.', 'Campo de abajo — escribe tu propia tarea con tus palabras.'],
+  ih_wsDoc: ['El original nunca cambia; el resultado lo guardas como un documento nuevo.', 'Crear plantilla — convierte un documento (contrato, solicitud…) en una plantilla para casos nuevos.', 'Mis plantillas — tus plantillas; “Rellenar plantilla” crea un documento nuevo.', 'Editar — corrige el texto de un Word, PDF o Excel, a mano o con tus palabras a la IA.', 'Traducir, Resumen, Importes — una traducción, un resumen breve o los importes del documento.', 'Campo de abajo — escribe tu propia tarea con tus palabras.', '✕ en la tarjeta del original — elige otro documento.'],
+  ih_wsFld: ['Marca los datos que cambian en cada caso nuevo; los no marcados quedan como en el original.', 'Tocar una fila — marca o desmarca la casilla.', 'Añadir un campo que falta — un dato que la IA no encontró.', 'Guardar plantilla — la plantilla va a “Mis plantillas”.'],
+  ih_wsFldNew: ['Este documento ya tiene la plantilla “{name}”; se queda como está y esta se guarda a su lado.', 'Marca los datos que cambian en cada caso nuevo; los no marcados quedan como en el original.', 'Añadir un campo que falta — un dato que la IA no encontró.', 'Guardar plantilla — la plantilla va a “Mis plantillas”.'],
+  ih_wsAdd: ['Toca la primera y luego la última palabra del dato; se marca todo lo que hay entre ellas.', 'El mismo texto se cambia también en otros lugares del documento.', 'Verde — campos que ya existen.', 'No se envía nada a la IA.'],
+  ih_wsTplDoc: ['Plantillas del documento “{name}”.', 'Nueva plantilla de este documento — la primera vez la IA lee el documento; después los campos se abren al momento, sin coste.', 'Rellenar plantilla — crea un documento nuevo a partir de la plantilla.', 'Una plantilla guardada nunca cambia; la nueva se guarda a su lado.'],
+  ih_wsTplAll: ['Documentos de los que hiciste plantillas; el número indica cuántas tiene cada uno.', 'Tocar un documento — abre sus plantillas.', 'Plantilla de un documento… — primero eliges un documento.', 'Botón de arriba — filas o mosaicos; la lupa busca por nombre.'],
+  ih_wfWord: ['Escribe los datos en los campos o deja que lo haga la IA.', 'Cámara, Galería, Life Archive — una fuente para la IA (p. ej. un DNI).', 'Rellenar con IA — la IA escribe solo en los campos vacíos.', 'Crear documento — un Word nuevo con el aspecto del original; la plantilla no cambia.'],
+  ih_wfPdfOrig: ['Escribe los datos en los campos o deja que lo haga la IA.', 'Cámara, Galería, Life Archive — una fuente para la IA (p. ej. un DNI).', 'Rellenar con IA — la IA escribe solo en los campos vacíos.', 'Crear documento — un PDF nuevo con el aspecto del original; solo cambian los datos.'],
+  ih_wfPdf: ['Escribe los datos en los campos o deja que lo haga la IA.', 'Cámara, Galería, Life Archive — una fuente para la IA (p. ej. un DNI).', 'Rellenar con IA — la IA escribe solo en los campos vacíos.', 'Crear documento — un PDF nuevo; la plantilla no cambia.'],
+  ih_we: ['Toca un párrafo o una celda de tabla — corrige el texto.', 'Campo ✦ de abajo — escribe qué debe cambiar la IA.', '↶ ↷ — deshacen y rehacen los cambios paso a paso.', 'Guardar (arriba a la derecha) — un Word nuevo con el aspecto del original; el original no cambia.'],
+  ih_xe: ['Arriba eliges la hoja; toca una celda para corregir su valor.', 'ƒ — una celda con fórmula; se recalcula sola.', 'Campo ✦ de abajo — escribe qué debe cambiar la IA.', '↶ ↷ — deshacen y rehacen los cambios paso a paso.', 'Guardar (arriba a la derecha) — un Excel nuevo con el aspecto del original; el original no cambia.'],
+  ih_pe: ['Toca un dato o un párrafo — corrígelo.', '＋ Escribir en un campo vacío — escribe texto en un hueco vacío de un formulario.', 'Campo ✦ de abajo — escribe qué debe cambiar la IA.', '↶ ↷ — deshacen y rehacen los cambios paso a paso.', 'Guardar (arriba a la derecha) — un PDF nuevo con el aspecto del original; el original no cambia.']
+});
+Object.assign(I18N.fr, {
+  guideGroups: ['L’essentiel', 'Ajouter et ranger', 'Travailler avec les documents', 'IA', 'Sécurité et sauvegardes', 'Réglages et plus'],
+  guideWsParts: ['Atelier IA', 'Modèle à partir d’un document', 'Remplir un modèle', 'Modifier Word, PDF et Excel', 'Résultat et enregistrement', 'Clé IA et coût'],
+  guideSearchPh: 'Rechercher dans le guide', guideNone: 'Aucun chapitre ne contient ces mots.',
+  ih_wsNoSrc: ['Touche une tâche, puis choisis un document : dans Life Archive, sur le téléphone, ou prends-le en photo.', 'Créer un modèle — fait d’un document (contrat, demande…) un modèle pour de nouveaux cas.', 'Mes modèles — tes modèles ; « Remplir le modèle » crée un nouveau document.', 'Modifier — corrige le texte d’un Word, PDF ou Excel, à la main ou avec tes mots à l’IA.', 'Traduire, Résumé, Montants — une traduction, un court résumé ou les montants du document.', 'Champ du bas — écris ta propre tâche avec tes mots.'],
+  ih_wsDoc: ['L’original ne change jamais ; tu enregistres le résultat comme nouveau document.', 'Créer un modèle — fait d’un document (contrat, demande…) un modèle pour de nouveaux cas.', 'Mes modèles — tes modèles ; « Remplir le modèle » crée un nouveau document.', 'Modifier — corrige le texte d’un Word, PDF ou Excel, à la main ou avec tes mots à l’IA.', 'Traduire, Résumé, Montants — une traduction, un court résumé ou les montants du document.', 'Champ du bas — écris ta propre tâche avec tes mots.', '✕ sur la carte de l’original — choisis un autre document.'],
+  ih_wsFld: ['Coche les données qui changent à chaque nouveau cas ; les autres restent comme dans l’original.', 'Toucher une ligne — coche ou décoche.', 'Ajouter un champ manquant — une donnée que l’IA n’a pas trouvée.', 'Enregistrer le modèle — le modèle va dans « Mes modèles ».'],
+  ih_wsFldNew: ['Ce document a déjà le modèle « {name} » ; il reste tel quel, et celui-ci est enregistré à côté.', 'Coche les données qui changent à chaque nouveau cas ; les autres restent comme dans l’original.', 'Ajouter un champ manquant — une donnée que l’IA n’a pas trouvée.', 'Enregistrer le modèle — le modèle va dans « Mes modèles ».'],
+  ih_wsAdd: ['Touche le premier, puis le dernier mot de la donnée ; tout ce qui est entre les deux est marqué.', 'Le même texte est aussi changé aux autres endroits du document.', 'Vert — champs qui existent déjà.', 'Rien n’est envoyé à l’IA.'],
+  ih_wsTplDoc: ['Modèles du document « {name} ».', 'Nouveau modèle à partir de ce document — la première fois, l’IA lit le document ; ensuite, les champs s’ouvrent tout de suite, sans coût.', 'Remplir le modèle — crée un nouveau document à partir du modèle.', 'Un modèle enregistré ne change jamais ; le nouveau est enregistré à côté.'],
+  ih_wsTplAll: ['Documents dont tu as fait des modèles ; le nombre indique combien chacun en a.', 'Toucher un document — ouvre ses modèles.', 'Modèle à partir d’un document… — choisis d’abord un document.', 'Bouton du haut — lignes ou vignettes ; la loupe cherche par nom.'],
+  ih_wfWord: ['Saisis les données dans les champs, ou laisse faire l’IA.', 'Appareil photo, Galerie, Life Archive — une source pour l’IA (p. ex. une carte d’identité).', 'Remplir avec l’IA — l’IA n’écrit que dans les champs vides.', 'Créer le document — un nouveau Word à l’aspect de l’original ; le modèle ne change pas.'],
+  ih_wfPdfOrig: ['Saisis les données dans les champs, ou laisse faire l’IA.', 'Appareil photo, Galerie, Life Archive — une source pour l’IA (p. ex. une carte d’identité).', 'Remplir avec l’IA — l’IA n’écrit que dans les champs vides.', 'Créer le document — un nouveau PDF à l’aspect de l’original ; seules les données changent.'],
+  ih_wfPdf: ['Saisis les données dans les champs, ou laisse faire l’IA.', 'Appareil photo, Galerie, Life Archive — une source pour l’IA (p. ex. une carte d’identité).', 'Remplir avec l’IA — l’IA n’écrit que dans les champs vides.', 'Créer le document — un nouveau PDF ; le modèle ne change pas.'],
+  ih_we: ['Touche un paragraphe ou une cellule de tableau — corrige le texte.', 'Champ ✦ du bas — écris ce que l’IA doit changer.', '↶ ↷ — annulent et rétablissent les modifications pas à pas.', 'Enregistrer (en haut à droite) — un nouveau Word à l’aspect de l’original ; l’original ne change pas.'],
+  ih_xe: ['En haut, tu choisis la feuille ; touche une cellule pour corriger sa valeur.', 'ƒ — une cellule avec formule ; elle se recalcule toute seule.', 'Champ ✦ du bas — écris ce que l’IA doit changer.', '↶ ↷ — annulent et rétablissent les modifications pas à pas.', 'Enregistrer (en haut à droite) — un nouvel Excel à l’aspect de l’original ; l’original ne change pas.'],
+  ih_pe: ['Touche une donnée ou un paragraphe — corrige-le.', '＋ Écrire dans un champ vide — écris du texte dans un espace vide d’un formulaire.', 'Champ ✦ du bas — écris ce que l’IA doit changer.', '↶ ↷ — annulent et rétablissent les modifications pas à pas.', 'Enregistrer (en haut à droite) — un nouveau PDF à l’aspect de l’original ; l’original ne change pas.']
+});
+Object.assign(I18N.it, {
+  guideGroups: ['Nozioni di base', 'Aggiungere e organizzare', 'Lavorare con i documenti', 'IA', 'Sicurezza e backup', 'Impostazioni e altro'],
+  guideWsParts: ['Laboratorio IA', 'Modello da un documento', 'Compilare un modello', 'Modifica Word, PDF ed Excel', 'Risultato e salvataggio', 'Chiave IA e costo'],
+  guideSearchPh: 'Cerca nella guida', guideNone: 'Nessun capitolo contiene queste parole.',
+  ih_wsNoSrc: ['Tocca un compito, poi scegli un documento: da Life Archive, dal telefono o fotografalo.', 'Crea modello — trasforma un documento (contratto, domanda…) in un modello per nuovi casi.', 'I miei modelli — i tuoi modelli; “Compila modello” crea un nuovo documento.', 'Modifica — correggi il testo di un Word, PDF o Excel, a mano o con parole tue all’IA.', 'Traduci, Riassunto, Importi — una traduzione, un breve riassunto o gli importi del documento.', 'Campo in basso — scrivi il tuo compito con parole tue.'],
+  ih_wsDoc: ['L’originale non cambia mai; il risultato lo salvi come nuovo documento.', 'Crea modello — trasforma un documento (contratto, domanda…) in un modello per nuovi casi.', 'I miei modelli — i tuoi modelli; “Compila modello” crea un nuovo documento.', 'Modifica — correggi il testo di un Word, PDF o Excel, a mano o con parole tue all’IA.', 'Traduci, Riassunto, Importi — una traduzione, un breve riassunto o gli importi del documento.', 'Campo in basso — scrivi il tuo compito con parole tue.', '✕ sulla scheda dell’originale — scegli un altro documento.'],
+  ih_wsFld: ['Spunta i dati che cambiano a ogni nuovo caso; quelli non spuntati restano come nell’originale.', 'Toccare una riga — mette o toglie la spunta.', 'Aggiungi un campo mancante — un dato che l’IA non ha trovato.', 'Salva modello — il modello va in “I miei modelli”.'],
+  ih_wsFldNew: ['Questo documento ha già il modello “{name}”; resta com’è, e questo viene salvato accanto.', 'Spunta i dati che cambiano a ogni nuovo caso; quelli non spuntati restano come nell’originale.', 'Aggiungi un campo mancante — un dato che l’IA non ha trovato.', 'Salva modello — il modello va in “I miei modelli”.'],
+  ih_wsAdd: ['Tocca la prima, poi l’ultima parola del dato; tutto ciò che sta in mezzo viene segnato.', 'Lo stesso testo viene cambiato anche negli altri punti del documento.', 'Verde — campi che esistono già.', 'Nulla viene inviato all’IA.'],
+  ih_wsTplDoc: ['Modelli del documento “{name}”.', 'Nuovo modello da questo documento — la prima volta l’IA legge il documento; dopo i campi si aprono subito, senza costi.', 'Compila modello — crea un nuovo documento dal modello.', 'Un modello salvato non cambia mai; il nuovo viene salvato accanto.'],
+  ih_wsTplAll: ['Documenti da cui hai creato modelli; il numero dice quanti modelli ha ciascuno.', 'Toccare un documento — apre i suoi modelli.', 'Modello da un documento… — prima scegli un documento.', 'Pulsante in alto — righe o riquadri; la lente cerca per nome.'],
+  ih_wfWord: ['Scrivi i dati nei campi, oppure lasciali all’IA.', 'Fotocamera, Galleria, Life Archive — una fonte per l’IA (es. carta d’identità).', 'Compila con l’IA — l’IA scrive solo nei campi vuoti.', 'Crea documento — un nuovo Word con l’aspetto dell’originale; il modello resta uguale.'],
+  ih_wfPdfOrig: ['Scrivi i dati nei campi, oppure lasciali all’IA.', 'Fotocamera, Galleria, Life Archive — una fonte per l’IA (es. carta d’identità).', 'Compila con l’IA — l’IA scrive solo nei campi vuoti.', 'Crea documento — un nuovo PDF con l’aspetto dell’originale; cambiano solo i dati.'],
+  ih_wfPdf: ['Scrivi i dati nei campi, oppure lasciali all’IA.', 'Fotocamera, Galleria, Life Archive — una fonte per l’IA (es. carta d’identità).', 'Compila con l’IA — l’IA scrive solo nei campi vuoti.', 'Crea documento — un nuovo PDF; il modello resta uguale.'],
+  ih_we: ['Tocca un paragrafo o una cella di tabella — correggi il testo.', 'Campo ✦ in basso — scrivi cosa deve cambiare l’IA.', '↶ ↷ — annullano e ripristinano le modifiche passo per passo.', 'Salva (in alto a destra) — un nuovo Word con l’aspetto dell’originale; l’originale resta uguale.'],
+  ih_xe: ['In alto scegli il foglio; tocca una cella per correggerne il valore.', 'ƒ — una cella con formula; si ricalcola da sola.', 'Campo ✦ in basso — scrivi cosa deve cambiare l’IA.', '↶ ↷ — annullano e ripristinano le modifiche passo per passo.', 'Salva (in alto a destra) — un nuovo Excel con l’aspetto dell’originale; l’originale resta uguale.'],
+  ih_pe: ['Tocca un dato o un paragrafo — correggilo.', '＋ Scrivi in un campo vuoto — scrivi testo in uno spazio vuoto di un modulo.', 'Campo ✦ in basso — scrivi cosa deve cambiare l’IA.', '↶ ↷ — annullano e ripristinano le modifiche passo per passo.', 'Salva (in alto a destra) — un nuovo PDF con l’aspetto dell’originale; l’originale resta uguale.']
+});
+Object.assign(I18N.hr, {
+  guideGroups: ['Osnove', 'Dodavanje i sređivanje', 'Rad s dokumentima', 'AI', 'Sigurnost i kopije', 'Postavke i ostalo'],
+  guideWsParts: ['AI radionica', 'Predložak iz dokumenta', 'Popunjavanje predloška', 'Uredi Word, PDF i Excel', 'Rezultat i spremanje', 'AI ključ i trošak'],
+  guideSearchPh: 'Pretraži upute', guideNone: 'Nijedno poglavlje ne sadrži te riječi.',
+  ih_wsNoSrc: ['Dodirni zadatak, pa odaberi dokument: iz Life Archive, s telefona ili ga fotografiraj.', 'Izradi predložak — od dokumenta (ugovor, zahtjev…) izrađuje predložak za nove slučajeve.', 'Moji predlošci — tvoji predlošci; „Popuni predložak” stvara novi dokument.', 'Uredi — ispraviš tekst Word, PDF ili Excel dokumenta, ručno ili svojim riječima AI-ju.', 'Prevedi, Sažetak, Iznosi — prijevod, kratki sažetak ili iznosi iz dokumenta.', 'Polje dolje — upiši svoj zadatak svojim riječima.'],
+  ih_wsDoc: ['Izvornik se nikad ne mijenja; rezultat spremaš kao novi dokument.', 'Izradi predložak — od dokumenta (ugovor, zahtjev…) izrađuje predložak za nove slučajeve.', 'Moji predlošci — tvoji predlošci; „Popuni predložak” stvara novi dokument.', 'Uredi — ispraviš tekst Word, PDF ili Excel dokumenta, ručno ili svojim riječima AI-ju.', 'Prevedi, Sažetak, Iznosi — prijevod, kratki sažetak ili iznosi iz dokumenta.', 'Polje dolje — upiši svoj zadatak svojim riječima.', '✕ na kartici izvornika — odabereš drugi dokument.'],
+  ih_wsFld: ['Označi podatke koji se mijenjaju za svaki novi slučaj; neoznačeni ostaju kao u izvorniku.', 'Dodir na red — uključuje ili isključuje kvačicu.', 'Dodaj polje koje nedostaje — podatak koji AI nije pronašao.', 'Spremi predložak — predložak ide u „Moji predlošci”.'],
+  ih_wsFldNew: ['Ovaj dokument već ima predložak „{name}”; on ostaje kakav jest, a ovaj se sprema pokraj njega.', 'Označi podatke koji se mijenjaju za svaki novi slučaj; neoznačeni ostaju kao u izvorniku.', 'Dodaj polje koje nedostaje — podatak koji AI nije pronašao.', 'Spremi predložak — predložak ide u „Moji predlošci”.'],
+  ih_wsAdd: ['Dodirni prvu, pa posljednju riječ podatka; označi se sve između.', 'Isti tekst se mijenja i na drugim mjestima u dokumentu.', 'Zeleno — polja koja već postoje.', 'Ništa se ne šalje AI-ju.'],
+  ih_wsTplDoc: ['Predlošci dokumenta „{name}”.', 'Novi predložak od ovog dokumenta — prvi put AI čita dokument, poslije se polja otvaraju odmah, bez troška.', 'Popuni predložak — stvara novi dokument od predloška.', 'Spremljeni predložak se nikad ne mijenja; novi se sprema pokraj njega.'],
+  ih_wsTplAll: ['Dokumenti od kojih si izradio predloške; broj kaže koliko predložaka ima.', 'Dodir na dokument — otvara njegove predloške.', 'Predložak od dokumenta… — najprije odabereš dokument.', 'Gumb gore — redovi ili pločice; povećalo traži po nazivu.'],
+  ih_wfWord: ['Upiši podatke u polja ili ih prepusti AI-ju.', 'Fotografiraj, Galerija, Life Archive — izvor za AI (npr. osobna iskaznica).', 'Popuni pomoću AI-ja — AI upisuje samo u prazna polja.', 'Izradi dokument — novi Word s izgledom izvornika; predložak ostaje isti.'],
+  ih_wfPdfOrig: ['Upiši podatke u polja ili ih prepusti AI-ju.', 'Fotografiraj, Galerija, Life Archive — izvor za AI (npr. osobna iskaznica).', 'Popuni pomoću AI-ja — AI upisuje samo u prazna polja.', 'Izradi dokument — novi PDF s izgledom izvornika; mijenjaju se samo podaci.'],
+  ih_wfPdf: ['Upiši podatke u polja ili ih prepusti AI-ju.', 'Fotografiraj, Galerija, Life Archive — izvor za AI (npr. osobna iskaznica).', 'Popuni pomoću AI-ja — AI upisuje samo u prazna polja.', 'Izradi dokument — novi PDF; predložak ostaje isti.'],
+  ih_we: ['Dodirni odlomak ili ćeliju tablice — ispraviš tekst.', 'Polje ✦ dolje — napiši što da AI promijeni.', '↶ ↷ — vraćaju izmjene korak po korak.', 'Spremi (gore desno) — novi Word s izgledom izvornika; izvornik ostaje isti.'],
+  ih_xe: ['Gore biraš list; dodirni ćeliju da ispraviš vrijednost.', 'ƒ — ćelija s formulom; sama se preračuna.', 'Polje ✦ dolje — napiši što da AI promijeni.', '↶ ↷ — vraćaju izmjene korak po korak.', 'Spremi (gore desno) — novi Excel s izgledom izvornika; izvornik ostaje isti.'],
+  ih_pe: ['Dodirni podatak ili odlomak — ispraviš ga.', '＋ Dopiši u prazno polje — upiši tekst u prazno mjesto obrasca.', 'Polje ✦ dolje — napiši što da AI promijeni.', '↶ ↷ — vraćaju izmjene korak po korak.', 'Spremi (gore desno) — novi PDF s izgledom izvornika; izvornik ostaje isti.']
+});
 function t(key, vars){
   const L = I18N[appLang()] || I18N.sr;
   let s = (key in L) ? L[key] : (key in I18N.en && !isSr()) ? I18N.en[key] : (I18N.sr[key] || key);   /* v327: fali prevod → engleski */
@@ -22836,6 +22975,7 @@ function openSettingsSub(which){
   if(which === 'folders') fzWire();
   if(which === 'gps'){ gpsWire(); gpsStanje().then(gpsRefresh); }
   if(which === 'privacy') pvWire();
+  if(which === 'guide') guideWire();   /* v392: lupa u uputstvu */
   if(IH_MV[which]) ihScreen(settingsPanel, 'set_' + which, IH_MV[which]);   /* v391: ⓘ + stalni tekstovi prelaze u njega */
   settingsScreen.scrollTop = 0;
   if(!settingsSubOpen){
@@ -26496,7 +26636,7 @@ function wsRender(){
   const info = document.getElementById('wsInfo');
   const showErr = !!(src && _ws.err && _ws.err.where === 'ws');
   info.hidden = showErr;
-  iboxSet(info, t(src ? 'wsHintDoc' : 'wsHintNoSrc'), true);
+  ihSet(info, src ? 'wsDoc' : 'wsNoSrc', null, true);   /* v392 */
   const ib = document.getElementById('wsInfoBtn');
   ib.hidden = showErr;
   if(info._ibBtn !== ib) iboxAttach(info, ib);
@@ -26931,10 +27071,11 @@ var IH_CH = {
   uAlbum:'Donji red u albumu', posalji:'Donji red u albumu', vise:'Donji red u albumu', precica:'Prečica na početnom ekranu',
   podsetnik:'Podsetnik', albumMeni:'Albumi i podalbumi', zvonce:'Podsetnik', pretraga:'Pretraga', oznaci:'Označavanje (strelica, krug, marker)',
   okreni:'Pregled i listanje', set_lang:'Jezik', set_theme:'Teme', set_foto:'Kvalitet fotografija', set_backup:'Rezervna kopija',
-  set_expiry:'Podsetnik', set_drive:'Google Drive', set_lock:'Zaključavanje', set_ai:'AI radionica (proba)', set_folders:'Praćene fascikle',
+  set_expiry:'Podsetnik', set_drive:'Google Drive', set_lock:'Zaključavanje', set_ai:'AI#5', set_folders:'Praćene fascikle',
   set_trash:'Korpa', set_dupf:'Pronađi duplikate', zsSetup:'Zbirni spisak', zsRes:'Zbirni spisak',
   /* postojeći ⓘ (dobijaju samo „Više u uputstvu ›“) */
-  ws:'AI radionica (proba)', pg:'Dokument od više stranica', pv:'Dokument od više stranica', merge:'Spajanje i izdvajanje',
+  ws:'AI#0', wsNoSrc:'AI#0', wsDoc:'AI#0', wsFld:'AI#1', wsFldNew:'AI#1', wsAdd:'AI#1', wsTplDoc:'AI#1', wsTplAll:'AI#1',
+  wfWord:'AI#2', wfPdfOrig:'AI#2', wfPdf:'AI#2', we:'AI#3', xe:'AI#3', pe:'AI#3', pg:'Dokument od više stranica', pv:'Dokument od više stranica', merge:'Spajanje i izdvajanje',
   sys:'Albumi i podalbumi', rzv:'Razvrstavanje „Bez albuma“'
 };
 /* stalni tekstovi ekrana Podešavanja koji prelaze u ⓘ (ključevi teksta; [ključ, promenljive]) */
@@ -26944,10 +27085,10 @@ var IH_MV = {
   expiry:['expSetHint1', 'expSetHint2'], drive:['drSync1', 'drSync2', 'drOffHint', 'drHintSafe'], lock:['lkHint', 'lkHintForgot'],
   ai:['aiSetKeyHint', 'aiSetModelHint', 'aiSetFreeHint'], folders:['fzHint', 'fzHint2', 'fzHintMine'], trash:[], dupf:[]
 };
-function ihChIdx(key){ const ch = IH_CH && IH_CH[key]; return ch ? (I18N.sr.guide || []).findIndex(s=>s[0] === ch) : -1; }
+function ihChIdx(key){ const ch = IH_CH && IH_CH[key]; return ch && guideModel().some(e=>e.id === ch) ? ch : null; }   /* v392: id poglavlja (srpski naslov ili 'AI#n') */
 function ihMoreHtml(key){
-  const i = ihChIdx(key);
-  return i < 0 ? '' : '<button type="button" class="ih-more" data-ch="' + i + '">' + escapeHtml(t('ihMore')) + '</button>';
+  const id = ihChIdx(key);
+  return id == null ? '' : '<button type="button" class="ih-more" data-ch="' + escapeHtml(id) + '">' + escapeHtml(t('ihMore')) + '</button>';
 }
 /* red: tekst („Naziv — opis“ → podebljan naziv) ili {p:tekst} (premešten tekst, bez podebljavanja) */
 function ihLinesHtml(lines){
@@ -26963,17 +27104,23 @@ document.addEventListener('click', (e)=>{
   const b = e.target && e.target.closest ? e.target.closest('.ih-more') : null;
   if(!b) return;
   e.stopPropagation(); e.preventDefault();
-  ihOpenCh(+b.dataset.ch);
+  ihOpenCh(b.dataset.ch);
 }, true);
-function ihOpenCh(i){
-  const s = (tl('guide') || [])[i];
-  if(!s) return;
+function ihOpenCh(id){
+  const e = guideModel().find(x=>x.id === id);
+  if(!e) return;
   let scr = document.getElementById('ihChScr');
   if(!scr){ scr = document.createElement('div'); scr.id = 'ihChScr'; scr.className = 'set-screen'; document.body.appendChild(scr); }
-  scr.innerHTML = settingsHeader(s[0]) + '<div class="set-body ih-ch-body">' + s.slice(1).map(p=>'<p>' + escapeHtml(p) + '</p>').join('') + '</div>';
+  scr.innerHTML = settingsHeader(e.title) + '<div class="set-body ih-ch-body">' + e.paras.map(p=>'<div class="gd-p">' + guideParaHtml(p) + '</div>').join('') + '</div>';
   scr.classList.add('open');
   scr.scrollTop = 0;
   pushBack(()=>scr.classList.remove('open'));
+}
+/* v392: postojeći ⓘ (radionica) sa kratkim redovima umesto pasusa; vars = {name} u tekstu */
+function ihSet(el, key, vars, keep){
+  iboxSet(el, '', keep);
+  const L = (tl('ih_' + key) || []).map(x=>vars ? String(x).replace(/\{(\w+)\}/g, (m, k)=>(k in vars) ? String(vars[k]) : m) : x);
+  ihFill(el, L, key);
 }
 /* ⓘ na alatu preko celog ekrana (Okreni i iseci, Označi): iznad alata desno; otvaranje smanji sliku, pa se crta ponovo */
 function ihTool(pre, key, redraw){
@@ -27049,7 +27196,7 @@ function wsOpenFields(focusKey, flow){
   const base = flow ? (tplForDoc()[0] || null) : null;
   _wsFld.base = base;
   document.getElementById('wsFldTitle').textContent = t('wsFldTitle');
-  iboxSet(document.getElementById('wsFldLead'), base ? t('wsFldLeadNew', {name:base.name || ''}) : t('wsFldLead'));
+  ihSet(document.getElementById('wsFldLead'), base ? 'wsFldNew' : 'wsFld', {name:base ? base.name || '' : ''});   /* v392 */
   iboxAttach(document.getElementById('wsFldLead'), document.getElementById('wsFldInfoBtn'));
   /* verzija 86: na putu šablona dugme na dnu je odmah „Sačuvaj šablon“ (nema više „Primeni“ pa posebnog čuvanja) */
   document.getElementById('wsFldOk').textContent = flow ? t(base ? 'wsSaveTplNew' : 'wsSaveTpl') : t('wsFldOk');
@@ -27313,7 +27460,7 @@ function wsAddOpen(){
   const r = wsAddUnits(v.res.blocks);
   _wsAdd = {units:r.units, sel:null, kindTouched:false};
   document.getElementById('wsAddTitle').textContent = t('wsAddTitle');
-  iboxSet(document.getElementById('wsAddLead'), t('wsAddLead'));
+  ihSet(document.getElementById('wsAddLead'), 'wsAdd');   /* v392 */
   iboxAttach(document.getElementById('wsAddLead'), document.getElementById('wsAddInfoBtn'));
   document.getElementById('wsAddText').innerHTML = r.html;
   document.getElementById('wsAddText').scrollTop = 0;
@@ -27521,7 +27668,7 @@ function wtHead(){
   sb.setAttribute('aria-label', t('wtSearch'));
   q.placeholder = t('wtQ');
   const info = document.getElementById('wsTplInfo');
-  iboxSet(info, inDoc && d ? t('wsTplInfoDoc', {name:d.name || ''}) : t('wsTplInfoAll'));
+  ihSet(info, inDoc && d ? 'wsTplDoc' : 'wsTplAll', {name:d ? d.name || '' : ''});   /* v392 */
   iboxAttach(info, document.getElementById('wsTplInfoBtn'));
 }
 function wtShow(){
@@ -30209,7 +30356,7 @@ function wfOpen(tp){
   head.querySelector('b').textContent = tp.name || tp.title || '';
   ['Cam', 'Gal', 'Arh'].forEach(k=>{ document.getElementById('wfAi' + k + 'Lbl').textContent = t('wfAi' + k); });
   /* verzija 91: obaveštenje sa uputstvom (pravilo 12): otvoreno pri ulasku, strelica ga sakriva */
-  iboxSet(document.getElementById('wfLead'), t(tplIsWord(tp) ? 'wfLeadWord' : (tplIsPdf(tp) ? 'wfLeadPdfOrig' : 'wfLeadPdf')));
+  ihSet(document.getElementById('wfLead'), tplIsWord(tp) ? 'wfWord' : (tplIsPdf(tp) ? 'wfPdfOrig' : 'wfPdf'));   /* v392 */
   iboxAttach(document.getElementById('wfLead'), document.getElementById('wfInfoBtn'));
   const list = document.getElementById('wfList');
   list.innerHTML = '';
@@ -30600,7 +30747,7 @@ async function weOpen(src){
   document.getElementById('weSave').setAttribute('aria-label', t('weSave'));
   document.getElementById('weHeadSub').textContent = t('weHeadSub');
   /* verzija 93: obaveštenje sa uputstvom (pravilo 12) */
-  iboxSet(document.getElementById('weLead'), t('weLead'));
+  ihSet(document.getElementById('weLead'), 'we');   /* v392 */
   iboxAttach(document.getElementById('weLead'), document.getElementById('weInfoBtn'));
   weAsk.value = ''; weAsk.placeholder = t('weAskPh'); wsFitAsk(weAsk); weAsk.disabled = false;
   document.getElementById('weSend').setAttribute('aria-label', t('weAskSend'));
@@ -30637,7 +30784,7 @@ async function xeOpen(src){
     document.getElementById('weSaveLbl').textContent = t('weSaveSq');
     document.getElementById('weSave').setAttribute('aria-label', t('weSave'));
     document.getElementById('weHeadSub').textContent = t('xeHeadSub');
-    iboxSet(document.getElementById('weLead'), t('xeLead'));
+    ihSet(document.getElementById('weLead'), 'xe');   /* v392 */
     iboxAttach(document.getElementById('weLead'), document.getElementById('weInfoBtn'));
     weAsk.value = ''; weAsk.placeholder = t('weAskPh'); wsFitAsk(weAsk); weAsk.disabled = false;
     document.getElementById('weSend').setAttribute('aria-label', t('weAskSend'));
@@ -31093,7 +31240,7 @@ async function peOpen(src){
     document.getElementById('weSaveLbl').textContent = t('weSaveSq');
     document.getElementById('weSave').setAttribute('aria-label', t('weSave'));
     document.getElementById('weHeadSub').textContent = t('peHeadSub');
-    iboxSet(document.getElementById('weLead'), t('peLead'));
+    ihSet(document.getElementById('weLead'), 'pe');   /* v392 */
     iboxAttach(document.getElementById('weLead'), document.getElementById('weInfoBtn'));
     weAsk.value = ''; weAsk.placeholder = t('weAskPh'); wsFitAsk(weAsk); weAsk.disabled = false;
     document.getElementById('weSend').setAttribute('aria-label', t('weAskSend'));
@@ -32742,12 +32889,76 @@ document.getElementById('addMulti').onclick = ()=>requestCloseThen(()=>openPageE
 /* =====================================================================
    2e  KORISNIČKO UPUTSTVO (Podešavanja -> uputstvo)
    ===================================================================== */
+/* =====================================================================
+   UPUTSTVO PREGLEDNIJE (v392, Zoran 8.12.): poglavlja u grupama sa naslovima; veliko poglavlje AI radionice podeljeno
+   na manja (pasus = poglavlje); svaka rečenica u svom redu, nazivi dugmadi pod navodnicima podebljani; lupa nalazi
+   poglavlje po rečima (pravila kao glavna pretraga, hitWords). Tekst poglavlja se ne prepisuje — isti je u svih 7 jezika.
+   Poglavlje ima id = srpski naslov (delovi radionice: 'AI#0'…'AI#5'); „Više u uputstvu ›“ otvara poglavlje po id-u.
+   ===================================================================== */
+var GUIDE_WS = 'AI radionica (proba)';   /* srpski naslov poglavlja koje se deli */
+var GUIDE_WS_PARTS = [[1, 2], [3], [4], [5], [6], [7]];   /* pasusi poglavlja po delu */
+var GUIDE_GROUPS = [
+  ['Albumi i podalbumi', 'Donji red u albumu', 'Pregled i listanje', 'Pretraga'],
+  ['Dodavanje', 'Podeli → Life Archive', 'Praćene fascikle', 'Datum i lokacija', 'Dokument od više stranica', 'Spajanje i izdvajanje', 'Razvrstavanje „Bez albuma“', 'Pronađi duplikate'],
+  ['Označavanje (strelica, krug, marker)', 'PDF', 'Podsetnik', 'Prečica na početnom ekranu', 'Vidžet na početnom ekranu'],
+  ['AI#0', 'AI#1', 'AI#2', 'AI#3', 'AI#4', 'AI#5', 'Zbirni spisak'],
+  ['Korpa', 'Rezervna kopija', 'Google Drive', 'Zaključavanje', 'Privatnost', 'Obriši sve podatke'],
+  ['Kvalitet fotografija', 'Jezik', 'Teme', 'Novosti', 'Povratne informacije', 'Dnevnik grešaka', 'Proba i Life Archive Pro']
+];
+function guideModel(){
+  const secs = tl('guide') || [], sr = I18N.sr.guide || [], parts = tl('guideWsParts') || [];
+  const out = [];
+  secs.forEach((s, i)=>{
+    const id = sr[i] ? sr[i][0] : s[0];
+    if(id === GUIDE_WS){
+      GUIDE_WS_PARTS.forEach((ps, k)=>out.push({id:'AI#' + k, title:parts[k] || s[0], paras:ps.map(j=>s[j]).filter(Boolean)}));
+    }else out.push({id, title:s[0], paras:s.slice(1)});
+  });
+  return out;
+}
+/* pasus → rečenica po rečenica; navodnici („…“, “…”, « … ») podebljani. Skraćenice ne seku rečenicu. */
+var GUIDE_ABBR = /(?:^|\s)(?:npr|tj|itd|str|br|sl|z\.B|bzw|ggf|usw|p\.\s?ej|p\.\s?ex|es|ecc|e\.g|i\.e|etc|vs|cca|tzv|dr|min|maks|max)\.$/i;
+function guideParaHtml(p){
+  const bits = String(p).split(/(?<=[.!?])\s+(?=[„“"«(A-ZČĆŠŽĐÀ-ÖØ-ÞА-Я0-9✨↶↷✦⠿✕×＋+])/);
+  const sents = [];
+  bits.forEach(b=>{ if(sents.length && GUIDE_ABBR.test(sents[sents.length - 1])) sents[sents.length - 1] += ' ' + b; else sents.push(b); });
+  return sents.map(x=>'<p class="gd-s">' + escapeHtml(x).replace(/(„|“|« ?|« )([^„“”«»]{1,48}?)( ?»| »|“|”)/g, '$1<b>$2</b>$3') + '</p>').join('');
+}
+function guideEntryHtml(e, open){
+  return '<details class="guide-item"' + (open ? ' open' : '') + ' data-gid="' + escapeHtml(e.id) + '"><summary><span>' + escapeHtml(e.title) +
+    '</span><i class="guide-chev">›</i></summary><div class="gd-body">' + e.paras.map(p=>'<div class="gd-p">' + guideParaHtml(p) + '</div>').join('') + '</div></details>';
+}
 function guideHtml(){
-  const secs = tl('guide') || [];
   return '<button type="button" class="sheet-cta secondary intro-again" onclick="introOpen()">'+escapeHtml(t('introAgain'))+'</button>'+
     '<p class="mig-p guide-intro">'+escapeHtml(t('guideIntro'))+'</p>'+
-    '<div class="guide-list">'+secs.map(s=>'<details class="guide-item"><summary><span>'+escapeHtml(s[0])+'</span><i class="guide-chev">›</i></summary>'+
-      s.slice(1).map(p=>'<p>'+escapeHtml(p)+'</p>').join('')+'</details>').join('')+'</div>';
+    '<div class="gd-search"><input id="gdSearch" type="text" class="sheet-input" placeholder="' + escapeHtml(t('guideSearchPh')) +
+    '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>' +
+    '<div id="gdList">' + guideListHtml('') + '</div>';
+}
+function guideListHtml(q){
+  const m = guideModel(), byId = new Map(m.map(e=>[e.id, e])), used = new Set(), groups = tl('guideGroups') || [];
+  const fold = (x)=>normalizeSr(String(x)).normalize('NFD').replace(/[\u0300-\u036f]/g, '');   /* kvačice i akcenti svih jezika (é, ü, ñ…) */
+  const fq = fold(q);
+  const hit = (e)=>!q || hitWords(fold(e.title + ' ' + e.paras.join(' ')), fq);
+  const blocks = GUIDE_GROUPS.map((ids, g)=>({title:groups[g] || '', list:ids.map(id=>{ used.add(id); return byId.get(id); }).filter(Boolean)}));
+  const rest = m.filter(e=>!used.has(e.id));
+  if(rest.length) blocks[blocks.length - 1].list.push(...rest);   /* novo poglavlje bez grupe ide u poslednju */
+  let n = 0;
+  const html = blocks.map(b=>{
+    const l = b.list.filter(hit);
+    n += l.length;
+    return l.length ? '<div class="gd-grp">' + escapeHtml(b.title) + '</div><div class="guide-list">' + l.map(e=>guideEntryHtml(e, false)).join('') + '</div>' : '';
+  }).join('');
+  if(q && n && n <= 3) return html.replace(/<details class="guide-item"/g, '<details class="guide-item" open');   /* malo pogodaka: odmah otvoreni */
+  return n ? html : '<p class="mig-p guide-intro">' + escapeHtml(t('guideNone')) + '</p>';
+}
+function guideWire(){
+  const inp = document.getElementById('gdSearch'), list = document.getElementById('gdList');
+  if(!inp || !list) return;
+  const upd = ()=>{ list.innerHTML = guideListHtml(inp.value.trim()); };
+  inp.addEventListener('input', upd);
+  inp.addEventListener('keydown', e=>{ if(e.key === 'Enter'){ e.preventDefault(); inp.blur(); } });
+  wireBackspace(inp, upd);
 }
 document.getElementById('pgNameLbl').textContent = t('pgNameLbl');
 document.getElementById('pgCameraLbl').textContent = t(pgSkener() ? 'pgScan' : 'pgCamera');
