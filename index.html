@@ -21599,7 +21599,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 389;
+const APP_VERSION = 390;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -33564,8 +33564,10 @@ function vzName(w){ const n = vzRec(w).n; return (typeof n === 'string' && n.tri
 /* vidžeti koji su sada na početnom ekranu (redom kojim ih Android daje); stariji APK: jedan zajednički */
 function vzList(){ return _vzWids ? _vzWids.filter(id=>vzRecs()[id]) : [vzW()]; }
 /* slobodno ime: „Arhiva“, pa „Arhiva 2“, „Arhiva 3“… */
+/* v390: imena se porede kako se PRIKAZUJU (staro „Arhiva [N]“ = „Life Archive [N]“, vzName) — inače nov vidžet dobije isto ime kao stari */
+function vzKey(n){ return String(n || '').trim().replace(/^Arhiva(?= \d+$|$)/, 'Life Archive').toLowerCase(); }
 function vzFreeName(r, skip){
-  const used = new Set(Object.keys(r).filter(k=>k !== '0' && k !== skip).map(k=>String(r[k].n || '').trim().toLowerCase()));
+  const used = new Set(Object.keys(r).filter(k=>k !== '0' && k !== skip).map(k=>vzKey(r[k].n)));
   if(!used.has('life archive')) return 'Life Archive';
   for(let i = 2; ; i++) if(!used.has('life archive ' + i)) return 'Life Archive ' + i;
 }
@@ -33584,10 +33586,12 @@ async function vzSync(){
     if(r[id]) continue;
     r[id] = base ? {n:'', d:vzStrs(base.d), m:base.m || 'svi', s:vzStrs(base.s)} : {n:'', d:[], m:'svi', s:[]};
     const want = base && String(base.n || '').trim();
-    r[id].n = (want && !Object.keys(r).some(k=>k !== '0' && k !== id && String(r[k].n || '').trim().toLowerCase() === want.toLowerCase())) ? want : vzFreeName(r, id);
+    r[id].n = (want && !Object.keys(r).some(k=>k !== '0' && k !== id && vzKey(r[k].n) === vzKey(want))) ? want : vzFreeName(r, id);
     ch = true;
   }
   if(ids.length && base){ delete r['0']; ch = true; }
+  { const seen = new Set();   /* v390: dva vidžeta sa istim prikazanim imenom (stari „Arhiva“ + nov „Life Archive“) → drugi dobija slobodno ime */
+    for(const id of ids){ if(!r[id]) continue; const k = vzKey(r[id].n); if(k && seen.has(k)){ r[id].n = vzFreeName(r, id); ch = true; } seen.add(vzKey(r[id].n)); } }
   if(ch){ vzSaveRecs(r); vzSoon(0); }
   return st;
 }
@@ -33924,7 +33928,7 @@ function vzNameSave(){
   if(!inp) return;
   const v = inp.value.trim().slice(0, VZ_NAME_MAX), w = vzW(), r = vzRecs();
   if(!v || v === vzName()) return;
-  if(Object.keys(r).some(k=>k !== '0' && k !== w && String(r[k].n || '').trim().toLowerCase() === v.toLowerCase())){ showNote(t('vzNameTaken').replace('{n}', v), 6000); return; }
+  if(Object.keys(r).some(k=>k !== '0' && k !== w && vzKey(r[k].n) === vzKey(v))){ showNote(t('vzNameTaken').replace('{n}', v), 6000); return; }
   vzSetRec(w, {n:v});
   inp.blur();
   const hd = document.querySelector('#vzPanel .set-header');
