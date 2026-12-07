@@ -2437,6 +2437,17 @@ body:has(#aiWs.open) .toast{ bottom:calc(190px + var(--sab)); }
 .ib-btn{ flex:none; width:40px; height:40px; border-radius:50%; border:1px solid var(--brass-soft); background:var(--surface-2); color:var(--brass);
   display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; -webkit-tap-highlight-color:transparent; }
 .ib-btn.on{ border-color:var(--brass); box-shadow:0 0 0 2px var(--brass-soft); }
+/* v391: ⓘ svuda — desno u naslovu prozora i ekrana; „Više u uputstvu ›“ na dnu objašnjenja */
+.ih-btn{ margin-left:auto; }
+.ih-btn[hidden], .ibox.ih-box[hidden]{ display:none; }
+.sheet .ibox.ih-box{ margin:-4px 0 14px; }
+.ibox.ih-scr{ margin:12px 0 14px; }
+.ih-p{ margin:0 0 6px; }
+.ih-p:last-of-type{ margin-bottom:0; }
+.ih-p b{ color:var(--title-color); font-weight:700; }
+.ih-more{ display:block; margin:10px 0 2px; padding:4px 0; border:none; background:none; color:var(--brass); font:600 14px/1.4 var(--font-ui); text-decoration:underline; text-underline-offset:3px; cursor:pointer; text-align:left; }
+#ihChScr{ z-index:400; }
+.ih-ch-body p{ margin:0 0 12px; font-size:15px; line-height:1.55; color:var(--ink); }
 .ib-btn[hidden]{ display:none; }
 .sheet-head .ib-hsp{ flex:1; }
 .wf-head .ib-btn{ width:40px; height:40px; margin:-7px -4px -7px 0; }
@@ -2669,6 +2680,15 @@ mark.df-m.df-cur{ background:#E8A33D; color:#111; }
 .ce-h{ position:absolute; width:44px; height:44px; margin:-22px 0 0 -22px; border-radius:50%; touch-action:none; }
 .ce-h::after{ content:''; position:absolute; inset:10px; border-radius:50%; background:var(--brass); border:2px solid #000; box-shadow:0 0 0 1px rgba(255,255,255,.35); }
 .ce-h.on::after{ inset:6px; }
+.sr-opts{ display:flex; align-items:center; gap:8px; margin:8px 0 0; }
+.sr-opts .deep-search-toggle{ flex:1 1 0; min-width:0; height:38px; min-height:38px; padding:0 10px; font-family:var(--font-ui); font-size:14px; font-weight:600; letter-spacing:0; border-radius:999px; }
+.sr-opts .deep-search-toggle.ask-toggle{ color:var(--brass); border-color:var(--brass); background:var(--brass-glow); }
+.sr-opts .ib-btn{ width:38px; height:38px; }
+.ibox.sr-ibox{ margin:8px 0 0; }
+.ibox.sr-ibox[hidden]{ display:none; }
+.ce-ih{ flex:none; display:flex; justify-content:flex-end; padding:4px 12px 6px; }
+.ibox.ce-ibox{ flex:none; margin:0 12px 8px; }
+.ce-hint:empty{ display:none; }
 .ce-hint{ flex:none; text-align:center; font:500 13.5px/1.35 var(--font-ui); color:#c9bfa9; padding:8px 18px 4px; }
 .ce-bar{ flex:none; display:flex; justify-content:space-around; padding:8px 10px 16px; }
 .ce-b{ background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:5px; color:#bbb; font:500 12.5px/1.2 var(--font-ui); min-width:64px; }
@@ -3259,12 +3279,17 @@ window.pdfLibP.catch(function(e){ window.__pdfLibErr = true; console.error('pdf.
         <line x1="21" y1="21" x2="16.2" y2="16.2"></line>
       </svg>
       <input id="search" type="text" placeholder="Pretraži po nazivu..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-      <button id="deepSearchToggle" class="deep-search-toggle" type="button" title="Detaljna pretraga — uključi i sadržaj dokumenata">Detaljno</button>
-      <button id="askBtn" class="deep-search-toggle ask-toggle" type="button" title="Pitaj Life Archive — odgovor iz tvojih dokumenata">✨ Pitaj</button>
       <button id="searchCloseBtn" class="search-close" type="button" title="Zatvori pretragu">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
+    <!-- v391 (Zoran 7.12.): polje preko celog reda; opcije pretrage u svom nižem redu, sa ⓘ -->
+    <div class="sr-opts" id="srOpts" style="display:none;">
+      <button id="deepSearchToggle" class="deep-search-toggle" type="button" title="Detaljna pretraga — uključi i sadržaj dokumenata">Detaljno</button>
+      <button id="askBtn" class="deep-search-toggle ask-toggle" type="button" title="Pitaj Life Archive — odgovor iz tvojih dokumenata">✨ Pitaj</button>
+      <button type="button" class="ib-btn" id="srIb"></button>
+    </div>
+    <div class="ibox sr-ibox" id="srIbox" hidden></div>
   </header>
 
   <div class="toolbar" id="toolbarWrap">
@@ -3449,6 +3474,7 @@ window.pdfLibP.catch(function(e){ window.__pdfLibErr = true; console.error('pdf.
   <div class="ce-stage" id="ceStage"><canvas id="ceCv"></canvas><svg id="ceSvg"><polygon id="cePoly"></polygon></svg>
     <div class="ce-h" data-k="0"></div><div class="ce-h" data-k="1"></div><div class="ce-h" data-k="2"></div><div class="ce-h" data-k="3"></div></div>
   <div class="ce-mid"><button type="button" class="ce-mode" id="ceMode"></button></div>
+  <div class="ce-ih"><button type="button" class="ib-btn" id="ceIb"></button></div><div class="ibox ce-ibox" id="ceIbox"></div>   <!-- v391: ⓘ umesto stalnog reda uputstva -->
   <div class="ce-hint" id="ceHint"></div>
   <div class="ce-bar">
     <button type="button" class="ce-b" id="ceLeft"><span class="ce-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"></path><polyline points="3 3 3 9 9 9"></polyline></svg></span><span id="ceLeftL"></span></button>
@@ -3461,6 +3487,7 @@ window.pdfLibP.catch(function(e){ window.__pdfLibErr = true; console.error('pdf.
   <div class="ce-head"><button type="button" class="ce-cancel" id="mkCancel"></button><b id="mkTitle"></b><div class="mk-ur"><button type="button" class="ce-undo" id="mkUndo" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"></path><path d="M4 9h11a5 5 0 0 1 0 10h-3"></path></svg></button><button type="button" class="ce-undo" id="mkRedo" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"></path><path d="M20 9H9a5 5 0 0 0 0 10h3"></path></svg></button></div></div>
   <div class="ce-stage" id="mkStage"><canvas id="mkCv"></canvas><div class="ce-h on" id="mkKnob" hidden></div></div>
   <div class="ce-mid mk-mid"><button type="button" class="mk-pg" id="mkPrev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button><div class="mk-midc"><span class="mk-pgl" id="mkPgL"></span><button type="button" class="ce-mode vh" id="mkDel"></button></div><button type="button" class="mk-pg" id="mkNext"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button></div>
+  <div class="ce-ih"><button type="button" class="ib-btn" id="mkIb"></button></div><div class="ibox ce-ibox" id="mkIbox"></div>   <!-- v391 -->
   <div class="ce-hint" id="mkHint"></div>
   <div class="ce-bar">
     <button type="button" class="ce-b mk-tool" data-t="a"><span class="ce-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L18 6"></path><path d="M18 6h-7M18 6v7"></path></svg></span><span id="mkArrowL"></span></button>
@@ -4709,7 +4736,7 @@ const I18N = {
     errWhereApp: 'Aplikacija', errWhereSave: 'Čuvanje',
     saveFailWarn: 'NIJE SAČUVANO! Memorija je puna ili nedostupna — napravi rezervnu kopiju.',
     guideTileSub: 'Kako se koristi Life Archive',
-    guideIntro: 'Dodirni naslov da otvoriš objašnjenje.',
+    guideIntro: 'Dodirni naslov da otvoriš objašnjenje. U svakom prozoru i ekranu ⓘ gore desno kratko kaže šta se tu radi, a „Više u uputstvu ›“ otvara pravo poglavlje.',
     guide: [
       ['Albumi i podalbumi', 'Na početnom ekranu pored naziva „Life Archive“ piše koliko ima albuma, a ispod toga koliko ima stavki u celoj aplikaciji Life Archive (sve slike i dokumenti, bez korpe). Ispod naziva „Life Archive“ je red ikonica: Dodaj (u „Bez albuma“), Pretraži, Album (nov album), Sortiraj (moj redosled, po abecedi ili poslednja izmena: album u kome je nešto dodato ili promenjeno ide na vrh) i AI (radionica). Ispod reda ikonica su sistemski folderi, dva reda po tri: Sve, Slike, Video, Snimci ekrana, Dokumenti i Bez albuma (broj na ikonici Bez albuma kaže koliko stavki tamo čeka). Svaki otvara sve stavke te vrste iz cele Life Archive po danima, najnovije prvo; desno gore su lupa za pretragu i Sortiraj (najnovije ili najstarije prvo po datumu nastanka, nedavno dodato ili po abecedi), a kod Dokumenata i Snimaka ekrana ⓘ objašnjava šta je tu. Snimci ekrana su slike veličine ekrana ovog telefona i slike koje je telefon nazvao „Screenshot…“; isti snimak je i u Slikama i u svom albumu. Folderi se ne brišu, ne preimenuju i ne pomeraju. Pri skrolovanju se povlače gore sa albumima, a red ikonica ostaje; posle skrolovanja dole na sredini se pojavi okrugla strelica ↑, koja jednim dodirom vraća na vrh (isto u albumima, folderima i pretrazi). Desno gore su prikaz (pločice ili spisak), zvonce i podešavanja. U albumu je ispod putanje red ikonica: Dodaj (slikaj, iz galerije ili dokument u ovaj album), Pretraži, Podalbum (nov podalbum, samo u glavnom albumu; na kartici albuma uz broj stavki piše i koliko ima podalbuma) Sortiraj (najnovije ili najstarije prvo po datumu nastanka, nedavno dodato — po danu kada je stavka dodata u Life Archive — ili po abecedi; krug pokazuje koji je uključen; izbor važi za sve albume i pamti se i posle izlaska iz aplikacije) i Spoji (više slika u jedan dokument).', 'U rezultatima pretrage putanja stoji ispod naziva, a dokument otvoren iz pretrage otvara se u svom albumu: korak nazad vodi u taj album. Kad otvoriš sliku ili dokument, gore su Nazad i naziv (olovka pored menja naziv), a desno „Okreni i iseci“ i „Označi“ (kod PDF-a, Word-a i Excel-a lupa). Ispod slike levo je datum, a desno redni broj u albumu (npr. 3 / 5). Dole je isti red kao u albumu: Pošalji · U album · Prečica · Više · Izbriši; pod „Više“ su AI, Podsetnik, PDF (ili Podeli / Sačuvaj) i Uredi stranice.', 'Isti naziv ne može dva puta u celoj aplikaciji Life Archive (ni za albume, ni za slike i dokumente; velika slova i kvačice se ne računaju). Kad je naziv zauzet, ispod polja piše gde već postoji, a dugme je bledo dok ga ne promeniš. Kad Life Archive sama daje naziv (spajanje, dodavanje, kopija), dodaje „(2)“, a kopija dobija „– kopija“. Slike iz kamere sa automatskim imenom se ne računaju.', 'U prikazu „spisak“ album brišeš i prevlačenjem prsta ulevo preko njega: pojavi se crveno „Izbriši“, a dodir na njega traži potvrdu. Prevlačenje udesno ili dodir bilo gde drugde vraća album bez brisanja.', 'Dugi pritisak na album otvara izbor: zakači na vrh, preimenuj, naslovna slika (izbor „Bez slike“ vraća album bez slike), premesti ili izbriši. Redosled albuma menjaš prevlačenjem ručke u uglu. Naziv albuma menjaš i olovkom pored njegovog naziva u putanji (ili dodirom na sam naziv) kad si u albumu.', 'Na vrhu albuma je putanja, npr. „Life Archive › Album › Podalbum“: uvek vidiš gde si, a desno piše koliko stavki ima. Dodir na „Life Archive“ vodi na početni ekran, a dodir na naziv nadređenog albuma u taj album. Korak nazad vraća jedan nivo.'],
       ['Donji red u albumu', 'U albumu je dole uvek red: Pošalji · U album · Prečica · Više · Izbriši. Dodir na bilo koju radnju kad ništa nije izabrano otvara izbor (isti kao dugi pritisak na stavku): putanja gore i donji red ostaju, dugmad su bleda dok ne izabereš bar jednu stavku. Dodiruješ stavke, pa radnju koju hoćeš. ✕ ili korak nazad prekida izbor. Kod dugog pritiska na stavku gore je „Izaberi sve“; kad je sve izabrano, isto dugme piše „Poništi sve“ i jednim dodirom poništava izbor.', 'Pošalji nudi „Podeli“ ili „Sačuvaj na telefon“; za slike i dokumente od više stranica i „kao jedan PDF“ ili „svaku posebno“. Kad podeliš, na vrhu piše kojoj aplikaciji je fajl predat (npr. „Predato: Viber“); da li je poruka zaista poslata vidi se samo u toj aplikaciji. „Više“ radi sa jednom stavkom: Preimenuj, Podsetnik i AI radionica; kad je izabrano više stavki, bledo je.', 'Dugi pritisak na stavku i dalje radi: stavke označiš, pa radnja u donjem redu ide odmah na označeno.', 'Premeštanje u podalbum: dok su stavke označene, podalbumi dobiju obrub i natpis „premesti ovde“. Jedan dodir na podalbum premešta označeno i ostaješ u albumu. Brže: dugo pritisni stavku i ne podiži prst, pa je prevuci na podalbum; iz podalbuma je prevuci na naziv glavnog albuma u putanji gore. Prevlače se sve označene stavke, a kad prst stigne do vrha ili dna ekrana, spisak se sam pomera. Na vrhu se pojavi obaveštenje sa dugmetom „Vrati“, koje za par sekundi vraća stavke na staro mesto. Za premeštanje u bilo koji drugi album služi „U album“. Posle premeštanja ili kopiranja u drugi album, desno u redu putanje stoji dugme sa nazivom tog albuma (npr. „Stoja ›“): dodir vodi pravo tamo, a prebačeni dokumenti su nakratko uokvireni. Dugme stoji dok si u albumu odakle si slao.', 'Nov podalbum se ne otvara sam: ostaješ u albumu, a podalbum se pojavi među podalbumima.', 'Obaveštenja (šta je sačuvano, premešteno ili šta nije uspelo) uvek izlaze na vrhu ekrana i lebde preko njega, a ekran se ne pomera. Kvačica znači da je urađeno, znak „!“ da nešto treba proveriti. Obaveštenje posle par sekundi samo nestane; dodir na njega ili guranje nagore ga odmah zatvara, a dodir bilo gde drugde ne, pa za to vreme možeš normalno da radiš.'],
@@ -5534,7 +5561,7 @@ const I18N = {
     errWhereApp: 'App', errWhereSave: 'Saving',
     saveFailWarn: 'NOT SAVED! Storage is full or unavailable — make a backup right away.',
     guideTileSub: 'How to use Life Archive',
-    guideIntro: 'Tap a title to open the explanation.',
+    guideIntro: 'Tap a title to open the explanation. In every window and screen, ⓘ at the top right briefly says what you can do there, and “More in the guide ›” opens the right chapter.',
     guide: [
       ['Albums and sub-albums', 'On the home screen, next to the name “Life Archive”, you see how many albums there are, and below that how many items are in the whole Life Archive (all images and documents, not counting the trash). Below the name “Life Archive” there is a row of icons: Add (into “No album”), Search, Album (a new album), Sort (my order, by name or last modified: an album where something was added or changed moves to the top) and AI (the workshop). Below the row of icons are the system folders, two rows of three: All, Photos, Videos, Screenshots, Documents and No album (the number on the No album icon shows how many items are waiting there). Each opens every item of that kind in the whole archive by day, newest first; at the top right are a magnifier to search and Sort (newest or oldest first by date taken, recently added, or alphabetically), and in Documents and Screenshots ⓘ explains what is there. Screenshots are images the size of this phone’s screen and images the phone named “Screenshot…”; the same screenshot is also in Photos and in its album. The folders cannot be deleted, renamed or moved. When you scroll they move up with the albums while the row of icons stays; after scrolling, a round ↑ arrow appears at the bottom centre and takes you back to the top with one tap (also in albums, folders and search). At the top right are the view (tiles or list), the bell and settings. Inside an album, below the path, is a row of icons: Add (camera, gallery or a document into this album), Search, Subalbum (a new sub-album, only in a main album; an album card shows how many sub-albums it has next to the number of items) Sort (newest or oldest first by date taken, recently added — by the day the item was added to Life Archive — or by name; the circle shows which is on; the choice applies to all albums and is kept after leaving the app) and Merge (several images into one document).', 'In search results the path is shown below the name, and a document opened from search opens in its own album: Back takes you to that album. When you open an image or document, Back and the name are at the top (the pencil next to it renames it), with “Rotate & crop” and “Markup” on the right (the magnifier for PDF, Word and Excel). Below the picture the date is on the left and the item’s number in the album on the right (e.g. 3 / 5). At the bottom is the same row as in the album: Send · To album · Shortcut · More · Delete; “More” has AI, Reminder, PDF (or Share / Save) and Edit pages.', 'The same name cannot be used twice anywhere in Life Archive (neither for albums nor for images and documents; capitals and accents do not count). When a name is taken, the line below the field says where it already exists and the button stays dimmed until you change it. When Life Archive names something itself (merge, adding, copy), it adds “(2)”, and a copy gets “– copy”. Camera images with an automatic name do not count.', 'In the “list” view you can also delete an album by swiping it to the left: a red “Delete” appears, and tapping it asks for confirmation. Swiping back to the right or tapping anywhere else puts the album back without deleting.', 'Long-press an album for options: pin to top, rename, cover image, move or delete. Drag the handle in the corner to change the album order. You can also rename an album inside it with the pencil next to its name in the path (or by tapping the name).', 'At the top of an album is the path, e.g. “Life Archive › Album › Sub-album”, so you always see where you are; the number of items is on the right. Tap “Life Archive” to go to the home screen, or the parent album name to go to that album. Back goes up one level.'],
       ['Bottom row in an album', 'At the bottom of an album there is always a row: Send · To album · Shortcut · More · Delete. Tapping any action when nothing is selected opens the selection (the same as a long press on an item): the path at the top and the bottom row stay, and the buttons are dimmed until you pick at least one item. Tap the items, then the action you want. ✕ or Back cancels the selection. After a long press on an item, “Select all” is at the top; when everything is selected the same button reads “Clear all” and clears the selection with one tap.', '“Send” offers “Share” or “Save to phone”; for images and multi-page documents also “as one PDF” or “each separately”. After sharing, the top shows which app the file was handed to (e.g. “Handed to Viber”); whether the message was actually sent can only be seen in that app. “More” works with one item: Rename, Reminder and the AI workshop; when more items are selected it is dimmed.', 'Long-press still works: select items, and an action in the bottom row then applies to them right away.', 'Moving into a sub-album: while items are selected, sub-albums get a frame and the label “move here”. One tap on a sub-album moves the selection and you stay in the album. Faster: long-press an item without lifting your finger and drag it onto a sub-album; from a sub-album, drag it onto the main album’s name in the path at the top. All selected items are moved, and the list scrolls by itself when your finger reaches the top or bottom of the screen. A notice with an “Undo” button appears at the top and puts the items back for a few seconds. To move to any other album, use “To album”. After moving or copying to another album, a button with that album’s name (e.g. “Stoja ›”) sits on the right of the path row: one tap takes you there, and the items you sent are briefly outlined. The button stays while you are in the album you sent from.', 'A new sub-album does not open by itself: you stay in the album and the sub-album appears among the sub-albums.', 'Notices (what was saved, moved or what did not work) always appear at the top of the screen and float over it, so nothing moves. A check mark means it is done, a “!” sign that something needs checking. A notice disappears by itself after a few seconds; tapping it or pushing it up closes it at once, while tapping anywhere else does not, so you can keep working meanwhile.'],
@@ -6894,7 +6921,7 @@ I18N.de = {
 "errWhereSave": "Speichern",
 "saveFailWarn": "NICHT GESPEICHERT! Der Speicher ist voll oder nicht verfügbar – erstelle sofort eine Sicherung.",
 "guideTileSub": "So benutzt du Life Archive",
-"guideIntro": "Tippe auf einen Titel, um die Erklärung zu öffnen.",
+"guideIntro": "Tippe auf einen Titel, um die Erklärung zu öffnen. In jedem Fenster und auf jedem Bildschirm sagt ⓘ oben rechts kurz, was du dort tun kannst, und „Mehr in der Anleitung ›“ öffnet das passende Kapitel.",
 "guide": [
 [
 "Alben und Unteralben",
@@ -8674,7 +8701,7 @@ I18N.es = {
 "errWhereSave": "Guardado",
 "saveFailWarn": "¡NO GUARDADO! El almacenamiento está lleno o no disponible: haz una copia de seguridad ahora mismo.",
 "guideTileSub": "Cómo usar Life Archive",
-"guideIntro": "Toca un título para abrir la explicación.",
+"guideIntro": "Toca un título para abrir la explicación. En cada ventana y pantalla, ⓘ arriba a la derecha explica brevemente qué puedes hacer ahí, y “Más en la guía ›” abre el capítulo correspondiente.",
 "guide": [
 [
 "Álbumes y subálbumes",
@@ -10454,7 +10481,7 @@ I18N.fr = {
 "errWhereSave": "Enregistrement",
 "saveFailWarn": "NON ENREGISTRÉ ! Le stockage est plein ou indisponible : fais une sauvegarde tout de suite.",
 "guideTileSub": "Comment utiliser Life Archive",
-"guideIntro": "Touche un titre pour ouvrir l’explication.",
+"guideIntro": "Touche un titre pour ouvrir l’explication. Dans chaque fenêtre et chaque écran, ⓘ en haut à droite dit brièvement ce que tu peux y faire, et « Plus dans le guide › » ouvre le bon chapitre.",
 "guide": [
 [
 "Albums et sous-albums",
@@ -12234,7 +12261,7 @@ I18N.it = {
 "errWhereSave": "Salvataggio",
 "saveFailWarn": "NON SALVATO! La memoria è piena o non disponibile: fai subito un backup.",
 "guideTileSub": "Come usare Life Archive",
-"guideIntro": "Tocca un titolo per aprire la spiegazione.",
+"guideIntro": "Tocca un titolo per aprire la spiegazione. In ogni finestra e schermata, ⓘ in alto a destra dice in breve cosa puoi fare lì, e “Altro nella guida ›” apre il capitolo giusto.",
 "guide": [
 [
 "Album e sottoalbum",
@@ -13982,7 +14009,7 @@ I18N.hr = {
 "errWhereSave": "Spremanje",
 "saveFailWarn": "NIJE SPREMLJENO! Memorija je puna ili nedostupna — napravi sigurnosnu kopiju.",
 "guideTileSub": "Kako se koristi Life Archive",
-"guideIntro": "Dodirni naslov da otvoriš objašnjenje.",
+"guideIntro": "Dodirni naslov da otvoriš objašnjenje. U svakom prozoru i na svakom zaslonu ⓘ gore desno kratko kaže što se tu radi, a „Više u uputama ›” otvara pravo poglavlje.",
 "guide": [
 [
 "Albumi i podalbumi",
@@ -15155,6 +15182,147 @@ function appLang(){
   return v;
 }
 document.documentElement.lang = appLang();
+/* v391 (Zoran 7.12.): tekstovi ⓘ za prozore i ekrane (blok ⓘ SVUDA). Red „Naziv — opis“: naziv se piše podebljano. */
+Object.assign(I18N.sr, {
+  ihMore: 'Više u uputstvu ›',
+  ih_dodaj: ['Sa početnog ekrana sve ide u „Bez albuma“, a iz albuma pravo u taj album.', 'Iz galerije — slike i video sa telefona; original ostaje u galeriji.', 'Skeniraj dokument — papir; sam nađe ivice i ispravi ugao.', 'Dokument od više stranica — više slika postaje jedan dokument.', 'Dokument — PDF, Word, Excel ili drugi fajl sa telefona.'],
+  ih_album: ['Pravi nov glavni album; naziv mora biti jedinstven.', 'Podalbum — praviš ga u albumu, ikonicom „Podalbum“ (samo jedan nivo).', 'Dugi pritisak na album — zakači na vrh, preimenuj, naslovna slika, premesti, izbriši.'],
+  ih_podalbum: ['Pravi podalbum u ovom albumu; naziv mora biti jedinstven.', 'Podalbum nema svoje podalbume (samo jedan nivo).', 'Na kartici albuma uz broj stavki piše i koliko ima podalbuma.'],
+  ih_sortAlb: ['Redosled albuma na početnom ekranu; izbor se pamti.', 'Moj redosled — prevuci ručku ⠿ u uglu albuma na željeno mesto.', 'Poslednja izmena — album u koji je nešto dodato ili promenjeno ide na vrh.'],
+  ih_sortStavke: ['Redosled slika i dokumenata; važi za sve albume i pamti se.', 'Najnovije prvo i Najstarije prvo — po datumu nastanka (kad je slika snimljena).', 'Nedavno dodato — po danu kad je stavka dodata u Life Archive.'],
+  ih_uAlbum: ['Izaberi album, pa „Premesti“ ili „Kopiraj“.', 'Kopiraj — u tom albumu nastaje kopija („– kopija“), a original ostaje i ovde.', 'Strelica pored albuma otvara njegove podalbume.', '+ Novi album — prvo napravi album, pa stavku stavi u njega.'],
+  ih_posalji: ['Podeli — šalje drugoj aplikaciji (Viber, WhatsApp, Gmail…).', 'Sačuvaj na telefon — kopija ostaje na telefonu, van Life Archive.', 'Više slika možeš da pošalješ ili sačuvaš kao jedan PDF.'],
+  ih_vise: ['Preimenuj — naziv mora biti jedinstven u Life Archive.', 'Podsetnik — datum do kog treba nešto uraditi; svi podsetnici su na zvoncetu.', 'AI radionica — AI radi sa ovim dokumentom; original se ne menja.'],
+  ih_precica: ['Prečica — posebna ikonica ove stavke na početnom ekranu telefona; jedan dodir je otvara.', 'Na vidžetu — stavka se vidi na vidžetu Life Archive (najviše 4). Ponovni dodir je skida.'],
+  ih_podsetnik: ['Upiši datum do kog treba nešto uraditi (registracija, osiguranje, plaćanje).', 'Ispod datuma napiši šta treba uraditi — to se vidi u obaveštenju.', 'Podsećanja — do tri: kvačica i broj dana pre datuma (0 = na sam dan) i sat.', 'Svi podsetnici su na zvoncetu na početnom ekranu.'],
+  ih_albumMeni: ['Zakači na vrh — album ostaje na vrhu spiska.', 'Premesti u album — album postaje podalbum drugog albuma (album koji ima podalbume ne može).', 'Izbriši album — album i sve u njemu idu u korpu, odakle ga vraćaš celog.'],
+  ih_zvonce: ['Svi podsetnici: prošlo, uskoro i kasnije.', 'Nov podsetnik — biraš dokument, pa datum.', 'Podsetnik dodaješ i u pregledu dokumenta: Više → Podsetnik.'],
+  ih_pretraga: ['Traži deo reči bilo gde, bilo kojim redom, sa kvačicama ili bez; latinica i ćirilica su isto.', 'Detaljno — traži i reči unutar PDF, Word i Excel dokumenata, a u Android aplikaciji i tekst sa slika.', '✨ Pitaj — postaviš pitanje, a AI odgovara iz tvojih dokumenata.'],
+  ih_oznaci: ['Izaberi alat dole (Strelica, Krug ili Marker), pa dodirni mesto na slici.', 'Dodir na oznaku je izabere — prevuci je da je pomeriš, a kružić da je okreneš ili promeniš veličinu.', 'Dva prsta uvećavaju sliku; dvostruki dodir uvećava ili vraća celu.', 'Sačuvaj — nova stavka „… – izmena N“ u istom albumu; original ostaje isti, a oznake se kasnije mogu menjati.'],
+  ih_okreni: ['Levo i Desno — okreću sliku.', 'Povuci ugao okvira ili pomeri ceo okvir prstom da iseceš.', 'Ispravi iskošen papir — četiri ugla stavi na ivice papira, a Life Archive ga ispravi u pravougaonik.', 'Sačuvaj — menja ovu sliku, a original se čuva: „Original“ ga uvek vraća.'],
+  ih_set_trash: ['Obrisano čeka ovde zadati broj dana, pa se trajno briše.', 'Vrati album — vraća ceo album sa podalbumima i svim stavkama.', 'Dodir na sličicu bira stavku, a dodir na naziv otvara podatke o njoj.', 'Dana — koliko dana korpa čuva obrisano.'],
+  ih_set_dupf: ['Life Archive traži iste fajlove i iste slike, i kad su u drugoj veličini ili kvalitetu.', 'U svakoj grupi je predlog šta da se izbriše; bar jedna stavka uvek ostaje.', 'Dugi pritisak uvećava sliku. Izbrisano ide u korpu.']
+});
+Object.assign(I18N.en, {
+  ihMore: 'More in the guide ›',
+  ih_dodaj: ['From the home screen everything goes to “No album”; from an album, straight into that album.', 'From gallery — photos and videos from the phone; the original stays in the gallery.', 'Scan document — paper; it finds the edges and straightens the angle by itself.', 'Multi-page document — several images become one document.', 'Document — a PDF, Word, Excel or other file from the phone.'],
+  ih_album: ['Makes a new main album; the name must be unique.', 'Subalbum — make it inside an album with the “Subalbum” icon (one level only).', 'Long-press an album — pin to top, rename, cover image, move, delete.'],
+  ih_podalbum: ['Makes a sub-album in this album; the name must be unique.', 'A sub-album has no sub-albums of its own (one level only).', 'An album card shows how many sub-albums it has next to the number of items.'],
+  ih_sortAlb: ['The order of albums on the home screen; the choice is remembered.', 'My order — drag the ⠿ handle in the album’s corner to the place you want.', 'Last modified — an album where something was added or changed moves to the top.'],
+  ih_sortStavke: ['The order of photos and documents; it applies to all albums and is remembered.', 'Newest first and Oldest first — by date taken (when the photo was shot).', 'Recently added — by the day the item was added to Life Archive.'],
+  ih_uAlbum: ['Choose an album, then “Move” or “Copy”.', 'Copy — a copy (“– copy”) is made in that album, and the original stays here too.', 'The arrow next to an album opens its sub-albums.', '+ New album — make an album first, then put the item in it.'],
+  ih_posalji: ['Share — sends to another app (Viber, WhatsApp, Gmail…).', 'Save to phone — a copy stays on the phone, outside Life Archive.', 'You can send or save several images as one PDF.'],
+  ih_vise: ['Rename — the name must be unique in Life Archive.', 'Reminder — a date by which something must be done; all reminders are under the bell.', 'AI workshop — AI works with this document; the original does not change.'],
+  ih_precica: ['Shortcut — this item’s own icon on the phone’s home screen; one tap opens it.', 'On the widget — the item is shown on the Life Archive widget (up to 4). Tap again to remove it.'],
+  ih_podsetnik: ['Enter the date by which something must be done (registration, insurance, a payment).', 'Below the date, write what needs doing — it shows in the notification.', 'Alerts — up to three: a checkbox and the number of days before the date (0 = on the day), plus the time.', 'All reminders are under the bell on the home screen.'],
+  ih_albumMeni: ['Pin to top — the album stays at the top of the list.', 'Move to album — the album becomes a sub-album of another album (not possible for an album that has sub-albums).', 'Delete album — the album and everything in it go to the trash, where you can restore it whole.'],
+  ih_zvonce: ['All reminders: overdue, soon and later.', 'New reminder — choose a document, then a date.', 'You can also add a reminder in a document’s viewer: More → Reminder.'],
+  ih_pretraga: ['Finds part of a word anywhere, in any order, with or without accents; Latin and Cyrillic count as the same.', 'Detailed — also searches the words inside PDF, Word and Excel documents, and in the Android app the text in images.', '✨ Ask — ask a question and AI answers from your documents.'],
+  ih_oznaci: ['Choose a tool below (Arrow, Circle or Highlighter), then tap a spot on the picture.', 'Tapping a mark selects it — drag it to move it, and the small circle to turn or resize it.', 'Two fingers zoom; a double tap zooms in or shows the whole picture.', 'Save — a new item “… – edit N” in the same album; the original stays the same, and the marks can be changed later.'],
+  ih_okreni: ['Left and Right — turn the picture.', 'Drag a corner of the frame, or move the whole frame with your finger, to crop.', 'Straighten tilted paper — put the four corners on the paper’s edges and Life Archive straightens it into a rectangle.', 'Save — changes this picture, and the original is kept: “Original” always brings it back.'],
+  ih_set_trash: ['Deleted items wait here for the set number of days, then are deleted for good.', 'Restore album — brings back the whole album with its sub-albums and all items.', 'Tapping a thumbnail selects the item; tapping its name opens its details.', 'Days — how many days the trash keeps deleted items.'],
+  ih_set_dupf: ['Life Archive looks for identical files and identical images, also when they are in a different size or quality.', 'Each group suggests what to delete; at least one item always stays.', 'A long press zooms the image. Deleted items go to the trash.']
+});
+Object.assign(I18N.de, {
+  ihMore: 'Mehr in der Anleitung ›',
+  ih_dodaj: ['Vom Startbildschirm landet alles in „Ohne Album“, aus einem Album direkt in dieses Album.', 'Aus der Galerie — Fotos und Videos vom Telefon; das Original bleibt in der Galerie.', 'Dokument scannen — Papier; findet die Ränder und richtet den Winkel selbst gerade.', 'Mehrseitiges Dokument — mehrere Bilder werden ein Dokument.', 'Dokument — PDF, Word, Excel oder eine andere Datei vom Telefon.'],
+  ih_album: ['Erstellt ein neues Hauptalbum; der Name muss eindeutig sein.', 'Unteralbum — erstellst du in einem Album mit dem Symbol „Unteralbum“ (nur eine Ebene).', 'Langes Drücken auf ein Album — oben anheften, umbenennen, Titelbild, verschieben, löschen.'],
+  ih_podalbum: ['Erstellt ein Unteralbum in diesem Album; der Name muss eindeutig sein.', 'Ein Unteralbum hat keine eigenen Unteralben (nur eine Ebene).', 'Die Albumkarte zeigt neben der Anzahl der Elemente auch, wie viele Unteralben es hat.'],
+  ih_sortAlb: ['Reihenfolge der Alben auf dem Startbildschirm; die Wahl wird gespeichert.', 'Meine Reihenfolge — ziehe den Griff ⠿ in der Albumecke an die gewünschte Stelle.', 'Zuletzt geändert — ein Album, in dem etwas hinzugefügt oder geändert wurde, rückt nach oben.'],
+  ih_sortStavke: ['Reihenfolge der Fotos und Dokumente; gilt für alle Alben und wird gespeichert.', 'Neueste zuerst und Älteste zuerst — nach Aufnahmedatum (wann das Foto gemacht wurde).', 'Zuletzt hinzugefügt — nach dem Tag, an dem das Element zu Life Archive hinzugefügt wurde.'],
+  ih_uAlbum: ['Wähle ein Album, dann „Verschieben“ oder „Kopieren“.', 'Kopieren — in diesem Album entsteht eine Kopie („– Kopie“), das Original bleibt auch hier.', 'Der Pfeil neben einem Album öffnet seine Unteralben.', '+ Neues Album — erst ein Album erstellen, dann das Element hineinlegen.'],
+  ih_posalji: ['Teilen — sendet an eine andere App (Viber, WhatsApp, Gmail…).', 'Auf dem Telefon speichern — eine Kopie bleibt auf dem Telefon, außerhalb von Life Archive.', 'Mehrere Bilder kannst du als ein PDF senden oder speichern.'],
+  ih_vise: ['Umbenennen — der Name muss in Life Archive eindeutig sein.', 'Erinnerung — ein Datum, bis zu dem etwas zu tun ist; alle Erinnerungen sind unter der Glocke.', 'KI-Werkstatt — KI arbeitet mit diesem Dokument; das Original ändert sich nicht.'],
+  ih_precica: ['Verknüpfung — ein eigenes Symbol dieses Elements auf dem Startbildschirm des Telefons; ein Tippen öffnet es.', 'Auf dem Widget — das Element erscheint auf dem Life-Archive-Widget (höchstens 4). Erneutes Tippen entfernt es.'],
+  ih_podsetnik: ['Gib das Datum ein, bis zu dem etwas zu erledigen ist (Zulassung, Versicherung, Zahlung).', 'Schreibe unter das Datum, was zu tun ist — das steht in der Benachrichtigung.', 'Hinweise — bis zu drei: Häkchen und Anzahl der Tage vor dem Datum (0 = am Tag selbst) sowie die Uhrzeit.', 'Alle Erinnerungen sind unter der Glocke auf dem Startbildschirm.'],
+  ih_albumMeni: ['Oben anheften — das Album bleibt oben in der Liste.', 'In ein Album verschieben — das Album wird Unteralbum eines anderen Albums (nicht möglich bei einem Album mit Unteralben).', 'Album löschen — das Album und alles darin kommen in den Papierkorb, aus dem du es ganz wiederherstellst.'],
+  ih_zvonce: ['Alle Erinnerungen: abgelaufen, bald und später.', 'Neue Erinnerung — wähle ein Dokument, dann ein Datum.', 'Eine Erinnerung fügst du auch in der Ansicht eines Dokuments hinzu: Mehr → Erinnerung.'],
+  ih_pretraga: ['Findet Wortteile überall, in beliebiger Reihenfolge, mit oder ohne Akzente; Latein und Kyrillisch gelten als gleich.', 'Ausführlich — sucht auch Wörter in PDF-, Word- und Excel-Dokumenten, in der Android-App auch den Text in Bildern.', '✨ Fragen — stelle eine Frage, die KI antwortet aus deinen Dokumenten.'],
+  ih_oznaci: ['Wähle unten ein Werkzeug (Pfeil, Kreis oder Textmarker) und tippe auf eine Stelle im Bild.', 'Tippen auf eine Markierung wählt sie aus — ziehe sie zum Verschieben, den kleinen Kreis zum Drehen oder Ändern der Größe.', 'Zwei Finger zoomen; doppeltes Tippen vergrößert oder zeigt das ganze Bild.', 'Speichern — ein neues Element „… – Bearbeitung N“ im selben Album; das Original bleibt gleich, die Markierungen lassen sich später ändern.'],
+  ih_okreni: ['Links und Rechts — drehen das Bild.', 'Ziehe eine Ecke des Rahmens oder verschiebe den ganzen Rahmen mit dem Finger, um zuzuschneiden.', 'Schräges Papier gerade richten — setze die vier Ecken auf die Papierränder, Life Archive macht daraus ein Rechteck.', 'Speichern — ändert dieses Bild, das Original wird aufbewahrt: „Original“ holt es jederzeit zurück.'],
+  ih_set_trash: ['Gelöschtes wartet hier die eingestellte Anzahl Tage und wird dann endgültig gelöscht.', 'Album wiederherstellen — holt das ganze Album mit Unteralben und allen Elementen zurück.', 'Tippen auf ein Vorschaubild wählt das Element aus, Tippen auf den Namen öffnet seine Angaben.', 'Tage — wie viele Tage der Papierkorb Gelöschtes aufbewahrt.'],
+  ih_set_dupf: ['Life Archive sucht gleiche Dateien und gleiche Bilder, auch in anderer Größe oder Qualität.', 'In jeder Gruppe steht ein Vorschlag, was gelöscht werden soll; mindestens ein Element bleibt immer.', 'Langes Drücken vergrößert das Bild. Gelöschtes kommt in den Papierkorb.']
+});
+Object.assign(I18N.es, {
+  ihMore: 'Más en la guía ›',
+  ih_dodaj: ['Desde la pantalla de inicio todo va a “Sin álbum”; desde un álbum, directamente a ese álbum.', 'De la galería — fotos y vídeos del teléfono; el original se queda en la galería.', 'Escanear documento — papel; encuentra los bordes y endereza el ángulo solo.', 'Documento de varias páginas — varias imágenes se convierten en un documento.', 'Documento — un PDF, Word, Excel u otro archivo del teléfono.'],
+  ih_album: ['Crea un álbum principal nuevo; el nombre debe ser único.', 'Subálbum — lo creas dentro de un álbum con el icono “Subálbum” (solo un nivel).', 'Mantén pulsado un álbum — fijar arriba, renombrar, imagen de portada, mover, eliminar.'],
+  ih_podalbum: ['Crea un subálbum en este álbum; el nombre debe ser único.', 'Un subálbum no tiene subálbumes propios (solo un nivel).', 'La tarjeta del álbum muestra, junto al número de elementos, cuántos subálbumes tiene.'],
+  ih_sortAlb: ['El orden de los álbumes en la pantalla de inicio; la elección se recuerda.', 'Mi orden — arrastra el asa ⠿ de la esquina del álbum al lugar que quieras.', 'Última modificación — el álbum en el que se añadió o cambió algo sube arriba.'],
+  ih_sortStavke: ['El orden de fotos y documentos; vale para todos los álbumes y se recuerda.', 'Más recientes primero y Más antiguos primero — por fecha de captura (cuándo se hizo la foto).', 'Añadidos recientemente — por el día en que el elemento se añadió a Life Archive.'],
+  ih_uAlbum: ['Elige un álbum y luego “Mover” o “Copiar”.', 'Copiar — en ese álbum se crea una copia (“– copia”) y el original se queda también aquí.', 'La flecha junto a un álbum abre sus subálbumes.', '+ Nuevo álbum — primero crea un álbum y luego pon el elemento en él.'],
+  ih_posalji: ['Compartir — envía a otra app (Viber, WhatsApp, Gmail…).', 'Guardar en el teléfono — una copia queda en el teléfono, fuera de Life Archive.', 'Varias imágenes puedes enviarlas o guardarlas como un PDF.'],
+  ih_vise: ['Renombrar — el nombre debe ser único en Life Archive.', 'Recordatorio — una fecha hasta la que hay que hacer algo; todos los recordatorios están en la campana.', 'Taller de IA — la IA trabaja con este documento; el original no cambia.'],
+  ih_precica: ['Acceso directo — un icono propio de este elemento en la pantalla de inicio del teléfono; un toque lo abre.', 'En el widget — el elemento aparece en el widget de Life Archive (máximo 4). Otro toque lo quita.'],
+  ih_podsetnik: ['Escribe la fecha hasta la que hay que hacer algo (matrícula, seguro, un pago).', 'Debajo de la fecha escribe qué hay que hacer — aparece en la notificación.', 'Avisos — hasta tres: casilla y número de días antes de la fecha (0 = el mismo día), y la hora.', 'Todos los recordatorios están en la campana de la pantalla de inicio.'],
+  ih_albumMeni: ['Fijar arriba — el álbum se queda arriba en la lista.', 'Mover a un álbum — el álbum pasa a ser subálbum de otro (no es posible si tiene subálbumes).', 'Eliminar álbum — el álbum y todo su contenido van a la papelera, desde donde lo restauras entero.'],
+  ih_zvonce: ['Todos los recordatorios: vencidos, próximos y más adelante.', 'Nuevo recordatorio — elige un documento y luego una fecha.', 'También añades un recordatorio en la vista de un documento: Más → Recordatorio.'],
+  ih_pretraga: ['Encuentra parte de una palabra en cualquier lugar y orden, con o sin acentos; el alfabeto latino y el cirílico cuentan igual.', 'Detallada — busca también las palabras dentro de PDF, Word y Excel, y en la app de Android el texto de las imágenes.', '✨ Preguntar — haces una pregunta y la IA responde a partir de tus documentos.'],
+  ih_oznaci: ['Elige una herramienta abajo (Flecha, Círculo o Marcador) y toca un punto de la imagen.', 'Tocar una marca la selecciona — arrástrala para moverla y el circulito para girarla o cambiar su tamaño.', 'Dos dedos amplían; un doble toque amplía o muestra la imagen entera.', 'Guardar — un elemento nuevo “… – edición N” en el mismo álbum; el original no cambia y las marcas se pueden cambiar después.'],
+  ih_okreni: ['Izquierda y Derecha — giran la imagen.', 'Arrastra una esquina del marco o mueve el marco entero con el dedo para recortar.', 'Enderezar papel inclinado — pon las cuatro esquinas en los bordes del papel y Life Archive lo endereza en un rectángulo.', 'Guardar — cambia esta imagen y el original se conserva: “Original” siempre lo recupera.'],
+  ih_set_trash: ['Lo eliminado espera aquí el número de días fijado y luego se borra definitivamente.', 'Restaurar álbum — recupera el álbum entero con sus subálbumes y todos los elementos.', 'Tocar una miniatura selecciona el elemento; tocar el nombre abre sus datos.', 'Días — cuántos días guarda la papelera lo eliminado.'],
+  ih_set_dupf: ['Life Archive busca archivos iguales e imágenes iguales, también en otro tamaño o calidad.', 'Cada grupo propone qué eliminar; al menos un elemento siempre se queda.', 'Una pulsación larga amplía la imagen. Lo eliminado va a la papelera.']
+});
+Object.assign(I18N.fr, {
+  ihMore: 'Plus dans le guide ›',
+  ih_dodaj: ['Depuis l’écran d’accueil, tout va dans « Sans album » ; depuis un album, directement dans cet album.', 'Depuis la galerie — photos et vidéos du téléphone ; l’original reste dans la galerie.', 'Scanner un document — papier ; il trouve les bords et redresse l’angle tout seul.', 'Document de plusieurs pages — plusieurs images deviennent un seul document.', 'Document — un PDF, Word, Excel ou autre fichier du téléphone.'],
+  ih_album: ['Crée un nouvel album principal ; le nom doit être unique.', 'Sous-album — tu le crées dans un album avec l’icône « Sous-album » (un seul niveau).', 'Appui long sur un album — épingler en haut, renommer, image de couverture, déplacer, supprimer.'],
+  ih_podalbum: ['Crée un sous-album dans cet album ; le nom doit être unique.', 'Un sous-album n’a pas de sous-albums (un seul niveau).', 'La carte de l’album indique, à côté du nombre d’éléments, combien il a de sous-albums.'],
+  ih_sortAlb: ['L’ordre des albums sur l’écran d’accueil ; le choix est mémorisé.', 'Mon ordre — fais glisser la poignée ⠿ dans le coin de l’album à l’endroit voulu.', 'Dernière modification — l’album où quelque chose a été ajouté ou modifié remonte en haut.'],
+  ih_sortStavke: ['L’ordre des photos et des documents ; il vaut pour tous les albums et est mémorisé.', 'Les plus récents d’abord et Les plus anciens d’abord — selon la date de prise de vue.', 'Ajoutés récemment — selon le jour où l’élément a été ajouté à Life Archive.'],
+  ih_uAlbum: ['Choisis un album, puis « Déplacer » ou « Copier ».', 'Copier — une copie (« – copie ») est créée dans cet album, et l’original reste aussi ici.', 'La flèche à côté d’un album ouvre ses sous-albums.', '+ Nouvel album — crée d’abord un album, puis mets-y l’élément.'],
+  ih_posalji: ['Partager — envoie à une autre app (Viber, WhatsApp, Gmail…).', 'Enregistrer sur le téléphone — une copie reste sur le téléphone, hors de Life Archive.', 'Tu peux envoyer ou enregistrer plusieurs images en un seul PDF.'],
+  ih_vise: ['Renommer — le nom doit être unique dans Life Archive.', 'Rappel — une date avant laquelle il faut faire quelque chose ; tous les rappels sont sous la cloche.', 'Atelier IA — l’IA travaille avec ce document ; l’original ne change pas.'],
+  ih_precica: ['Raccourci — une icône propre à cet élément sur l’écran d’accueil du téléphone ; un appui l’ouvre.', 'Sur le widget — l’élément apparaît sur le widget Life Archive (4 au maximum). Un nouvel appui le retire.'],
+  ih_podsetnik: ['Saisis la date avant laquelle il faut faire quelque chose (immatriculation, assurance, paiement).', 'Sous la date, écris ce qu’il faut faire — cela apparaît dans la notification.', 'Alertes — jusqu’à trois : case à cocher et nombre de jours avant la date (0 = le jour même), plus l’heure.', 'Tous les rappels sont sous la cloche de l’écran d’accueil.'],
+  ih_albumMeni: ['Épingler en haut — l’album reste en haut de la liste.', 'Déplacer dans un album — l’album devient le sous-album d’un autre album (impossible pour un album qui a des sous-albums).', 'Supprimer l’album — l’album et tout son contenu vont dans la corbeille, d’où tu le restaures en entier.'],
+  ih_zvonce: ['Tous les rappels : dépassés, bientôt et plus tard.', 'Nouveau rappel — choisis un document, puis une date.', 'Tu ajoutes aussi un rappel dans l’affichage d’un document : Plus → Rappel.'],
+  ih_pretraga: ['Trouve une partie de mot n’importe où, dans n’importe quel ordre, avec ou sans accents ; latin et cyrillique comptent pareil.', 'Détaillée — cherche aussi les mots dans les PDF, Word et Excel, et dans l’app Android le texte des images.', '✨ Demander — tu poses une question et l’IA répond à partir de tes documents.'],
+  ih_oznaci: ['Choisis un outil en bas (Flèche, Cercle ou Surligneur), puis touche un endroit de l’image.', 'Toucher une annotation la sélectionne — fais-la glisser pour la déplacer, et le petit cercle pour la tourner ou changer sa taille.', 'Deux doigts zooment ; un double appui agrandit ou affiche l’image entière.', 'Enregistrer — un nouvel élément « … – modification N » dans le même album ; l’original reste identique et les annotations restent modifiables.'],
+  ih_okreni: ['Gauche et Droite — tournent l’image.', 'Fais glisser un coin du cadre ou déplace tout le cadre avec le doigt pour recadrer.', 'Redresser un papier de travers — place les quatre coins sur les bords du papier et Life Archive le redresse en rectangle.', 'Enregistrer — modifie cette image, et l’original est conservé : « Original » le remet toujours.'],
+  ih_set_trash: ['Les éléments supprimés attendent ici le nombre de jours choisi, puis sont supprimés définitivement.', 'Restaurer l’album — remet tout l’album avec ses sous-albums et tous ses éléments.', 'Toucher une miniature sélectionne l’élément ; toucher son nom ouvre ses informations.', 'Jours — combien de jours la corbeille garde les éléments supprimés.'],
+  ih_set_dupf: ['Life Archive cherche les fichiers identiques et les images identiques, même dans une autre taille ou qualité.', 'Chaque groupe propose quoi supprimer ; au moins un élément reste toujours.', 'Un appui long agrandit l’image. Les éléments supprimés vont dans la corbeille.']
+});
+Object.assign(I18N.it, {
+  ihMore: 'Altro nella guida ›',
+  ih_dodaj: ['Dalla schermata Home tutto va in “Senza album”; da un album, direttamente in quell’album.', 'Dalla galleria — foto e video dal telefono; l’originale resta nella galleria.', 'Scansiona documento — carta; trova i bordi e raddrizza l’angolo da solo.', 'Documento di più pagine — più immagini diventano un unico documento.', 'Documento — un PDF, Word, Excel o altro file dal telefono.'],
+  ih_album: ['Crea un nuovo album principale; il nome deve essere unico.', 'Sottoalbum — lo crei dentro un album con l’icona “Sottoalbum” (un solo livello).', 'Tieni premuto un album — fissa in alto, rinomina, immagine di copertina, sposta, elimina.'],
+  ih_podalbum: ['Crea un sottoalbum in questo album; il nome deve essere unico.', 'Un sottoalbum non ha sottoalbum propri (un solo livello).', 'La scheda dell’album mostra, accanto al numero di elementi, quanti sottoalbum ha.'],
+  ih_sortAlb: ['L’ordine degli album nella schermata Home; la scelta viene ricordata.', 'Il mio ordine — trascina la maniglia ⠿ nell’angolo dell’album nel punto che vuoi.', 'Ultima modifica — l’album in cui è stato aggiunto o cambiato qualcosa sale in cima.'],
+  ih_sortStavke: ['L’ordine di foto e documenti; vale per tutti gli album e viene ricordato.', 'Più recenti prima e Più vecchi prima — per data di scatto.', 'Aggiunti di recente — per il giorno in cui l’elemento è stato aggiunto a Life Archive.'],
+  ih_uAlbum: ['Scegli un album, poi “Sposta” o “Copia”.', 'Copia — in quell’album nasce una copia (“– copia”) e l’originale resta anche qui.', 'La freccia accanto a un album apre i suoi sottoalbum.', '+ Nuovo album — crea prima un album, poi mettici l’elemento.'],
+  ih_posalji: ['Condividi — invia a un’altra app (Viber, WhatsApp, Gmail…).', 'Salva sul telefono — una copia resta sul telefono, fuori da Life Archive.', 'Più immagini puoi inviarle o salvarle come un unico PDF.'],
+  ih_vise: ['Rinomina — il nome deve essere unico in Life Archive.', 'Promemoria — una data entro cui fare qualcosa; tutti i promemoria sono sotto la campanella.', 'Laboratorio IA — l’IA lavora con questo documento; l’originale non cambia.'],
+  ih_precica: ['Scorciatoia — un’icona propria di questo elemento nella schermata Home del telefono; un tocco lo apre.', 'Sul widget — l’elemento compare sul widget di Life Archive (massimo 4). Un altro tocco lo toglie.'],
+  ih_podsetnik: ['Inserisci la data entro cui fare qualcosa (immatricolazione, assicurazione, un pagamento).', 'Sotto la data scrivi cosa fare — compare nella notifica.', 'Avvisi — fino a tre: casella e numero di giorni prima della data (0 = il giorno stesso), più l’ora.', 'Tutti i promemoria sono sotto la campanella nella schermata Home.'],
+  ih_albumMeni: ['Fissa in alto — l’album resta in cima all’elenco.', 'Sposta in un album — l’album diventa sottoalbum di un altro album (non possibile per un album con sottoalbum).', 'Elimina album — l’album e tutto ciò che contiene vanno nel cestino, da cui lo ripristini intero.'],
+  ih_zvonce: ['Tutti i promemoria: scaduti, a breve e più avanti.', 'Nuovo promemoria — scegli un documento, poi una data.', 'Un promemoria lo aggiungi anche nella vista di un documento: Altro → Promemoria.'],
+  ih_pretraga: ['Trova parti di parola ovunque, in qualsiasi ordine, con o senza accenti; latino e cirillico contano uguale.', 'Approfondita — cerca anche le parole dentro PDF, Word ed Excel, e nell’app Android il testo nelle immagini.', '✨ Chiedi — fai una domanda e l’IA risponde dai tuoi documenti.'],
+  ih_oznaci: ['Scegli uno strumento in basso (Freccia, Cerchio o Evidenziatore), poi tocca un punto dell’immagine.', 'Toccare un segno lo seleziona — trascinalo per spostarlo e il cerchietto per ruotarlo o cambiarne la dimensione.', 'Due dita ingrandiscono; un doppio tocco ingrandisce o mostra l’immagine intera.', 'Salva — un nuovo elemento “… – modifica N” nello stesso album; l’originale resta uguale e i segni si possono cambiare dopo.'],
+  ih_okreni: ['Sinistra e Destra — ruotano l’immagine.', 'Trascina un angolo della cornice o sposta tutta la cornice con il dito per ritagliare.', 'Raddrizza foglio storto — metti i quattro angoli sui bordi del foglio e Life Archive lo raddrizza in un rettangolo.', 'Salva — cambia questa immagine e l’originale viene conservato: “Originale” lo riporta sempre.'],
+  ih_set_trash: ['Gli elementi eliminati aspettano qui il numero di giorni impostato, poi vengono eliminati definitivamente.', 'Ripristina album — riporta l’album intero con i sottoalbum e tutti gli elementi.', 'Toccare una miniatura seleziona l’elemento; toccare il nome apre i suoi dati.', 'Giorni — per quanti giorni il cestino conserva gli elementi eliminati.'],
+  ih_set_dupf: ['Life Archive cerca file uguali e immagini uguali, anche in un’altra dimensione o qualità.', 'Ogni gruppo propone cosa eliminare; almeno un elemento resta sempre.', 'Una pressione lunga ingrandisce l’immagine. Gli elementi eliminati vanno nel cestino.']
+});
+Object.assign(I18N.hr, {
+  ihMore: 'Više u uputama ›',
+  ih_dodaj: ['S početnog zaslona sve ide u „Bez albuma”, a iz albuma ravno u taj album.', 'Iz galerije — slike i videozapisi s telefona; izvornik ostaje u galeriji.', 'Skeniraj dokument — papir; sam pronađe rubove i ispravi kut.', 'Dokument od više stranica — više slika postaje jedan dokument.', 'Dokument — PDF, Word, Excel ili druga datoteka s telefona.'],
+  ih_album: ['Stvara novi glavni album; naziv mora biti jedinstven.', 'Podalbum — stvaraš ga u albumu, ikonom „Podalbum” (samo jedna razina).', 'Dugi pritisak na album — prikvači na vrh, preimenuj, naslovna slika, premjesti, izbriši.'],
+  ih_podalbum: ['Stvara podalbum u ovom albumu; naziv mora biti jedinstven.', 'Podalbum nema svoje podalbume (samo jedna razina).', 'Na kartici albuma uz broj stavki piše i koliko ima podalbuma.'],
+  ih_sortAlb: ['Redoslijed albuma na početnom zaslonu; izbor se pamti.', 'Moj redoslijed — povuci ručku ⠿ u kutu albuma na željeno mjesto.', 'Posljednja izmjena — album u koji je nešto dodano ili promijenjeno ide na vrh.'],
+  ih_sortStavke: ['Redoslijed slika i dokumenata; vrijedi za sve albume i pamti se.', 'Najnovije prvo i Najstarije prvo — po datumu nastanka (kad je slika snimljena).', 'Nedavno dodano — po danu kad je stavka dodana u Life Archive.'],
+  ih_uAlbum: ['Odaberi album, pa „Premjesti” ili „Kopiraj”.', 'Kopiraj — u tom albumu nastaje kopija („– kopija”), a izvornik ostaje i ovdje.', 'Strelica pokraj albuma otvara njegove podalbume.', '+ Novi album — najprije stvori album, pa u njega stavi stavku.'],
+  ih_posalji: ['Podijeli — šalje drugoj aplikaciji (Viber, WhatsApp, Gmail…).', 'Spremi na telefon — kopija ostaje na telefonu, izvan Life Archive.', 'Više slika možeš poslati ili spremiti kao jedan PDF.'],
+  ih_vise: ['Preimenuj — naziv mora biti jedinstven u Life Archive.', 'Podsjetnik — datum do kojeg treba nešto obaviti; svi podsjetnici su na zvonu.', 'AI radionica — AI radi s ovim dokumentom; izvornik se ne mijenja.'],
+  ih_precica: ['Prečac — posebna ikona ove stavke na početnom zaslonu telefona; jedan dodir je otvara.', 'Na widgetu — stavka se vidi na widgetu Life Archive (najviše 4). Ponovni dodir je uklanja.'],
+  ih_podsetnik: ['Upiši datum do kojeg treba nešto obaviti (registracija, osiguranje, plaćanje).', 'Ispod datuma napiši što treba obaviti — to se vidi u obavijesti.', 'Podsjećanja — do tri: kvačica i broj dana prije datuma (0 = na sam dan) te sat.', 'Svi podsjetnici su na zvonu na početnom zaslonu.'],
+  ih_albumMeni: ['Prikvači na vrh — album ostaje na vrhu popisa.', 'Premjesti u album — album postaje podalbum drugog albuma (album koji ima podalbume ne može).', 'Izbriši album — album i sve u njemu idu u koš, odakle ga vraćaš cijelog.'],
+  ih_zvonce: ['Svi podsjetnici: prošlo, uskoro i kasnije.', 'Novi podsjetnik — odabereš dokument, pa datum.', 'Podsjetnik dodaješ i u pregledu dokumenta: Više → Podsjetnik.'],
+  ih_pretraga: ['Traži dio riječi bilo gdje, bilo kojim redom, s kvačicama ili bez; latinica i ćirilica su isto.', 'Detaljno — traži i riječi unutar PDF, Word i Excel dokumenata, a u Android aplikaciji i tekst sa slika.', '✨ Pitaj — postaviš pitanje, a AI odgovara iz tvojih dokumenata.'],
+  ih_oznaci: ['Odaberi alat dolje (Strelica, Krug ili Marker), pa dodirni mjesto na slici.', 'Dodir na oznaku je odabere — povuci je da je pomakneš, a kružić da je okreneš ili promijeniš veličinu.', 'Dva prsta povećavaju sliku; dvostruki dodir povećava ili vraća cijelu.', 'Spremi — nova stavka „… – izmjena N” u istom albumu; izvornik ostaje isti, a oznake se kasnije mogu mijenjati.'],
+  ih_okreni: ['Lijevo i Desno — okreću sliku.', 'Povuci kut okvira ili pomakni cijeli okvir prstom da izrežeš.', 'Ispravi iskošen papir — četiri kuta stavi na rubove papira, a Life Archive ga ispravi u pravokutnik.', 'Spremi — mijenja ovu sliku, a izvornik se čuva: „Izvornik” ga uvijek vraća.'],
+  ih_set_trash: ['Izbrisano čeka ovdje zadani broj dana, pa se trajno briše.', 'Vrati album — vraća cijeli album s podalbumima i svim stavkama.', 'Dodir na sličicu odabire stavku, a dodir na naziv otvara podatke o njoj.', 'Dana — koliko dana koš čuva izbrisano.'],
+  ih_set_dupf: ['Life Archive traži iste datoteke i iste slike, i kad su u drugoj veličini ili kvaliteti.', 'U svakoj skupini je prijedlog što izbrisati; barem jedna stavka uvijek ostaje.', 'Dugi pritisak povećava sliku. Izbrisano ide u koš.']
+});
 function t(key, vars){
   const L = I18N[appLang()] || I18N.sr;
   let s = (key in L) ? L[key] : (key in I18N.en && !isSr()) ? I18N.en[key] : (I18N.sr[key] || key);   /* v327: fali prevod → engleski */
@@ -15301,6 +15469,7 @@ function openExpirySheet(o){
   od.textContent = t('expOpenDoc'); od.style.display = o.onOpen ? '' : 'none';
   expUpdateState();
   expSheet.classList.add('open');
+  ihSheet(expSheet, 'podsetnik');   /* v391 */
   pushBack(closeExpSheet);
 }
 const closeExpSheet = ()=>{ expSheet.classList.remove('open'); try{ expInput.blur(); expNote.blur(); }catch(e){} };
@@ -15486,6 +15655,7 @@ function renderExpScreen(){
   add.textContent = '+ ' + t('remNew');
   add.onclick = ()=>wsOpenPick((it)=>expEditFor(it), t('remPickTitle'));
   body.appendChild(add);
+  ihScreen(panel, 'zvonce', ['expScreenHint']);   /* v391 */
 }
 /* v201: prozor podsetnika jednog dokumenta sa ekrana „podsetnici“ (izmena ili nov) */
 function expEditFor(it){
@@ -16752,7 +16922,7 @@ function openSendSheet(chosen, keep){
     if(pdf) rows.push({icon:'📄', label:t('sendSavePdf'), hint: l.some(i=>i.type !== 'image') ? t('sendPdfImgOnly') : '', onClick:go(()=>exportPdf(l, 'save'))});
     rows.push({icon:'📥', label: pdf ? t('sendSaveEach') : t('sendSave'), onClick:go(()=>saveSelectedToDevice(l))});
   }
-  openActionSheet(t('sendTitle', {n:l.length}), rows);
+  openActionSheet(t('sendTitle', {n:l.length}), rows, {ih:'posalji'});
 }
 /* v104: Sortiraj — naš prozor za izbor (isti kao v103), dva reda, krug pokazuje uključen redosled */
 function openSortChoice(){
@@ -16771,6 +16941,7 @@ function openSortChoice(){
     list.appendChild(r);
   });
   bg.classList.add('open');
+  ihSheet(bg, 'sortStavke');   /* v391 */
   pushBack(()=>bg.classList.remove('open'));
 }
 
@@ -16830,6 +17001,7 @@ function openAlbumSortChoice(){
     list.appendChild(r);
   });
   bg.classList.add('open');
+  ihSheet(bg, 'sortAlb');   /* v391 */
   pushBack(()=>bg.classList.remove('open'));
 }
 /* v118: broj albuma gramatički tačno (1 album, 2–4 albuma, 5+ albuma) */
@@ -17621,6 +17793,8 @@ function _renderView(){
   document.body.classList.toggle('merge-mode', mergeMode);
   document.body.style.paddingBottom = 'calc(' + ((selectionMode || currentFolder) ? '118px' : '70px') + ' + var(--sab))';   /* v110: donji red sa kvadratima je visok do 102 px; v333: + dugmići telefona */
   searchbarWrap.style.display = (selectionMode || !searchOpen) ? 'none' : 'flex';
+  document.getElementById('srOpts').style.display = searchbarWrap.style.display;   /* v391 */
+  document.getElementById('srIbox').hidden = searchbarWrap.style.display === 'none';
   toolbarWrap.style.display = 'none';
   document.getElementById('settingsBtn').style.display = selectionMode ? 'none' : 'flex';
   _expRenderDay = todayYmd();
@@ -17900,6 +18074,7 @@ function openAlbumContext(catId){
   document.getElementById('acShare').style.display = drOn() ? 'flex' : 'none';   /* v280: samo Android sa povezanim Drive-om */
   document.getElementById('acShare').querySelector('span').textContent = t('shMenu');
   document.getElementById('albumContextSheet').classList.add('open');
+  ihSheet(document.getElementById('albumContextSheet'), 'albumMeni');   /* v391 */
   pushBack(closeAlbumContext);
 }
 const closeAlbumContext = ()=>{ albumContextTarget = null; document.getElementById('albumContextSheet').classList.remove('open'); };
@@ -20029,6 +20204,7 @@ function openMoveSheet(){
   sheetList.prepend(newRow);   /* v376 (Zoran 4.12.): „+ Novi album“ uvek prvi, kao u drugim aplikacijama */
 
   sheetBg.classList.add('open');
+  ihSheet(sheetBg, 'uAlbum');   /* v391 */
   pushBack(closeSheetBg);
 }
 const closeSheetBg = ()=>sheetBg.classList.remove('open');
@@ -20292,6 +20468,7 @@ function openNewFolderSheet(assignToItemId){
   renamingAlbum = null;
   newFolderParent = null;
   document.getElementById('newFolderTitle').textContent = t('nfAlbum');
+  ihSheet(newFolderSheet, 'album');   /* v391 */
   document.getElementById('newFolderCreate').textContent = t('nfAlbumBtn');
   newFolderInput.value = '';
   folderUpdateState();
@@ -20306,6 +20483,7 @@ function openNewSubalbumSheet(parentId){
   renamingAlbum = null;
   newFolderParent = parentId;
   document.getElementById('newFolderTitle').textContent = t('nfSub');
+  ihSheet(newFolderSheet, 'podalbum');   /* v391 */
   document.getElementById('newFolderCreate').textContent = t('nfSubBtn');
   newFolderInput.value = '';
   folderUpdateState();
@@ -20321,6 +20499,7 @@ function openRenameSheet(catId){
   renamingAlbum = catId;
   newFolderParent = null;
   document.getElementById('newFolderTitle').textContent = cat.parent ? t('acRenameSub') : t('acRename');
+  ihSheet(newFolderSheet, null);
   document.getElementById('newFolderCreate').textContent = t('mbSave');
   newFolderInput.value = cat.name;
   folderUpdateState();
@@ -20467,6 +20646,7 @@ const closeAddSheet = ()=>addSheet.classList.remove('open');
 function openAddSheet(){
   if(proBlok()) return;   /* v344: posle probe bez pretplate zaključano */
   addSheet.classList.add('open');
+  ihSheet(addSheet, 'dodaj');   /* v391 */
   pushBack(closeAddSheet);
   gpsDozvola();   /* v289 */
 }
@@ -20942,6 +21122,7 @@ const closeSearch = ()=>{
 };
 document.getElementById('searchBtn').onclick = ()=>{
   searchOpen = true;
+  ihTool('sr', 'pretraga', ()=>{});   /* v391: ⓘ pretrage, pri otvaranju zatvoren */
   render();
   pushBack(closeSearch);
   setTimeout(()=>searchEl.focus(), 50);
@@ -21599,7 +21780,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 390;
+const APP_VERSION = 391;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -22645,6 +22826,7 @@ function openSettingsSub(which){
   if(which === 'folders') fzWire();
   if(which === 'gps'){ gpsWire(); gpsStanje().then(gpsRefresh); }
   if(which === 'privacy') pvWire();
+  if(IH_MV[which]) ihScreen(settingsPanel, 'set_' + which, IH_MV[which]);   /* v391: ⓘ + stalni tekstovi prelaze u njega */
   settingsScreen.scrollTop = 0;
   if(!settingsSubOpen){
     settingsSubOpen = true;
@@ -23770,6 +23952,7 @@ function openActionSheet(title, rows, opt){
     list.appendChild(row);
   });
   actSheet.classList.add('open');
+  ihSheet(actSheet, (opt && opt.ih) || null);   /* v391: ⓘ samo kad pozivalac kaže koji */
   pushBack(closeActSheet);
 }
 document.getElementById('actBack').onclick = ()=>requestClose();
@@ -24408,6 +24591,7 @@ async function ceOpen(opt){
   document.getElementById('ceOrig').hidden = !opt.origGet;
   if(_note) hideNote();
   cropScr.classList.add('open');
+  ihTool('ce', 'okreni', ()=>requestAnimationFrame(ceDraw));   /* v391 */
   pushBack(ceClose);
   requestAnimationFrame(ceDraw);
 }
@@ -24449,7 +24633,7 @@ function ceModeUi(){
   const quad = _ce.mode === 'quad', b = document.getElementById('ceMode');
   b.textContent = quad ? t('ceModeRect') : t('ceModeQuad');
   b.classList.toggle('on', quad);
-  document.getElementById('ceHint').textContent = _ce.fromOrig ? t('ceHintOrig') : quad ? t('ceHint') : t('ceHintRect');
+  document.getElementById('ceHint').textContent = _ce.fromOrig ? t('ceHintOrig') : '';   /* v391: uputstvo je u ⓘ; ovde samo stanje */
 }
 function ceUndoUi(){ document.getElementById('ceUndo').disabled = !_ce || !_ce.undo.length; }
 function ceSnap(){
@@ -24779,6 +24963,7 @@ async function mkOpen(it, pi){
   document.getElementById('mkSaveL').textContent = t('ceSave');
   if(_note) hideNote();
   mkScr.classList.add('open');
+  ihTool('mk', 'oznaci', ()=>requestAnimationFrame(mkDraw));   /* v391 */
   pushBack(mkClose);
   mkUi();
   requestAnimationFrame(mkDraw);
@@ -24816,7 +25001,7 @@ function mkUi(){
   document.getElementById('mkRedo').disabled = !m.redo.length;
   document.getElementById('mkDel').classList.toggle('vh', m.sel < 0);
   document.getElementById('mkSave').classList.toggle('dim', !mkDirty(m));
-  document.getElementById('mkHint').textContent = t(m.sel < 0 ? 'mkHint0' : 'mkHint1');
+  document.getElementById('mkHint').textContent = m.sel < 0 ? '' : t('mkHint1');   /* v391: opšte uputstvo je u ⓘ; ovde samo savet za izabranu oznaku */
   const multi = m.n > 1;
   mkScr.classList.toggle('mk-multi', multi);
   document.getElementById('mkPgL').textContent = multi ? t('mkPage', {n:m.pi + 1, total:m.n}) : '';
@@ -25287,7 +25472,7 @@ function openMoreSheet(){
       else wsOpen(it);
     }});
   }
-  openActionSheet(t('moreTitle', {n:chosen.length}), rows);
+  openActionSheet(t('moreTitle', {n:chosen.length}), rows, {ih:'vise'});
 }
 document.getElementById('btnMoreLbl').textContent = t('selMore');
 document.getElementById('btnSendLbl').textContent = t('barSend');
@@ -26709,6 +26894,8 @@ function iboxSet(el, text, keep){
     el.addEventListener('click', ()=>{ if(el.classList.contains('shut')){ el.classList.remove('shut'); lbl(); } });
   }
   el._ib.tx.textContent = text;
+  { const ik = el._ihKey || (IH_EL && IH_EL[el.id]) || (el.classList.contains('sys-info') ? 'sys' : el.classList.contains('rzv-info') ? 'rzv' : '');   /* v391 */
+    if(ik && text) el._ib.tx.insertAdjacentHTML('beforeend', ihMoreHtml(ik)); }
   /* verzija 94 (Zoranova odluka): pri ulasku na ekran objašnjenje je zatvoreno; ⓘ ga otvara */
   if(!keep) el.classList.add('shut');
   el._ib.lbl();
@@ -26720,6 +26907,120 @@ function iboxAttach(el, btn){
   if(!btn.innerHTML) btn.innerHTML = IBOX_I_SVG.replace('width="18" height="18"', 'width="22" height="22"');
   btn.onclick = (e)=>{ e.stopPropagation(); if(!el._ib) return; el.classList.toggle('shut'); el._ib.lbl(); };
   if(el._ib) el._ib.lbl();
+}
+var IH_EL = {mergeInfo:'merge', pgHint:'pg', pvHint:'pv', wsInfo:'ws', wsFldLead:'ws', wsAddLead:'ws', wsTplInfo:'ws', wfLead:'ws', weLead:'ws'};   /* v391: postojeći ⓘ → poglavlje */
+/* =====================================================================
+   ⓘ SVUDA (v391, Zoran 7.12.): svaki prozor i ekran koji otvara ikonica ima ⓘ desno u naslovu, pri ulasku zatvoren.
+   Na dnu objašnjenja „Više u uputstvu ›“ otvara TO poglavlje uputstva na posebnom ekranu (Nazad vraća tačno ovde).
+   Tekst prozora: tl('ih_<ključ>') = niz redova; red „Naziv — opis“ se piše sa podebljanim nazivom.
+   Ekrani sa naslovom: stalni tekstovi-objašnjenja (.settings-hint sa tim tekstom) prelaze u ⓘ; stanje ostaje vidljivo.
+   Poglavlje se traži po srpskom naslovu (redosled poglavlja je isti u svim jezicima).
+   ===================================================================== */
+var IH_CH = {
+  dodaj:'Dodavanje', album:'Albumi i podalbumi', podalbum:'Albumi i podalbumi', sortAlb:'Albumi i podalbumi', sortStavke:'Albumi i podalbumi',
+  uAlbum:'Donji red u albumu', posalji:'Donji red u albumu', vise:'Donji red u albumu', precica:'Prečica na početnom ekranu',
+  podsetnik:'Podsetnik', albumMeni:'Albumi i podalbumi', zvonce:'Podsetnik', pretraga:'Pretraga', oznaci:'Označavanje (strelica, krug, marker)',
+  okreni:'Pregled i listanje', set_lang:'Jezik', set_theme:'Teme', set_foto:'Kvalitet fotografija', set_backup:'Rezervna kopija',
+  set_expiry:'Podsetnik', set_drive:'Google Drive', set_lock:'Zaključavanje', set_ai:'AI radionica (proba)', set_folders:'Praćene fascikle',
+  set_trash:'Korpa', set_dupf:'Pronađi duplikate',
+  /* postojeći ⓘ (dobijaju samo „Više u uputstvu ›“) */
+  ws:'AI radionica (proba)', pg:'Dokument od više stranica', pv:'Dokument od više stranica', merge:'Spajanje i izdvajanje',
+  sys:'Albumi i podalbumi', rzv:'Razvrstavanje „Bez albuma“'
+};
+/* stalni tekstovi ekrana Podešavanja koji prelaze u ⓘ (ključevi teksta; [ključ, promenljive]) */
+var IH_MV = {
+  lang:['langHint'], theme:['themeHint'], foto:['fqHint'],
+  backup:['bkHint1', 'bkHintZip', ['bkDirHint', ()=>({n:BACKUP_KEEP})], ['bkDirHintApp', ()=>({n:BACKUP_KEEP})], 'bkEveryHint'],
+  expiry:['expSetHint1', 'expSetHint2'], drive:['drSync1', 'drSync2', 'drOffHint', 'drHintSafe'], lock:['lkHint', 'lkHintForgot'],
+  ai:['aiSetKeyHint', 'aiSetModelHint', 'aiSetFreeHint'], folders:['fzHint', 'fzHint2', 'fzHintMine'], trash:[], dupf:[]
+};
+function ihChIdx(key){ const ch = IH_CH && IH_CH[key]; return ch ? (I18N.sr.guide || []).findIndex(s=>s[0] === ch) : -1; }
+function ihMoreHtml(key){
+  const i = ihChIdx(key);
+  return i < 0 ? '' : '<button type="button" class="ih-more" data-ch="' + i + '">' + escapeHtml(t('ihMore')) + '</button>';
+}
+/* red: tekst („Naziv — opis“ → podebljan naziv) ili {p:tekst} (premešten tekst, bez podebljavanja) */
+function ihLinesHtml(lines){
+  return (lines || []).map(l=>{
+    if(l && typeof l === 'object') return '<p class="ih-p">' + escapeHtml(l.p) + '</p>';
+    const s = String(l), k = s.indexOf(' — ');
+    return '<p class="ih-p">' + (k > 0 ? '<b>' + escapeHtml(s.slice(0, k)) + '</b>' + escapeHtml(s.slice(k)) : escapeHtml(s)) + '</p>';
+  }).join('');
+}
+function ihFill(box, lines, key){ if(box && box._ib) box._ib.tx.innerHTML = ihLinesHtml(lines) + ihMoreHtml(key); }
+/* „Više u uputstvu ›“: poglavlje na svom ekranu, iznad svega; korak nazad ga zatvara */
+document.addEventListener('click', (e)=>{
+  const b = e.target && e.target.closest ? e.target.closest('.ih-more') : null;
+  if(!b) return;
+  e.stopPropagation(); e.preventDefault();
+  ihOpenCh(+b.dataset.ch);
+}, true);
+function ihOpenCh(i){
+  const s = (tl('guide') || [])[i];
+  if(!s) return;
+  let scr = document.getElementById('ihChScr');
+  if(!scr){ scr = document.createElement('div'); scr.id = 'ihChScr'; scr.className = 'set-screen'; document.body.appendChild(scr); }
+  scr.innerHTML = settingsHeader(s[0]) + '<div class="set-body ih-ch-body">' + s.slice(1).map(p=>'<p>' + escapeHtml(p) + '</p>').join('') + '</div>';
+  scr.classList.add('open');
+  scr.scrollTop = 0;
+  pushBack(()=>scr.classList.remove('open'));
+}
+/* ⓘ na alatu preko celog ekrana (Okreni i iseci, Označi): iznad alata desno; otvaranje smanji sliku, pa se crta ponovo */
+function ihTool(pre, key, redraw){
+  const box = document.getElementById(pre + 'Ibox'), btn = document.getElementById(pre + 'Ib');
+  iboxSet(box, '');
+  ihFill(box, tl('ih_' + key), key);
+  iboxAttach(box, btn);
+  if(!btn._ihRd){ btn._ihRd = true; btn.addEventListener('click', ()=>redraw()); box.querySelector('.ibox-tg').addEventListener('click', ()=>redraw()); }
+}
+/* ⓘ u prozoru koji iskače odozdo (.sheet-bg): key = null skriva ⓘ (isti prozor se koristi i za druge spiskove) */
+function ihSheet(bg, key){
+  const head = bg ? bg.querySelector('.sheet-head') : null;
+  if(!head) return;
+  let btn = head.querySelector('.ih-btn'), box = bg.querySelector('.ibox.ih-box');
+  if(!key){ if(btn) btn.hidden = true; if(box) box.hidden = true; return; }
+  if(!btn){ btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ib-btn ih-btn'; head.appendChild(btn); }
+  if(!box){ box = document.createElement('div'); box.className = 'ibox ih-box'; head.after(box); }
+  btn.hidden = false; box.hidden = false;
+  iboxSet(box, '');
+  ihFill(box, tl('ih_' + key), key);
+  iboxAttach(box, btn);
+}
+/* zatvoren prozor gubi svoj ⓘ, pa ga sledeći spisak u istom prozoru ne nasledi */
+document.querySelectorAll('.sheet-bg').forEach(bg=>new MutationObserver(()=>{ if(!bg.classList.contains('open')) ihSheet(bg, null); })
+  .observe(bg, {attributes:true, attributeFilter:['class']}));
+/* ⓘ na ekranu sa naslovom (.set-header). mv = ključevi stalnih tekstova koji prelaze u ⓘ; panel se može ponovo iscrtati
+   (npr. stanje Drive-a), pa se premeštanje ponavlja posle svake promene u panelu. Otvorenost ⓘ se pamti po ključu. */
+function ihScreen(panel, key, mv){
+  if(panel._ihMo){ panel._ihMo.disconnect(); panel._ihMo = null; }
+  const head = panel.querySelector('.set-header');
+  if(!head) return;
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ib-btn ih-btn';
+  head.appendChild(btn);
+  const box = document.createElement('div'); box.className = 'ibox ih-box ih-scr';
+  const body = panel.querySelector('.set-body');
+  if(body) body.insertBefore(box, body.firstChild); else head.after(box);
+  const keep = panel._ihKey === key && panel._ihOpen;
+  panel._ihKey = key;
+  iboxSet(box, '', keep);
+  iboxAttach(box, btn);
+  btn.addEventListener('click', ()=>{ panel._ihOpen = !box.classList.contains('shut'); });
+  const base = (tl('ih_' + key) || []).slice();
+  const txts = (mv || []).map(k=>Array.isArray(k) ? t(k[0], k[1]()) : t(k));
+  let last = null;
+  const sync = ()=>{
+    if(!box.isConnected){ if(panel._ihMo){ panel._ihMo.disconnect(); panel._ihMo = null; } return; }
+    const seen = [];
+    panel.querySelectorAll('.settings-hint, .exp-scr-hint').forEach(e=>{
+      const s = e.textContent.trim();
+      if(txts.includes(s)){ e.style.display = 'none'; if(!seen.includes(s)) seen.push(s); }
+    });
+    const lines = base.concat(seen.map(p=>({p})));
+    const sig = JSON.stringify(lines);
+    if(sig !== last){ last = sig; ihFill(box, lines, key); }
+  };
+  sync();
+  if(txts.length){ panel._ihMo = new MutationObserver(sync); panel._ihMo.observe(panel, {childList:true, subtree:true}); }
 }
 const wsFldSheet = document.getElementById('wsFldSheet');
 let _wsFld = null;   /* {draft:[{name, orig, example, kind, on, on0}], discard} */
@@ -33646,7 +33947,7 @@ async function vzShortcutSheet(item){
   const rows = [{icon:'📲', label:t('vzRowSc'), hint:t('vzRowScHint'), onClick:()=>scPin(item)}];
   if(ws.length > 1) ws.forEach(w=>rows.push({icon:'📌', label:t('vzRowOnW').replace('{n}', vzName(w)), hint:t(vzHas(item, w) ? 'vzHintOn' : 'vzHintOff'), onClick:()=>vzToggle(item, w)}));
   else rows.push({icon:'📌', label:t('vzRowOn'), hint:t(vzHas(item, ws[0]) ? 'vzHintOn' : 'vzHintOff'), onClick:()=>vzToggle(item, ws[0])});
-  openActionSheet(t('vzSheetTitle'), rows);
+  openActionSheet(t('vzSheetTitle'), rows, {ih:'precica'});
 }
 async function vzToggle(it, w){
   w = w || vzW();
