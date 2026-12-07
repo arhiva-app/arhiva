@@ -2447,6 +2447,7 @@ body:has(#aiWs.open) .toast{ bottom:calc(190px + var(--sab)); }
 .ih-p b{ color:var(--title-color); font-weight:700; }
 .ih-more{ display:block; margin:10px 0 2px; padding:4px 0; border:none; background:none; color:var(--brass); font:600 14px/1.4 var(--font-ui); text-decoration:underline; text-underline-offset:3px; cursor:pointer; text-align:left; }
 #ihChScr{ z-index:400; }
+#ihChScr .set-title{ white-space:normal; line-height:1.25; }
 .ih-ch-body p{ margin:0 0 12px; font-size:15px; line-height:1.55; color:var(--ink); }
 .ib-btn[hidden]{ display:none; }
 .sheet-head .ib-hsp{ flex:1; }
@@ -25001,7 +25002,7 @@ function mkUi(){
   document.getElementById('mkRedo').disabled = !m.redo.length;
   document.getElementById('mkDel').classList.toggle('vh', m.sel < 0);
   document.getElementById('mkSave').classList.toggle('dim', !mkDirty(m));
-  document.getElementById('mkHint').textContent = m.sel < 0 ? '' : t('mkHint1');   /* v391: opšte uputstvo je u ⓘ; ovde samo savet za izabranu oznaku */
+  document.getElementById('mkHint').textContent = '';   /* v391: uputstvo (i za izabranu oznaku) je u ⓘ; red bi pomerao sliku pri svakom izboru */
   const multi = m.n > 1;
   mkScr.classList.toggle('mk-multi', multi);
   document.getElementById('mkPgL').textContent = multi ? t('mkPage', {n:m.pi + 1, total:m.n}) : '';
