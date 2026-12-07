@@ -2447,6 +2447,7 @@ body:has(#aiWs.open) .toast{ bottom:calc(190px + var(--sab)); }
 .ih-p b{ color:var(--title-color); font-weight:700; }
 .ih-more{ display:block; margin:10px 0 2px; padding:4px 0; border:none; background:none; color:var(--brass); font:600 14px/1.4 var(--font-ui); text-decoration:underline; text-underline-offset:3px; cursor:pointer; text-align:left; }
 #ihChScr{ z-index:400; }
+.ibox.zs-ibox{ margin:10px 16px 0; flex:none; }
 #ihChScr .set-title{ white-space:normal; line-height:1.25; }
 .ih-ch-body p{ margin:0 0 12px; font-size:15px; line-height:1.55; color:var(--ink); }
 .ib-btn[hidden]{ display:none; }
@@ -15324,6 +15325,14 @@ Object.assign(I18N.hr, {
   ih_set_trash: ['Izbrisano čeka ovdje zadani broj dana, pa se trajno briše.', 'Vrati album — vraća cijeli album s podalbumima i svim stavkama.', 'Dodir na sličicu odabire stavku, a dodir na naziv otvara podatke o njoj.', 'Dana — koliko dana koš čuva izbrisano.'],
   ih_set_dupf: ['Life Archive traži iste datoteke i iste slike, i kad su u drugoj veličini ili kvaliteti.', 'U svakoj skupini je prijedlog što izbrisati; barem jedna stavka uvijek ostaje.', 'Dugi pritisak povećava sliku. Izbrisano ide u koš.']
 });
+/* v392: ⓘ Zbirnog spiska */
+Object.assign(I18N.sr, { ih_zsSetup: ['AI čita izabrane dokumente i pravi jednu tabelu; dokumenti se ne menjaju.', 'Troškovi — datum, prodavac i iznos; dole je zbir.', 'Rokovi — naziv i datum kad ističe.', 'Svoje… — sam upišeš kolone, odvojene zarezom.'], ih_zsRes: ['Crveno — tu vrednost AI nije pronašao.', 'Dodir na vrednost — prozor sa slikom tog dokumenta: uporedi i ispravi.', 'Znak olovke — upisano ili ispravljeno rukom.', 'PDF ili Sačuvaj kao Excel — spisak se čuva kao nov dokument.'] });
+Object.assign(I18N.en, { ih_zsSetup: ['AI reads the chosen documents and makes one table; the documents do not change.', 'Expenses — date, seller and amount; the total is at the bottom.', 'Deadlines — name and expiry date.', 'Own… — type your own columns, separated by commas.'], ih_zsRes: ['Red — AI did not find that value.', 'Tap a value — a window with that document’s picture: compare and correct.', 'Pencil mark — entered or corrected by hand.', 'PDF or Save as Excel — the list is saved as a new document.'] });
+Object.assign(I18N.de, { ih_zsSetup: ['Die KI liest die gewählten Dokumente und erstellt eine Tabelle; die Dokumente ändern sich nicht.', 'Ausgaben — Datum, Verkäufer und Betrag; unten steht die Summe.', 'Fristen — Name und Ablaufdatum.', 'Eigene… — eigene Spalten eingeben, durch Kommas getrennt.'], ih_zsRes: ['Rot — diesen Wert hat die KI nicht gefunden.', 'Tippen auf einen Wert — ein Fenster mit dem Bild dieses Dokuments: vergleichen und korrigieren.', 'Stiftsymbol — von Hand eingegeben oder korrigiert.', 'PDF oder Als Excel speichern — die Liste wird als neues Dokument gespeichert.'] });
+Object.assign(I18N.es, { ih_zsSetup: ['La IA lee los documentos elegidos y crea una tabla; los documentos no cambian.', 'Gastos — fecha, vendedor e importe; abajo está el total.', 'Plazos — nombre y fecha de vencimiento.', 'Propias… — escribe tus columnas, separadas por comas.'], ih_zsRes: ['En rojo — la IA no encontró ese valor.', 'Toca un valor — una ventana con la imagen de ese documento: compara y corrige.', 'Marca de lápiz — escrito o corregido a mano.', 'PDF o Guardar como Excel — la lista se guarda como un documento nuevo.'] });
+Object.assign(I18N.fr, { ih_zsSetup: ['L’IA lit les documents choisis et crée un tableau ; les documents ne changent pas.', 'Dépenses — date, vendeur et montant ; le total est en bas.', 'Échéances — nom et date d’expiration.', 'Personnalisé… — saisis tes colonnes, séparées par des virgules.'], ih_zsRes: ['En rouge — l’IA n’a pas trouvé cette valeur.', 'Toucher une valeur — une fenêtre avec l’image de ce document : compare et corrige.', 'Signe crayon — saisi ou corrigé à la main.', 'PDF ou Enregistrer en Excel — la liste est enregistrée comme nouveau document.'] });
+Object.assign(I18N.it, { ih_zsSetup: ['L’IA legge i documenti scelti e crea una tabella; i documenti non cambiano.', 'Spese — data, venditore e importo; in fondo c’è il totale.', 'Scadenze — nome e data di scadenza.', 'Personalizzato… — scrivi le tue colonne, separate da virgole.'], ih_zsRes: ['In rosso — l’IA non ha trovato quel valore.', 'Tocca un valore — una finestra con l’immagine di quel documento: confronta e correggi.', 'Segno della matita — inserito o corretto a mano.', 'PDF o Salva come Excel — l’elenco viene salvato come nuovo documento.'] });
+Object.assign(I18N.hr, { ih_zsSetup: ['AI čita odabrane dokumente i stvara jednu tablicu; dokumenti se ne mijenjaju.', 'Troškovi — datum, prodavatelj i iznos; dolje je zbroj.', 'Rokovi — naziv i datum isteka.', 'Svoje… — sam upišeš stupce, odvojene zarezom.'], ih_zsRes: ['Crveno — tu vrijednost AI nije pronašao.', 'Dodir na vrijednost — prozor sa slikom tog dokumenta: usporedi i ispravi.', 'Znak olovke — upisano ili ispravljeno ručno.', 'PDF ili Spremi kao Excel — popis se sprema kao novi dokument.'] });
 function t(key, vars){
   const L = I18N[appLang()] || I18N.sr;
   let s = (key in L) ? L[key] : (key in I18N.en && !isSr()) ? I18N.en[key] : (I18N.sr[key] || key);   /* v327: fali prevod → engleski */
@@ -21781,7 +21790,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 391;
+const APP_VERSION = 392;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -26923,7 +26932,7 @@ var IH_CH = {
   podsetnik:'Podsetnik', albumMeni:'Albumi i podalbumi', zvonce:'Podsetnik', pretraga:'Pretraga', oznaci:'Označavanje (strelica, krug, marker)',
   okreni:'Pregled i listanje', set_lang:'Jezik', set_theme:'Teme', set_foto:'Kvalitet fotografija', set_backup:'Rezervna kopija',
   set_expiry:'Podsetnik', set_drive:'Google Drive', set_lock:'Zaključavanje', set_ai:'AI radionica (proba)', set_folders:'Praćene fascikle',
-  set_trash:'Korpa', set_dupf:'Pronađi duplikate',
+  set_trash:'Korpa', set_dupf:'Pronađi duplikate', zsSetup:'Zbirni spisak', zsRes:'Zbirni spisak',
   /* postojeći ⓘ (dobijaju samo „Više u uputstvu ›“) */
   ws:'AI radionica (proba)', pg:'Dokument od više stranica', pv:'Dokument od više stranica', merge:'Spajanje i izdvajanje',
   sys:'Albumi i podalbumi', rzv:'Razvrstavanje „Bez albuma“'
@@ -29168,6 +29177,7 @@ function zsOpen(chosen){
   const docs = chosen.filter(it=>it && !it.deletedAt).map(it=>it.id);
   if(docs.length < 2) return;
   if(docs.length > ZS_MAX){ toast(t('zsTooMany', {max:ZS_MAX})); return; }
+  { const b = document.getElementById('zsIbox'); if(b) b._ihFor = null; }   /* v392: svako otvaranje počinje sa zatvorenim ⓘ */
   _zs = {docs, kind:zsKindNow(), own:aiLsGet(ZS_LS_OWN) || '', rows:null, cols:null, busy:null, err:null, saved:false, discard:false, resBack:false, saving:false};
   document.getElementById('zsTitle').textContent = t('zsTitle');
   zsScr.classList.add('open');
@@ -29204,10 +29214,24 @@ function zsBusyBack(){
 }
 function zsRender(){
   if(!_zs) return;
+  zsIh(_zs.busy || _zs.err ? null : _zs.rows ? 'zsRes' : 'zsSetup');   /* v392: ⓘ po koraku */
   if(_zs.busy) return zsRenderBusy();
   if(_zs.err) return zsRenderErr();
   if(_zs.rows) return zsRenderRes();
   zsRenderSetup();
+}
+/* v392 (Zoran 8.12.): ⓘ na ekranu Zbirnog spiska — desno u naslovu; tekst zavisi od koraka (izbor vrste ili tabela) */
+function zsIh(key){
+  const hd = zsScr.querySelector('.set-header');
+  let btn = document.getElementById('zsIb'), box = document.getElementById('zsIbox');
+  if(!btn){ btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ib-btn ih-btn'; btn.id = 'zsIb'; hd.appendChild(btn); }
+  if(!box){ box = document.createElement('div'); box.className = 'ibox ih-box zs-ibox'; box.id = 'zsIbox'; document.getElementById('zsBody').before(box); }
+  btn.hidden = box.hidden = !key;
+  if(!key || box._ihFor === key) return;
+  box._ihFor = key;
+  iboxSet(box, '');
+  ihFill(box, tl('ih_' + key), key);
+  iboxAttach(box, btn);
 }
 function zsRenderSetup(){
   const z = _zs;
@@ -29420,7 +29444,6 @@ function zsRenderRes(){
     });
   }
   h += '</table></div>';
-  h += '<div class="zs-note">' + escapeHtml(t('zsNoteTap')) + '</div>';
   h += '<div class="zs-note">' + escapeHtml(t('zsSaveNote', {name:zsName(), album:zsAlbumName(zsAlbumId())})) + '</div>';
   zsIn.innerHTML = h;
   zsIn.querySelectorAll('tr.zs-row').forEach(tr=>tr.onclick = (e)=>{
