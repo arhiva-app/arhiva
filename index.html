@@ -2638,6 +2638,11 @@ html.sc-peek #mvAlbum, html.sc-peek #mvShortcut, html.sc-peek #mvMore, html.sc-p
 /* v309: PDF pogoci = providan sloj preko stranice (pomera se i uvećava zajedno sa njom); stranica se ne crta ponovo */
 .df-ov{ position:absolute; inset:0; pointer-events:none; transform-origin:0 0; z-index:1; mix-blend-mode:multiply; }   /* boja ispod slova: tekst ostaje crn */
 .df-ov[hidden]{ display:none; }
+.zm-ov{ position:absolute; inset:0; pointer-events:none; transform-origin:0 0; z-index:1; overflow:visible; }   /* B1-1 */
+.zm-ov[hidden]{ display:none; }
+.zm-ov.zm-anim{ transition:transform .22s ease; }
+.zm-ov img{ position:absolute; display:block; max-width:none; max-height:none; }
+.modal-bg.is-file .zm-ov{ display:none; }
 .df-ov.zm-anim{ transition:transform .22s ease; }
 .df-ov i{ position:absolute; background:#FFE27A; border-radius:2px; }
 .df-ov i.cur{ background:#FFA53D; }
@@ -3330,7 +3335,7 @@ window.pdfLibP.catch(function(e){ window.__pdfLibErr = true; console.error('pdf.
   <div class="df-bar searchbar" id="dfBar" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg><input id="dfIn" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><span class="df-cnt" id="dfCnt"></span><button type="button" class="df-btn" id="dfPrev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg></button><button type="button" class="df-btn" id="dfNext"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button><button type="button" class="df-btn" id="dfX"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button></div>
   <div class="modal-inner">
     <div class="modal-frame modal-peek" id="modalPeek" hidden aria-hidden="true"><img alt=""></div>
-    <div class="modal-frame" id="modalFrame"><img id="modalImg" src=""><div class="df-ov" id="dfOv" hidden aria-hidden="true"></div><video id="modalVideo" controls playsinline preload="metadata" hidden></video><div class="modal-load" id="modalLoad" hidden></div><div class="modal-doc" id="modalDoc" hidden><div class="dr-tabs" id="drTabs" hidden></div><div class="dr-body" id="drBody"></div></div><div class="modal-file" id="modalFile" hidden><div class="mf-ico" id="mfIco"></div><div class="mf-kind" id="mfKind"></div><div class="mf-meta" id="mfMeta"></div><div class="mf-note" id="mfNote"></div><button class="mf-open" id="mfOpen" type="button"></button></div></div>
+    <div class="modal-frame" id="modalFrame"><img id="modalImg" src=""><div class="zm-ov" id="zmOv" hidden aria-hidden="true"><img alt=""></div><div class="df-ov" id="dfOv" hidden aria-hidden="true"></div><video id="modalVideo" controls playsinline preload="metadata" hidden></video><div class="modal-load" id="modalLoad" hidden></div><div class="modal-doc" id="modalDoc" hidden><div class="dr-tabs" id="drTabs" hidden></div><div class="dr-body" id="drBody"></div></div><div class="modal-file" id="modalFile" hidden><div class="mf-ico" id="mfIco"></div><div class="mf-kind" id="mfKind"></div><div class="mf-meta" id="mfMeta"></div><div class="mf-note" id="mfNote"></div><button class="mf-open" id="mfOpen" type="button"></button></div></div>
     <div class="modal-info">
       <div class="modal-count-row"><div class="modal-position" id="modalPosition"></div><span class="modal-date" id="modalDate"></span><span class="modal-page-no" id="modalPageNo"></span></div>
       <div class="modal-cap-row"><button class="modal-ren modal-find" id="modalFind" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg></button><button class="modal-ren modal-crop" id="modalCrop" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"></path><path d="M18 22V8a2 2 0 0 0-2-2H2"></path></svg></button><button class="modal-ren modal-mark" id="modalMark" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L15 9"></path><path d="M15 9H9.5M15 9v5.5"></path><ellipse cx="17" cy="6.5" rx="4" ry="3"></ellipse></svg></button><div class="modal-caption" id="modalCaption"></div><button class="modal-ren" id="modalRename" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"></path></svg></button></div>
@@ -16143,7 +16148,8 @@ function viewUrlFor(item, pageIndex){
   const key = item.pages[pageIndex || 0].file;
   let pr = _viewUrls.get(key);
   if(pr){ _viewUrls.delete(key); _viewUrls.set(key, pr); return pr; }
-  pr = getFileBlob(item, pageIndex || 0).then(b=>processImage(b, 'view')).then(r=>URL.createObjectURL(r.blob));
+  pr = getFileBlob(item, pageIndex || 0).then(b=>natUmanji(b, key).catch(e=>{ console.warn('Android umanjenje nije uspelo, v338 put', e); return processImage(b, 'view'); }))
+    .then(r=>URL.createObjectURL(r.blob));
   pr.catch(()=>{ if(_viewUrls.get(key) === pr) _viewUrls.delete(key); });
   _viewUrls.set(key, pr);
   while(_viewUrls.size > VIEW_KEEP){
@@ -16152,6 +16158,14 @@ function viewUrlFor(item, pageIndex){
     old.then(u=>setTimeout(()=>{ if(modalImg.getAttribute('src') !== u && modalPeekImg.getAttribute('src') !== u) try{ URL.revokeObjectURL(u); }catch(e){} }, 1000)).catch(()=>{});
   }
   return pr.catch(()=>fullUrlFor(item, pageIndex));   /* obrada ne uspe → pun fajl, kao ranije */
+}
+/* B1-1 (v387, Zoran 25.11./7.12. „kao galerija“): u APK-u Android čita veliku fotografiju odmah umanjenu (inSampleSize,
+   cap/arhiva-native.js → ARHIVA_SLIKE) — bez raspakivanja celog originala. U Chrome-u i sa starim APK-om: v338 (worker).
+   _natDim: fajl → {ow, oh} originala (okrenut), za deo pri uvećanju (zmTile). */
+const _natDim = new Map();
+function natUmanji(blob, key){
+  if(!window.ARHIVA_SLIKE) return Promise.reject(new Error('nema ARHIVA_SLIKE'));
+  return window.ARHIVA_SLIKE.umanji(blob, key, IMG_MAX_DIM).then(r=>{ _natDim.set(key, {ow:r.ow, oh:r.oh}); return r; });
 }
 /* Tekst za pretragu po sadržaju: učitava se tek kad zatreba */
 let _textsLoaded = false;
@@ -19636,6 +19650,8 @@ function zmApply(anim){
   modalImg.style.transform = (_zm.s === 1 && !_zm.tx && !_zm.ty) ? '' : 'translate(' + _zm.tx + 'px,' + _zm.ty + 'px) scale(' + _zm.s + ')';
   const ov = document.getElementById('dfOv');   /* v309: obojeni pogoci PDF-a idu zajedno sa stranicom */
   if(ov){ ov.style.transform = modalImg.style.transform; ov.classList.toggle('zm-anim', !!anim); }
+  const zo = document.getElementById('zmOv');   /* B1-1: oštar deo uvećane fotografije ide zajedno sa njom */
+  if(zo){ if(_zm.s === 1) zmTileHide(); zo.style.transform = modalImg.style.transform; zo.classList.toggle('zm-anim', !!anim); }
 }
 function zmReset(anim){ _zm.s = 1; _zm.tx = 0; _zm.ty = 0; zmApply(anim); }
 /* slika je object-fit:contain u okviru: gde je stvarni sadržaj (bez praznih ivica) */
@@ -19807,12 +19823,57 @@ function zmSettled(){
 function zmOriginal(){
   const it = items.find(i=>i.id === modalItemId);
   if(!it || !pageIsBig(it, modalPage)) return;
+  if(window.ARHIVA_SLIKE){ zmTile(it, modalPage); return; }   /* B1-1: u APK-u samo vidljivi deo, ne ceo original */
   const req = _modalReq, pg = modalPage;
   fullUrlFor(it, pg).then(u=>{
     if(req !== _modalReq || modalPage !== pg || modalImg.getAttribute('src') === u) return;
     const im = new Image(); im.src = u;
     return (im.decode ? im.decode() : Promise.resolve()).then(()=>{ if(req === _modalReq && modalPage === pg) modalImg.src = u; });
   }).catch(e=>console.error(e));
+}
+/* B1-1 (v387): pri uvećanju Android pročita SAMO vidljivi deo originala u oštrini ekrana (BitmapRegionDecoder) i on se
+   postavi preko kopije za ekran, na isto mesto (zmOv ide sa uvećanjem kao modalImg). Pomeranje/novo uvećanje → nov deo
+   posle smirivanja (zmSettled). Telefon drži poslednja 2 originala; „nema“ → original se pošalje ponovo pa deo. */
+let _zmTileN = 0;
+function zmTileHide(){
+  _zmTileN++;
+  const zo = document.getElementById('zmOv'); if(!zo || zo.hidden) return;
+  zo.hidden = true; const im = zo.querySelector('img'); const u = im.getAttribute('src');
+  im.removeAttribute('src'); if(u) setTimeout(()=>{ try{ URL.revokeObjectURL(u); }catch(e){} }, 0);
+}
+async function zmTile(it, pg){
+  const key = it.pages[pg].file, req = _modalReq, n = ++_zmTileN;
+  const c = zmContent(); if(!c || _zm.s <= 1) return;
+  let d = _natDim.get(key);
+  const p = it.pages[pg];
+  const ow = (d && d.ow) || p.w, oh = (d && d.oh) || p.h;
+  if(!ow || !oh) return;
+  /* vidljivi deo okvira → koordinate pre uvećanja → piksela originala */
+  const u0 = Math.max(c.ox, -_zm.tx / _zm.s), u1 = Math.min(c.ox + c.cw, (c.W - _zm.tx) / _zm.s);
+  const v0 = Math.max(c.oy, -_zm.ty / _zm.s), v1 = Math.min(c.oy + c.ch, (c.H - _zm.ty) / _zm.s);
+  if(u1 <= u0 || v1 <= v0) return;
+  const x = Math.max(0, Math.floor((u0 - c.ox) / c.cw * ow)), y = Math.max(0, Math.floor((v0 - c.oy) / c.ch * oh));
+  const w = Math.min(ow, Math.ceil((u1 - c.ox) / c.cw * ow)) - x, h = Math.min(oh, Math.ceil((v1 - c.oy) / c.ch * oh)) - y;
+  if(w < 1 || h < 1) return;
+  const f = Math.min(1, (window.devicePixelRatio || 1) * _zm.s * c.cw / ow, 4096 / Math.max(w, h));
+  if(f <= (modalImg.naturalWidth / ow) * 1.05) return;   /* kopija za ekran je već dovoljno oštra */
+  const sw = Math.max(1, Math.round(w * f)), sh = Math.max(1, Math.round(h * f));
+  let r;
+  try{ r = await window.ARHIVA_SLIKE.deo(key, x, y, w, h, sw, sh); }
+  catch(e){
+    if(!e || !e.nema){ console.error(e); return; }
+    try{ await natUmanji(await getFileBlob(it, pg), key); r = await window.ARHIVA_SLIKE.deo(key, x, y, w, h, sw, sh); }
+    catch(e2){ console.error(e2); return; }
+  }
+  if(n !== _zmTileN || req !== _modalReq || modalPage !== pg || _zm.s <= 1) return;
+  const url = URL.createObjectURL(r.blob), im = new Image(); im.src = url;
+  try{ if(im.decode) await im.decode(); }catch(e){ URL.revokeObjectURL(url); return; }
+  if(n !== _zmTileN || req !== _modalReq || modalPage !== pg || _zm.s <= 1){ URL.revokeObjectURL(url); return; }
+  const zo = document.getElementById('zmOv'), ti = zo.querySelector('img'), old = ti.getAttribute('src');
+  ti.style.left = (c.ox + x / ow * c.cw) + 'px'; ti.style.top = (c.oy + y / oh * c.ch) + 'px';
+  ti.style.width = (w / ow * c.cw) + 'px'; ti.style.height = (h / oh * c.ch) + 'px';
+  ti.src = url; zo.hidden = false;
+  if(old && old !== url) setTimeout(()=>{ try{ URL.revokeObjectURL(old); }catch(e){} }, 0);
 }
 const closeModal = ()=>{ dfHide(); modalBg.classList.remove('open'); _splitOk = false; splitSync(); zmReset(false); docClear(); peekHide(); modalFrame.style.visibility = ''; _swBusy = false; clearDeepLink(); exitModalFullscreen(); if(_vwRet){ _vwRet = false; vwBack(); } else if(_vzBack){ _vzBack = false; vzReturn(); } else if(_vzDocW){ _vzDocW = false; if(!homeUnwind && !_vzLeaving) vzLeave(); } else if(scPeekOn) scPeekClosed(); };
 /* =====================================================================
@@ -21535,7 +21596,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 386;
+const APP_VERSION = 387;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){

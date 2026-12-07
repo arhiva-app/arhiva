@@ -368,4 +368,50 @@
     };
   }
 
+  /* 16) B1-1 (v387) fotografije kao galerija: nov APK ubacuje window.arhivaSlike (SlikePlugin). Android čita sliku odmah
+     umanjenu (inSampleSize) i, pri uvećanju, samo vidljivi deo u punoj oštrini (BitmapRegionDecoder). Stari APK → nema
+     ARHIVA_SLIKE → Arhiva radi kao v338. Jedan posao u isto vreme (red); odgovor: ArrayBuffer [4 B dužina][JSON][slika]. */
+  if(window.arhivaSlike && typeof window.arhivaSlike.postMessage === 'function'){
+    var SL = window.arhivaSlike, slRed = Promise.resolve(), slCeka = null, slId = 0;
+    SL.onmessage = function(e){
+      var c = slCeka; slCeka = null; if(!c) return;
+      clearTimeout(c.t);
+      if(typeof e.data === 'string'){
+        var d; try{ d = JSON.parse(e.data); }catch(x){ d = { k: 'greska', poruka: e.data }; }
+        if(d.k === 'nema'){ var n = new Error('nema'); n.nema = true; c.rej(n); } else c.rej(new Error('Slike: ' + d.poruka));
+        return;
+      }
+      try{
+        var dv = new DataView(e.data), L = dv.getUint32(0);
+        var z = JSON.parse(new TextDecoder().decode(new Uint8Array(e.data, 4, L)));
+        z.blob = new Blob([new Uint8Array(e.data, 4 + L)], { type: z.mime || 'image/jpeg' });
+        c.res(z);
+      }catch(x){ c.rej(x); }
+    };
+    var slCekaj = function(rok){
+      return new Promise(function(res, rej){ slCeka = { res: res, rej: rej, t: setTimeout(function(){ slCeka = null; rej(new Error('Slike: nema odgovora')); }, rok) }; });
+    };
+    var slPosao = function(f){ var p = slRed.then(f); slRed = p.catch(function(){}); return p; };
+    window.ARHIVA_SLIKE = {
+      /* blob originala → {blob, w, h, ow, oh} (ow×oh = original, okrenut) */
+      umanji: function(blob, kljuc, max){
+        return slPosao(async function(){
+          SL.postMessage(JSON.stringify({ k: 'pocni', kljuc: kljuc, n: blob.size }));
+          for(var i = 0; i < blob.size; i += BAJT_DEO) SL.postMessage(await blob.slice(i, i + BAJT_DEO).arrayBuffer());
+          var w = slCekaj(30000);
+          SL.postMessage(JSON.stringify({ k: 'umanji', id: String(++slId), kljuc: kljuc, max: max }));
+          return await w;
+        });
+      },
+      /* deo okrenutog originala (x, y, w, h) kao slika sw×sh; greška .nema = original nije više u memoriji telefona */
+      deo: function(kljuc, x, y, w, h, sw, sh){
+        return slPosao(function(){
+          var p = slCekaj(30000);
+          SL.postMessage(JSON.stringify({ k: 'deo', id: String(++slId), kljuc: kljuc, x: x, y: y, w: w, h: h, sw: sw, sh: sh }));
+          return p;
+        });
+      }
+    };
+  }
+
 })();
