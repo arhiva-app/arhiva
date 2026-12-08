@@ -18977,8 +18977,11 @@ function pdfDocFor(it){
   if(_pdfDocs.has(f)){ const e = _pdfDocs.get(f); _pdfDocs.delete(f); _pdfDocs.set(f, e); return e.p; }
   const e = {doc:null, p:null};
   e.p = (async ()=>{
-    const bytes = new Uint8Array(await (await getFileBlob(it, 0)).arrayBuffer());
+    const _b = await getFileBlob(it, 0); pdD(f, 'fajl');
+    const bytes = new Uint8Array(await _b.arrayBuffer()); pdD(f, 'bajt'); pdD(f, 'mb', (bytes.length / 1048576).toFixed(1));
+    if(_pdfDiag && _pdfDiag.f === f){ window.pdfLibP.then(()=>{ pdD(f, 'lib'); return pdfWorker().promise; }).then(()=>pdD(f, 'rad1')).catch(()=>{}); }
     const doc = await pdfOpen(bytes).promise;   /* zaključan PDF: PasswordException */
+    pdD(f, 'otv');
     e.doc = doc;
     return doc;
   })();
@@ -19012,6 +19015,7 @@ function pdfRenderPage(it, n, maxSide){
   return (async ()=>{
     const doc = await pdfDocFor(it);
     const page = await doc.getPage(n + 1);
+    const _f = pdfFileId(it), _dg = !maxSide && n === modalPage; if(_dg) pdD(_f, 'str');
     const base = page.getViewport({scale:1});
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
     let scale;
@@ -19024,9 +19028,12 @@ function pdfRenderPage(it, n, maxSide){
     const vp = page.getViewport({scale});
     const cv = document.createElement('canvas');
     cv.width = Math.max(1, Math.floor(vp.width)); cv.height = Math.max(1, Math.floor(vp.height));
+    if(_dg) pdD(_f, 'pl', cv.width + '×' + cv.height);
     await page.render({canvasContext: cv.getContext('2d'), viewport: vp}).promise;
+    if(_dg) pdD(_f, 'crt');
     page.cleanup();
     const blob = await new Promise((res, rej)=>cv.toBlob(b=>b ? res(b) : rej(new Error('crtanje nije uspelo')), 'image/jpeg', 0.92));
+    if(_dg) pdD(_f, 'jpg');
     cv.width = cv.height = 0;
     return URL.createObjectURL(blob);
   })();
@@ -19055,6 +19062,7 @@ function showModalPdf(item, page){
   setModalSrc(modalPage === 0 && item.thumb && !_pdfPages.has(_pk) ? item.thumb : '');
   const load = document.getElementById('modalLoad');
   load.hidden = false;
+  pdDiagStart(item);
   pdfDocFor(item).then(doc=>{
     if(req !== _modalReq) return;
     const n = doc.numPages;
@@ -19066,6 +19074,7 @@ function showModalPdf(item, page){
       if(req !== _modalReq) return;
       modalImg.src = u;
       load.hidden = true;
+      pdD(pdfFileId(item), 'prik');
       dfPdfAfterShow();   /* v307 */
       if(pg + 1 < n) pdfPageUrl(item, pg + 1).catch(()=>{});   /* sledeća stranica unapred */
     }, err=>{
@@ -21959,7 +21968,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 393;
+const APP_VERSION = 394;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -30047,17 +30056,46 @@ function pdfJsReady(){
    koda radnika. Radnik dat kroz `worker` se ne gasi sa dokumentom (gasi se samo onaj koji pdf.js sam napravi).
    Neuspeo radnik (npr. bez interneta) se zaboravlja, pa sledeći pokušaj pravi nov. */
 let _pdfWorker = null;
+/* v394 PRIVREMENO (Zoran 8.12.): merenje prvog otvaranja PDF-a (25–40 s na telefonu i tabletu) — ukloniti kad se nađe uzrok */
+var _pdWStart = 0, _pdWReady = 0, _pdOpenAt = [], _pdOpenBusy = 0, _pdfDiag = null, _pdDiagT = 0;
+function pdD(f, k, v){ if(_pdfDiag && _pdfDiag.f === f && !(k in _pdfDiag)) _pdfDiag[k] = (v !== undefined) ? v : Math.round(performance.now() - _pdfDiag.t0); }
+function pdDiagStart(item){
+  const now = performance.now();
+  _pdfDiag = {t0: now, id: item.id, f: pdfFileId(item), kes: _pdfDocs.has(pdfFileId(item)),
+    rad: !_pdWStart ? 'nema' : (_pdWReady ? 'spreman ' + Math.round((now - _pdWReady) / 1000) + ' s ranije' : 'pokreće se ' + Math.round((now - _pdWStart) / 1000) + ' s'),
+    posl: _pdOpenBusy, posl60: _pdOpenAt.filter(t=>now - t < 60000).length};
+  let el = document.getElementById('pdDiag');
+  if(!el){ el = document.createElement('div'); el.id = 'pdDiag'; el.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:9999;max-width:96vw;font:11px/1.35 monospace;color:#ffd27a;background:rgba(0,0,0,.82);padding:5px 7px;border-radius:6px;pointer-events:none;white-space:pre-wrap'; document.body.appendChild(el); }
+  clearInterval(_pdDiagT);
+  const draw = ()=>{
+    const d = _pdfDiag;
+    if(!d || !modalBg.classList.contains('open') || modalItemId !== d.id){ el.hidden = true; clearInterval(_pdDiagT); return; }
+    const s = (k)=> (k in d) ? (d[k] / 1000).toFixed(1) : '…';
+    let port = '?'; try{ port = (_pdfWorker && _pdfWorker.port && _pdfWorker.port.constructor) ? _pdfWorker.port.constructor.name : '-'; }catch(e){}
+    el.hidden = false;
+    el.textContent = 'MERENJE PDF (v394)  sada ' + ((performance.now() - d.t0) / 1000).toFixed(1) + ' s\n' +
+      'u memoriji: ' + (d.kes ? 'da' : 'ne') + ' · radnik: ' + d.rad + ' (' + port + ') · drugi PDF poslovi: ' + d.posl + ' sada, ' + d.posl60 + ' u 60 s\n' +
+      'fajl ' + s('fajl') + ' · bajtovi ' + s('bajt') + ' (' + (d.mb || '?') + ' MB) · biblioteka ' + s('lib') + ' · radnik ' + s('rad1') + ' · otvoren ' + s('otv') + '\n' +
+      'strana ' + s('str') + ' · nacrtana ' + s('crt') + ' · slika ' + s('jpg') + ' · prikazana ' + s('prik') + ' · platno ' + (d.pl || '?');
+    if('prik' in d) clearInterval(_pdDiagT);
+  };
+  draw(); _pdDiagT = setInterval(draw, 300);
+}
 function pdfWorker(){
   if(!_pdfWorker || _pdfWorker.destroyed){
     const w = new pdfjsLib.PDFWorker();
     w.promise.catch(()=>{ if(_pdfWorker === w) _pdfWorker = null; });
+    _pdWStart = performance.now(); _pdWReady = 0; w.promise.then(()=>{ _pdWReady = performance.now(); }).catch(()=>{});
     _pdfWorker = w;
   }
   return _pdfWorker;
 }
 /* v227: pdf.js 6 nema doc.destroy() — dodaje se (gasi samo taj dokument; zajednički radnik ostaje); wasm = JPEG2000, JBIG2, boje (ICC) */
 function pdfOpen(bytes){
-  return {promise: window.pdfLibP.then(L=>L.getDocument({data: bytes, worker: pdfWorker(), wasmUrl: PDFJS_DIR + 'wasm/'}).promise)
+  _pdOpenAt.push(performance.now()); if(_pdOpenAt.length > 50) _pdOpenAt.shift(); _pdOpenBusy++;
+  const pr = window.pdfLibP.then(L=>L.getDocument({data: bytes, worker: pdfWorker(), wasmUrl: PDFJS_DIR + 'wasm/'}).promise);
+  pr.then(()=>_pdOpenBusy--, ()=>_pdOpenBusy--);
+  return {promise: pr
     .then(doc=>{ if(typeof doc.destroy !== 'function') doc.destroy = ()=>doc.loadingTask.destroy(); return doc; })};
 }
 /* posle pokretanja, ako u Arhivi ima PDF-ova: radnik se sprema unapred (učitava se i pokreće u svojoj niti) */
