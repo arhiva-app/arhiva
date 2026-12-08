@@ -249,14 +249,6 @@
     }
     return r;
   }
-  /* v399 PRIVREMENO (merenje kopije): koliko traje prenos u keš telefona (isti put kao upis rezervne kopije); fajl se odmah briše */
-  window.ARHIVA_MERI_KES = async function(blob){
-    var put = 'merenje/m' + Date.now() + '.bin', t = performance.now(), brzi = bajtOk;
-    await uKes(blob, put);
-    var ms = performance.now() - t;
-    try{ await Filesystem.deleteFile({ path: put, directory: 'CACHE' }); }catch(e){}
-    return { ms: ms, brzi: brzi && bajtOk };
-  };
   /* v264 (Zoran): rad koji traje (više od jednog dela) se vidi — obaveštenje sa kružićem, procentom i trakom dok traje */
   function radPocni(sr, eng, ukupno){
     if(ukupno <= DEO || typeof window.toastPersist !== 'function') return null;

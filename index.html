@@ -21570,7 +21570,7 @@ function searchEmptyAlt(inAlbum){
   return d;
 }
 
-loadAll().then(ok=>{ if(!ok) return; itemsReady = true; scBoot(); rcvBoot(); fzBoot(); vzBoot(); obBoot(); drBoot(); lgBoot(()=>pvBoot(introBoot)); checkDeepLink(); checkExpNotices().finally(proNotice); pdfWarmUp(); setTimeout(pdfTextFix, 5000); setTimeout(bkBench, 4000);
+loadAll().then(ok=>{ if(!ok) return; itemsReady = true; scBoot(); rcvBoot(); fzBoot(); vzBoot(); obBoot(); drBoot(); lgBoot(()=>pvBoot(introBoot)); checkDeepLink(); checkExpNotices().finally(proNotice); pdfWarmUp(); setTimeout(pdfTextFix, 5000);
   /* v183: posle izbora jezika vrati korisnika na ekran „jezik“ */
   let ol = null; try{ ol = sessionStorage.getItem('galerija:openLang'); sessionStorage.removeItem('galerija:openLang'); }catch(e){}
   let wp = null; try{ wp = sessionStorage.getItem('galerija:wiped'); sessionStorage.removeItem('galerija:wiped'); }catch(e){}
@@ -21987,7 +21987,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 399;
+const APP_VERSION = 400;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -30089,73 +30089,6 @@ function pdfOpen(bytes){
     .then(doc=>{ if(typeof doc.destroy !== 'function') doc.destroy = ()=>doc.loadingTask.destroy(); return doc; })};
 }
 /* posle pokretanja, ako u Arhivi ima PDF-ova: radnik se sprema unapred (učitava se i pokreće u svojoj niti) */
-/* v399 PRIVREMENO (Zoran 8.12.): merenje koraka rezervne kopije na pravom telefonu — ništa se ne snima u tvoje podatke.
-   Meri: spisak, čitanje fajlova, kontrolni zbir (glavna nit / radnik), prenos u keš telefona (put upisa kopije), upis u bazu (put vraćanja). Ukloniti posle. */
-async function bkBench(){
-  if(navigator.webdriver) return;
-  const box = document.createElement('div');
-  box.style.cssText = 'position:fixed;left:6px;right:6px;top:calc(env(safe-area-inset-top) + 6px);z-index:9999;font:11px/1.35 monospace;color:#ffd27a;background:rgba(0,0,0,.9);padding:6px 8px;border-radius:6px;white-space:pre-wrap;pointer-events:none';
-  document.body.appendChild(box);
-  const L = ['MERENJE KOPIJE (v399) — ne diraj aplikaciju, traje do 2 min'];
-  const show = (x)=>{ box.textContent = L.join('\n') + (x ? '\n' + x : ''); };
-  const T = ()=>performance.now(), MB = 1048576;
-  const rate = (bytes, ms)=>(bytes / MB / Math.max(ms / 1000, 0.001)).toFixed(1) + ' MB/s';
-  try{
-    show('spisak…');
-    let t = T();
-    const {fileEntries, thumbEntries} = await backupManifest(false);
-    let total = 0; fileEntries.forEach(fe=>{ const p = fe.it.pages && fe.it.pages[fe.i]; total += (p && p.size) || 0; });
-    L.push('spisak: ' + ((T() - t) / 1000).toFixed(1) + ' s · fajlova ' + fileEntries.length + ' · sličica ' + thumbEntries.length + ' · ukupno ~' + Math.round(total / MB) + ' MB');
-    show('čitanje fajlova…');
-    const keep = []; let kept = 0, read = 0, n = 0; t = T();
-    for(const fe of fileEntries){
-      const b = fe.get ? await fe.get() : await getFileBlob(fe.it, fe.i);
-      const ab = await b.arrayBuffer(); read += ab.byteLength; n++;
-      if(kept < 60 * MB){ keep.push(new Uint8Array(ab)); kept += ab.byteLength; }
-      if(read >= 150 * MB || T() - t > 40000) break;
-      if(n % 5 === 0) show('čitanje fajlova… ' + Math.round(read / MB) + ' MB');
-    }
-    const rd = T() - t;
-    L.push('čitanje: ' + Math.round(read / MB) + ' MB (' + n + ' fajlova) za ' + (rd / 1000).toFixed(1) + ' s = ' + rate(read, rd));
-    show('kontrolni zbir…');
-    t = T(); for(const u of keep) crc32(u); const cm = T() - t;
-    let cw = '—';
-    try{
-      const src = 'const TB=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);TB[n]=c>>>0}' +
-        'onmessage=e=>{const b=new Uint8Array(e.data);let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=TB[(c^b[i])&0xFF]^(c>>>8);postMessage((c^0xFFFFFFFF)>>>0)}';
-      const w = new Worker(URL.createObjectURL(new Blob([src], {type:'text/javascript'})));
-      t = T();
-      for(const u of keep){ const cp = u.slice().buffer; await new Promise((res, rej)=>{ w.onmessage = res; w.onerror = rej; w.postMessage(cp, [cp]); }); }
-      cw = rate(kept, T() - t); w.terminate();
-    }catch(e){ cw = 'ne radi'; }
-    L.push('kontrolni zbir: glavna nit ' + rate(kept, cm) + ' · radnik ' + cw + ' (na ' + Math.round(kept / MB) + ' MB)');
-    const test = new Blob(keep.slice(0, 8).concat([]), {type:'application/octet-stream'});
-    const tb = new Blob([test.slice(0, 20 * MB)]);
-    if(window.ARHIVA_MERI_KES){
-      show('prenos u telefon…');
-      try{ const r = await window.ARHIVA_MERI_KES(tb); L.push('prenos u telefon (upis kopije): ' + rate(tb.size, r.ms) + (r.brzi ? ' · brzi put' : ' · STARI put (base64)')); }
-      catch(e){ L.push('prenos u telefon: greška ' + (e && e.message)); }
-    }else L.push('prenos u telefon: nema (pregledač, ne aplikacija)');
-    show('upis u bazu…');
-    try{
-      const db = await new Promise((res, rej)=>{ const q = indexedDB.open('merenjeKopije', 1); q.onupgradeneeded = ()=>q.result.createObjectStore('f'); q.onsuccess = ()=>res(q.result); q.onerror = ()=>rej(q.error); });
-      t = T(); let w = 0;
-      for(let i = 0; i < 4 && w < 20 * MB; i++){
-        const part = tb.slice(i * 5 * MB, (i + 1) * 5 * MB); if(!part.size) break;
-        await new Promise((res, rej)=>{ const tx = db.transaction('f', 'readwrite'); tx.objectStore('f').put(part, 'k' + i); tx.oncomplete = res; tx.onerror = ()=>rej(tx.error); });
-        w += part.size;
-      }
-      L.push('upis u bazu (vraćanje kopije): ' + rate(w, T() - t));
-      db.close(); indexedDB.deleteDatabase('merenjeKopije');
-    }catch(e){ L.push('upis u bazu: greška ' + (e && e.message)); }
-    const sec = (mbps)=>mbps > 0 ? Math.round(total / MB / mbps) : 0;
-    const rR = read / MB / (rd / 1000), rC = kept / MB / (cm / 1000);
-    L.push('procena za celu kopiju (~' + Math.round(total / MB) + ' MB): čitanje ~' + sec(rR) + ' s · zbir na glavnoj niti ~' + sec(rC) + ' s');
-  }catch(e){ L.push('greška: ' + (e && e.message)); }
-  L.push('GOTOVO — pošalji snimak ekrana (traka nestaje za 3 min)');
-  show();
-  setTimeout(()=>box.remove(), 180000);
-}
 function pdfWarmUp(){
   if(!window.pdfLibP || window.__pdfLibErr || !items.some(i=>i.type === 'pdf')) return;
   setTimeout(()=>{ window.pdfLibP.then(()=>pdfWorker()).catch(()=>{}); }, 2000);
