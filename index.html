@@ -21544,7 +21544,7 @@ function searchEmptyAlt(inAlbum){
   return d;
 }
 
-loadAll().then(ok=>{ if(!ok) return; itemsReady = true; scBoot(); rcvBoot(); fzBoot(); vzBoot(); obBoot(); drBoot(); lgBoot(()=>pvBoot(introBoot)); checkDeepLink(); checkExpNotices().finally(proNotice); pdfWarmUp(); setTimeout(pdfTextFix, 5000);
+loadAll().then(ok=>{ if(!ok) return; itemsReady = true; scBoot(); rcvBoot(); fzBoot(); vzBoot(); obBoot(); drBoot(); lgBoot(()=>pvBoot(introBoot)); checkDeepLink(); checkExpNotices().finally(proNotice); pdfWarmUp(); setTimeout(pdfTextFix, 5000); setTimeout(jpBench, 4000);
   /* v183: posle izbora jezika vrati korisnika na ekran „jezik“ */
   let ol = null; try{ ol = sessionStorage.getItem('galerija:openLang'); sessionStorage.removeItem('galerija:openLang'); }catch(e){}
   let wp = null; try{ wp = sessionStorage.getItem('galerija:wiped'); sessionStorage.removeItem('galerija:wiped'); }catch(e){}
@@ -21961,7 +21961,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 396;
+const APP_VERSION = 397;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -30063,6 +30063,56 @@ function pdfOpen(bytes){
     .then(doc=>{ if(typeof doc.destroy !== 'function') doc.destroy = ()=>doc.loadingTask.destroy(); return doc; })};
 }
 /* posle pokretanja, ako u Arhivi ima PDF-ova: radnik se sprema unapred (učitava se i pokreće u svojoj niti) */
+/* v397 PRIVREMENO (Zoran 8.12.): merenje pravljenja JPEG-a iz platna na pravom telefonu (Označi, isecanje, sličice, AI stranice).
+   v395 je pokazala: toBlob JPEG 13 s, OffscreenCanvas 0,9 s. Ovde se meri isti posao na tri veličine, četiri načina. Ukloniti posle. */
+async function jpBench(){
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;left:6px;right:6px;top:calc(env(safe-area-inset-top) + 6px);z-index:9999;font:11px/1.35 monospace;color:#ffd27a;background:rgba(0,0,0,.88);padding:6px 8px;border-radius:6px;white-space:pre-wrap';
+  box.onclick = ()=>box.remove();
+  document.body.appendChild(box);
+  const lines = ['MERENJE JPEG (v397) — dodir sklanja', 'radi se… (ne diraj aplikaciju ~1 min)'];
+  const show = ()=>{ box.textContent = lines.join('\n'); };
+  show();
+  const T = ()=>performance.now(), sec = (x)=>(x / 1000).toFixed(1);
+  let src = null;
+  try{
+    const im = items.find(i=>i.type === 'image' && !i.deletedAt);
+    if(im) src = await createImageBitmap(await getFileBlob(im, 0));
+  }catch(e){ src = null; }
+  const wsrc = 'onmessage=async e=>{ const {bmp,q}=e.data; const c=new OffscreenCanvas(bmp.width,bmp.height); c.getContext("2d").drawImage(bmp,0,0); bmp.close(); const b=await c.convertToBlob({type:"image/jpeg",quality:q}); postMessage(b.size); }';
+  let wk = null; try{ wk = new Worker(URL.createObjectURL(new Blob([wsrc], {type:'text/javascript'}))); }catch(e){}
+  const viaWorker = (cv, q)=>new Promise(async (res, rej)=>{ if(!wk) return rej(new Error('nema')); const bmp = await createImageBitmap(cv); wk.onmessage = (e)=>res(e.data); wk.onerror = rej; wk.postMessage({bmp, q}, [bmp]); });
+  const make = (w, h, opt)=>{
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d', opt); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h);
+    if(src) x.drawImage(src, 0, 0, w, h);
+    else{ const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#c33'); g.addColorStop(1, '#36c'); x.fillStyle = g; x.fillRect(0, 0, w, h); }
+    x.fillStyle = '#d00'; x.lineWidth = 8; x.strokeStyle = '#d00'; x.beginPath(); x.ellipse(w / 2, h / 2, w / 4, h / 8, 0, 0, 7); x.stroke();
+    return c;
+  };
+  const sizes = [['stranica 1650×2333', 1650, 2333], ['slika 2400×1800', 2400, 1800], ['sličica 480×640', 480, 640]];
+  lines[1] = 'izvor: ' + (src ? 'tvoja slika' : 'boje');
+  for(const [name, w, h] of sizes){
+    const r = [];
+    try{
+      let c = make(w, h), t = T();
+      await new Promise((res, rej)=>c.toBlob(b=>b ? res(b) : rej(new Error('x')), 'image/jpeg', 0.9)); r.push('sad ' + sec(T() - t)); c.width = 0;
+      c = make(w, h); t = T();
+      try{ const bm = await createImageBitmap(c); const oc = new OffscreenCanvas(w, h); oc.getContext('2d').drawImage(bm, 0, 0); bm.close(); await oc.convertToBlob({type:'image/jpeg', quality:0.9}); r.push('kopija→Offscreen ' + sec(T() - t)); }catch(e){ r.push('Offscreen ne'); }
+      c.width = 0;
+      c = make(w, h, {willReadFrequently:true}); t = T();
+      await new Promise((res, rej)=>c.toBlob(b=>b ? res(b) : rej(new Error('x')), 'image/jpeg', 0.9)); r.push('CPU platno ' + sec(T() - t)); c.width = 0;
+      c = make(w, h); t = T();
+      try{ await viaWorker(c, 0.9); r.push('radnik ' + sec(T() - t)); }catch(e){ r.push('radnik ne'); }
+      c.width = 0;
+    }catch(e){ r.push('greška ' + (e && e.message)); }
+    lines.push(name + ': ' + r.join(' · '));
+    show();
+  }
+  lines.push('GOTOVO — pošalji snimak ekrana');
+  show();
+  try{ wk && wk.terminate(); src && src.close && src.close(); }catch(e){}
+}
 function pdfWarmUp(){
   if(!window.pdfLibP || window.__pdfLibErr || !items.some(i=>i.type === 'pdf')) return;
   setTimeout(()=>{ window.pdfLibP.then(()=>pdfWorker()).catch(()=>{}); }, 2000);
