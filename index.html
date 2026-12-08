@@ -21987,7 +21987,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 403;
+const APP_VERSION = 404;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -30090,7 +30090,8 @@ function pdfOpen(bytes){
 }
 /* posle pokretanja, ako u Arhivi ima PDF-ova: radnik se sprema unapred (učitava se i pokreće u svojoj niti) */
 /* v403 PRIVREMENO (Zoran 8.12., PRE B1-4 tačka 3): brzina Google Drive-a na pravom telefonu. Probni fajlovi (nasumični bajtovi)
-   idu u koren Drive-a (NE u fasciklu Arhiva, bez oznake arhiva — sinhronizacija ih ne vidi), preuzmu se i TRAJNO obrišu.
+   idu u posebnu fasciklu „_life-archive-merenje“ (NE u fasciklu Arhiva, bez oznake arhiva — sinhronizacija je ne vidi), preuzmu se i TRAJNO
+   obrišu zajedno sa fasciklom. v404: dozvola drive.file ne vidi koren Drive-a ('root' → 404 na telefonu), zato sopstvena fascikla.
    Za vreme merenja sinhronizacija čeka (_drBusy). Ukloniti posle. */
 async function drBench(){
   if(navigator.webdriver && !window.__drbTest) return;
@@ -30109,21 +30110,25 @@ async function drBench(){
   _drBusy = true;
   const T = ()=>performance.now(), sec = (ms)=>(ms / 1000).toFixed(1) + ' s', mbs = (b, ms)=>(b / 1048576 / (ms / 1000)).toFixed(1) + ' MB/s';
   const rnd = (n)=>{ const u = new Uint8Array(n); for(let o = 0; o < n; o += 65536) crypto.getRandomValues(u.subarray(o, Math.min(n, o + 65536))); return new Blob([u], {type:'application/octet-stream'}); };
-  const made = [];
+  const made = []; let dir = null;
   try{
     let t = T(); _drTok = null; await drToken(false); L.push('dozvola (token): ' + sec(T() - t)); show();
-    t = T(); await drJson(DR_API + '/root?fields=id'); L.push('jedan mali upit: ' + sec(T() - t)); show();
+    t = T(); dir = (await drJson(DR_API + '?fields=id', {method:'POST', headers:DR_JSON, body:JSON.stringify({name:'_life-archive-merenje', mimeType:DR_FOLDER, appProperties:{merenje:'1'}})})).id;
+    L.push('nova fascikla: ' + sec(T() - t)); show();
+    t = T(); await drJson(DR_API + '/' + dir + '?fields=id'); L.push('jedan mali upit: ' + sec(T() - t)); show();
     for(const [nm, mb] of [['2 MB (jednim pozivom)', 2], ['24 MB (3 dela po 8 MB)', 24]]){
       const blob = rnd(mb * 1048576);
-      t = T(); const id = await drUpload('_life-archive-merenje-' + mb + 'mb.bin', 'root', blob, {merenje:'1'}); const up = T() - t; made.push(id);
+      t = T(); const id = await drUpload('_life-archive-merenje-' + mb + 'mb.bin', dir, blob, {merenje:'1'}); const up = T() - t; made.push(id);
       t = T(); const b = await (await drFetch(DR_API + '/' + id + '?alt=media')).blob(); const dn = T() - t;
       L.push(nm + ': slanje ' + sec(up) + ' (' + mbs(blob.size, up) + ') · preuzimanje ' + sec(dn) + ' (' + mbs(b.size, dn) + ')' + (b.size === blob.size ? '' : ' VELIČINA RAZLIČITA'));
       show();
     }
-  }catch(e){ L.push('greška: ' + ((e && e.message) || e)); }
+  }catch(e){ L.push('greška: ' + ((e && e.message) || e).slice(0, 140)); }
   let del = 0;
   for(const id of made){ try{ await drFetch(DR_API + '/' + id, {method:'DELETE'}); del++; }catch(e){ L.push('brisanje nije uspelo: ' + ((e && e.message) || e)); } }
-  L.push('probni fajlovi obrisani: ' + del + ' od ' + made.length);
+  let dd = '';
+  if(dir){ try{ await drFetch(DR_API + '/' + dir, {method:'DELETE'}); dd = ', fascikla obrisana'; }catch(e){ dd = ', fascikla NIJE obrisana: ' + ((e && e.message) || e).slice(0, 60); } }
+  L.push('probni fajlovi obrisani: ' + del + ' od ' + made.length + dd);
   _drBusy = false; drSoon(0);
   done();
 }
