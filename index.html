@@ -5,6 +5,15 @@
 <!-- v184: Arhiva sama prevodi (Podešavanja → Jezik); Chrome ne sme da prevodi stranicu preko toga -->
 <meta name="google" content="notranslate">
 <!-- v187: u Android aplikaciji (Capacitor) učitaj most ka telefonu; u Chrome-u se ništa ne učitava -->
+<script>/* v401 PRIVREMENO (Zoran 8.12., PRE B1-4 tačka 1): brojanje tajmera i rAF poziva za merenje glavne niti (ntBench). Ukloniti posle. */
+(function(){ var W = window; if(navigator.webdriver && !W.__ntTest) return;
+  var st = {}; W.__ntStat = st; W.__ntRawST = W.setTimeout.bind(W);
+  function nm(fn){ var n = fn.name; if(!n) n = String(fn).replace(/\s+/g, ' ').slice(0, 34); return n; }
+  function rec(k, fn, ms){ if(!W.__ntOn) return; k = k + ' ' + nm(fn); var o = st[k] || (st[k] = {n:0, ms:0}); o.n++; o.ms += ms; }
+  function wrap(k, orig){ return function(fn){ if(typeof fn !== 'function') return orig.apply(W, arguments); var a = Array.prototype.slice.call(arguments);
+    a[0] = function(){ var t = performance.now(); try{ return fn.apply(this, arguments); } finally{ rec(k, fn, performance.now() - t); } }; return orig.apply(W, a); }; }
+  W.setTimeout = wrap('T', W.setTimeout); W.setInterval = wrap('I', W.setInterval); W.requestAnimationFrame = wrap('R', W.requestAnimationFrame);
+})();</script>
 <script>if(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform()){ document.write('<script src="cap/capacitor.js"><\/script><script src="cap/arhiva-native.js"><\/script>'); }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
 <title>Life Archive</title>
@@ -21570,7 +21579,7 @@ function searchEmptyAlt(inAlbum){
   return d;
 }
 
-loadAll().then(ok=>{ if(!ok) return; itemsReady = true; scBoot(); rcvBoot(); fzBoot(); vzBoot(); obBoot(); drBoot(); lgBoot(()=>pvBoot(introBoot)); checkDeepLink(); checkExpNotices().finally(proNotice); pdfWarmUp(); setTimeout(pdfTextFix, 5000);
+loadAll().then(ok=>{ if(!ok) return; itemsReady = true; scBoot(); rcvBoot(); fzBoot(); vzBoot(); obBoot(); drBoot(); lgBoot(()=>pvBoot(introBoot)); checkDeepLink(); checkExpNotices().finally(proNotice); pdfWarmUp(); setTimeout(pdfTextFix, 5000); setTimeout(ntBench, 6000);
   /* v183: posle izbora jezika vrati korisnika na ekran „jezik“ */
   let ol = null; try{ ol = sessionStorage.getItem('galerija:openLang'); sessionStorage.removeItem('galerija:openLang'); }catch(e){}
   let wp = null; try{ wp = sessionStorage.getItem('galerija:wiped'); sessionStorage.removeItem('galerija:wiped'); }catch(e){}
@@ -21987,7 +21996,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 400;
+const APP_VERSION = 401;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -30089,6 +30098,63 @@ function pdfOpen(bytes){
     .then(doc=>{ if(typeof doc.destroy !== 'function') doc.destroy = ()=>doc.loadingTask.destroy(); return doc; })};
 }
 /* posle pokretanja, ako u Arhivi ima PDF-ova: radnik se sprema unapred (učitava se i pokreće u svojoj niti) */
+/* v401 PRIVREMENO (Zoran 8.12., PRE B1-4 tačka 1): zašto je glavna nit spora za toBlob (4–13 s i za sličicu).
+   Chrome na Androidu toBlob JPEG/PNG kodira u „idle“ vremenu glavne niti; ako ga nema — čeka 4 s da počne, pa još 9 s da završi
+   (izvor: chromium canvas_async_blob_creator.cc, kIdleTaskStartTimeoutDelayMs 4000, kIdleTaskCompleteTimeoutDelayMs 9000).
+   Ovde se meri ŠTA uzima glavnu nit dok aplikacija miruje: dugi zadaci (LoAF, ko ih pravi), tajmeri, rAF, animacije, idle vreme. */
+async function ntBench(){
+  if(navigator.webdriver && !window.__ntTest) return;
+  const W = window, ST = W.__ntRawST || setTimeout.bind(W), wait = (ms)=>new Promise(r=>ST(r, ms));
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;left:4px;right:4px;top:calc(env(safe-area-inset-top) + 4px);z-index:99999;font:10.5px/1.32 monospace;color:#ffd27a;background:rgba(0,0,0,.9);padding:6px 7px;border-radius:6px;white-space:pre-wrap;word-break:break-all;pointer-events:none';
+  document.body.appendChild(box);
+  const L = ['MERENJE NITI (v' + APP_VERSION + ') — NE DIRAJ ~30 s'], show = ()=>{ box.textContent = L.join('\n'); }; show();
+  const cv = (navigator.userAgent.match(/Chrome\/(\d+)/) || [])[1] || '?';
+  L.push('Chrome ' + cv + (window.Capacitor ? ' · APK' : ' · web') + ' · ' + document.visibilityState);
+  const animList = ()=>{ try{ return document.getAnimations().filter(a=>a.playState === 'running'); }catch(e){ return []; } };
+  const animTxt = (as)=>{ const m = {}; as.forEach(a=>{ const el = a.effect && a.effect.target; const tg = el ? (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : el.tagName) : '?';
+    const nm = (a.animationName || a.transitionProperty || 'js') + tg; m[nm] = (m[nm] || 0) + 1; }); return Object.keys(m).map(k=>k + (m[k] > 1 ? '×' + m[k] : '')).join(', ') || 'nema'; };
+  /* faza A: 10 s mirovanja */
+  const st = W.__ntStat || {}; Object.keys(st).forEach(k=>delete st[k]);
+  const a0 = animList(); L.push('animacije: ' + animTxt(a0));
+  let ic = {n:0, ms:0, max:0, first:-1}, on = true, t0 = performance.now();
+  if(W.requestIdleCallback) requestIdleCallback(function f(d){ if(ic.first < 0) ic.first = performance.now() - t0; const r = d.timeRemaining(); ic.n++; ic.ms += r; ic.max = Math.max(ic.max, r); if(on) requestIdleCallback(f); });
+  const lo = {n:0, ms:0, blk:0, by:{}}, lt = {n:0, ms:0};
+  let po1 = null, po2 = null;
+  try{ po1 = new PerformanceObserver(l=>{ l.getEntries().forEach(e=>{ lo.n++; lo.ms += e.duration; lo.blk += e.blockingDuration || 0;
+    (e.scripts || []).forEach(s=>{ const k = (s.invoker || s.invokerType || '?').slice(0, 30) + ' ' + (s.sourceFunctionName || '') + '@' + (s.sourceCharPosition >= 0 ? s.sourceCharPosition : ''); const o = lo.by[k] || (lo.by[k] = {n:0, ms:0}); o.n++; o.ms += s.duration; }); }); });
+    po1.observe({type:'long-animation-frame'}); }catch(e){ L.push('LoAF nije podržan'); }
+  try{ po2 = new PerformanceObserver(l=>{ l.getEntries().forEach(e=>{ lt.n++; lt.ms += e.duration; }); }); po2.observe({type:'longtask'}); }catch(e){}
+  W.__ntOn = true;
+  await wait(10000);
+  W.__ntOn = false; on = false;
+  const A = 10;
+  L.push('— 10 s mirovanja —');
+  L.push('idle: ' + ic.n + ' put, ukupno ' + Math.round(ic.ms) + ' ms, najviše ' + Math.round(ic.max) + ' ms, prvi posle ' + Math.round(ic.first) + ' ms');
+  L.push('dugi okviri (LoAF): ' + lo.n + ', ' + Math.round(lo.ms) + ' ms (' + Math.round(lo.ms / A / 10) + '%), blok ' + Math.round(lo.blk) + ' ms');
+  L.push('dugi zadaci: ' + lt.n + ', ' + Math.round(lt.ms) + ' ms');
+  Object.entries(lo.by).sort((x, y)=>y[1].ms - x[1].ms).slice(0, 5).forEach(([k, o])=>L.push('  ' + Math.round(o.ms) + ' ms ×' + o.n + ' ' + k));
+  delete st['T ntBench'];
+  const tm = Object.entries(st).sort((x, y)=>y[1].n - x[1].n).slice(0, 6);
+  L.push('tajmeri/rAF (broj, ms): ' + (tm.length ? '' : 'nema'));
+  tm.forEach(([k, o])=>L.push('  ×' + o.n + ' ' + Math.round(o.ms) + ' ms ' + k));
+  L.push('animacije posle: ' + animTxt(animList()));
+  show();
+  /* faza B: toBlob JPEG sličice, kao do v397 */
+  const mk = ()=>{ const c = document.createElement('canvas'); c.width = 480; c.height = 640; const x = c.getContext('2d'); const g = x.createLinearGradient(0, 0, 480, 640); g.addColorStop(0, '#c33'); g.addColorStop(1, '#36c'); x.fillStyle = g; x.fillRect(0, 0, 480, 640); return c; };
+  const tb = async ()=>{ const c = mk(), t = performance.now(); await new Promise(r=>c.toBlob(r, 'image/jpeg', 0.9)); c.width = 0; return ((performance.now() - t) / 1000).toFixed(1) + ' s'; };
+  L.push('toBlob 480×640: ' + await tb() + '  (4 s = idle nije ni počeo, 13 s = počeo pa gladovao)'); show();
+  /* faza C: iste stvari kad se zaustave sve animacije */
+  const run = animList(); run.forEach(a=>{ try{ a.pause(); }catch(e){} });
+  ic = {n:0, ms:0, max:0, first:-1}; on = true; t0 = performance.now();
+  if(W.requestIdleCallback) requestIdleCallback(function f(d){ if(ic.first < 0) ic.first = performance.now() - t0; const r = d.timeRemaining(); ic.n++; ic.ms += r; ic.max = Math.max(ic.max, r); if(on) requestIdleCallback(f); });
+  await wait(3000); on = false;
+  L.push('bez animacija (' + run.length + ' pauz.): idle 3 s ' + ic.n + ' put, ' + Math.round(ic.ms) + ' ms; toBlob ' + await tb());
+  run.forEach(a=>{ try{ a.play(); }catch(e){} });
+  try{ po1 && po1.disconnect(); po2 && po2.disconnect(); }catch(e){}
+  L.push('GOTOVO — pošalji snimak ekrana (traka nestaje za 3 min)'); show();
+  ST(()=>box.remove(), 180000);
+}
 function pdfWarmUp(){
   if(!window.pdfLibP || window.__pdfLibErr || !items.some(i=>i.type === 'pdf')) return;
   setTimeout(()=>{ window.pdfLibP.then(()=>pdfWorker()).catch(()=>{}); }, 2000);
