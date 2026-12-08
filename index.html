@@ -16710,7 +16710,7 @@ async function pdfThumbBlob(it){
     ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
     await page.render({canvasContext:ctx, viewport:vp}).promise;
     page.cleanup();
-    const blob = await new Promise((res, rej)=>cv.toBlob(x=>x ? res(x) : rej(new Error('sličica')), 'image/jpeg', THUMB_QUALITY));
+    const blob = await canvasBlob(cv, 'image/jpeg', THUMB_QUALITY);
     cv.width = cv.height = 0;
     return blob;
   }finally{ try{ doc.destroy(); }catch(e){} }
@@ -19028,7 +19028,7 @@ function pdfRenderPage(it, n, maxSide){
     page.cleanup();
     /* v396 (merenje v394/v395 na Zoranovom telefonu, ista stranica 1827×2585): JPEG iz platna 13,1 s, WebP 0,5 s — crtanje samo 0,5 s.
        Slika stranice služi samo za prikaz u Arhivi (pregled, uvećanje, radionica, Zbirni spisak), pa je WebP bez gubitka u upotrebi. */
-    const blob = await new Promise((res, rej)=>cv.toBlob(b=>b ? res(b) : rej(new Error('crtanje nije uspelo')), 'image/webp', 0.9));
+    const blob = await canvasBlob(cv, 'image/jpeg', 0.92, 'image/webp');   /* v398: radnik; bez njega WebP (0,5 s) */
     cv.width = cv.height = 0;
     return URL.createObjectURL(blob);
   })();
@@ -20930,9 +20930,35 @@ async function imageViaWorker(blob, resize){
     w: d.w, h: d.h
   };
 }
-function canvasToBlob(canvas, q){
-  return new Promise((resolve, reject)=>canvas.toBlob(b=>b ? resolve(b) : reject(new Error('toBlob')), 'image/jpeg', q));
+/* v398 (merenje v395/v397 na Zoranovom telefonu): JPEG iz platna na glavnoj niti traje 4–13 s bez obzira na veličinu
+   (i sličica 480×640 = 13 s), a isti posao u radniku (OffscreenCanvas.convertToBlob) 0,0–0,1 s i za stranu 1650×2333.
+   Zato SVE slike iz platna idu kroz ovaj radnik; ako radnik ne postoji ili padne — stari način (toBlob), uz fbType. */
+let _cbW = null, _cbBad = false, _cbId = 0;
+const _cbPend = new Map();
+function cbWorker(){
+  if(_cbW || _cbBad) return _cbW;
+  if(!window.OffscreenCanvas || !window.Worker || !window.createImageBitmap){ _cbBad = true; return null; }
+  try{
+    const src = 'onmessage=async e=>{const d=e.data;try{const c=new OffscreenCanvas(d.bmp.width,d.bmp.height);c.getContext("2d").drawImage(d.bmp,0,0);d.bmp.close();' +
+      'const b=await c.convertToBlob({type:d.type,quality:d.q});postMessage({id:d.id,b:b})}catch(err){postMessage({id:d.id,err:String(err&&err.message||err)})}}';
+    _cbW = new Worker(URL.createObjectURL(new Blob([src], {type:'text/javascript'})));
+    _cbW.onmessage = (e)=>{ const p = _cbPend.get(e.data.id); if(!p) return; _cbPend.delete(e.data.id); if(e.data.b) p.res(e.data.b); else p.rej(new Error(e.data.err || 'radnik')); };
+    _cbW.onerror = ()=>{ _cbBad = true; _cbW = null; _cbPend.forEach(p=>p.rej(new Error('radnik'))); _cbPend.clear(); };
+  }catch(e){ _cbBad = true; _cbW = null; }
+  return _cbW;
 }
+async function canvasBlob(cv, type, q, fbType){
+  const w = cbWorker();
+  if(w){
+    try{
+      const bmp = await createImageBitmap(cv), id = ++_cbId;
+      const b = await new Promise((res, rej)=>{ _cbPend.set(id, {res, rej}); w.postMessage({id, bmp, type, q}, [bmp]); });
+      if(b && b.size) return b;
+    }catch(e){ console.error('slika iz platna u radniku', e); }
+  }
+  return new Promise((res, rej)=>cv.toBlob(b=>b ? res(b) : rej(new Error('toBlob')), fbType || type, q));
+}
+function canvasToBlob(canvas, q){ return canvasBlob(canvas, 'image/jpeg', q); }
 async function imageMainThread(blob, resize){
   const url = URL.createObjectURL(blob);
   try{
@@ -21544,7 +21570,7 @@ function searchEmptyAlt(inAlbum){
   return d;
 }
 
-loadAll().then(ok=>{ if(!ok) return; itemsReady = true; scBoot(); rcvBoot(); fzBoot(); vzBoot(); obBoot(); drBoot(); lgBoot(()=>pvBoot(introBoot)); checkDeepLink(); checkExpNotices().finally(proNotice); pdfWarmUp(); setTimeout(pdfTextFix, 5000); setTimeout(jpBench, 4000);
+loadAll().then(ok=>{ if(!ok) return; itemsReady = true; scBoot(); rcvBoot(); fzBoot(); vzBoot(); obBoot(); drBoot(); lgBoot(()=>pvBoot(introBoot)); checkDeepLink(); checkExpNotices().finally(proNotice); pdfWarmUp(); setTimeout(pdfTextFix, 5000);
   /* v183: posle izbora jezika vrati korisnika na ekran „jezik“ */
   let ol = null; try{ ol = sessionStorage.getItem('galerija:openLang'); sessionStorage.removeItem('galerija:openLang'); }catch(e){}
   let wp = null; try{ wp = sessionStorage.getItem('galerija:wiped'); sessionStorage.removeItem('galerija:wiped'); }catch(e){}
@@ -21961,7 +21987,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 397;
+const APP_VERSION = 398;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -28334,7 +28360,7 @@ async function wsTplPdfImgs(src, chunk){
         const cv = document.createElement('canvas'); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
         const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
         await page.render({canvasContext:ctx, viewport:vp}).promise;
-        const jb = await new Promise(res=>cv.toBlob(res, 'image/jpeg', 0.8));
+        const jb = await canvasBlob(cv, 'image/jpeg', 0.8).catch(()=>null);
         cx.img.set(p, jb ? await blobToB64(jb) : null);
         cv.width = cv.height = 0;
       }catch(e){ console.error(e); cx.img.set(p, null); }
@@ -28396,7 +28422,7 @@ async function wsScanJpeg(blob){
   const cv = document.createElement('canvas'); cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
   const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(bmp, 0, 0, cv.width, cv.height);
   bmp.close && bmp.close();
-  const jb = await new Promise(res=>cv.toBlob(res, 'image/jpeg', 0.88));
+  const jb = await canvasBlob(cv, 'image/jpeg', 0.88).catch(()=>null);
   cv.width = cv.height = 0;
   return jb ? {mime:'image/jpeg', b64:await blobToB64(jb)} : null;
 }
@@ -28413,7 +28439,7 @@ async function wsScanPages(src){
       const cv = document.createElement('canvas'); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
       const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
       await page.render({canvasContext:ctx, viewport:vp}).promise;
-      const jb = await new Promise(res=>cv.toBlob(res, 'image/jpeg', 0.88));
+      const jb = await canvasBlob(cv, 'image/jpeg', 0.88).catch(()=>null);
       cv.width = cv.height = 0;
       return jb ? {mime:'image/jpeg', b64:await blobToB64(jb)} : null;
     });
@@ -30063,57 +30089,6 @@ function pdfOpen(bytes){
     .then(doc=>{ if(typeof doc.destroy !== 'function') doc.destroy = ()=>doc.loadingTask.destroy(); return doc; })};
 }
 /* posle pokretanja, ako u Arhivi ima PDF-ova: radnik se sprema unapred (učitava se i pokreće u svojoj niti) */
-/* v397 PRIVREMENO (Zoran 8.12.): merenje pravljenja JPEG-a iz platna na pravom telefonu (Označi, isecanje, sličice, AI stranice).
-   v395 je pokazala: toBlob JPEG 13 s, OffscreenCanvas 0,9 s. Ovde se meri isti posao na tri veličine, četiri načina. Ukloniti posle. */
-async function jpBench(){
-  if(navigator.webdriver) return;   /* ne u testovima */
-  const box = document.createElement('div');
-  box.style.cssText = 'position:fixed;left:6px;right:6px;top:calc(env(safe-area-inset-top) + 6px);z-index:9999;font:11px/1.35 monospace;color:#ffd27a;background:rgba(0,0,0,.88);padding:6px 8px;border-radius:6px;white-space:pre-wrap;pointer-events:none';
-  document.body.appendChild(box);
-  const lines = ['MERENJE JPEG (v397) — traka nestaje sama 2 min posle kraja', 'radi se… (ne diraj aplikaciju ~1 min)'];
-  const show = ()=>{ box.textContent = lines.join('\n'); };
-  show();
-  const T = ()=>performance.now(), sec = (x)=>(x / 1000).toFixed(1);
-  let src = null;
-  try{
-    const im = items.find(i=>i.type === 'image' && !i.deletedAt);
-    if(im) src = await createImageBitmap(await getFileBlob(im, 0));
-  }catch(e){ src = null; }
-  const wsrc = 'onmessage=async e=>{ const {bmp,q}=e.data; const c=new OffscreenCanvas(bmp.width,bmp.height); c.getContext("2d").drawImage(bmp,0,0); bmp.close(); const b=await c.convertToBlob({type:"image/jpeg",quality:q}); postMessage(b.size); }';
-  let wk = null; try{ wk = new Worker(URL.createObjectURL(new Blob([wsrc], {type:'text/javascript'}))); }catch(e){}
-  const viaWorker = (cv, q)=>new Promise(async (res, rej)=>{ if(!wk) return rej(new Error('nema')); const bmp = await createImageBitmap(cv); wk.onmessage = (e)=>res(e.data); wk.onerror = rej; wk.postMessage({bmp, q}, [bmp]); });
-  const make = (w, h, opt)=>{
-    const c = document.createElement('canvas'); c.width = w; c.height = h;
-    const x = c.getContext('2d', opt); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h);
-    if(src) x.drawImage(src, 0, 0, w, h);
-    else{ const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#c33'); g.addColorStop(1, '#36c'); x.fillStyle = g; x.fillRect(0, 0, w, h); }
-    x.fillStyle = '#d00'; x.lineWidth = 8; x.strokeStyle = '#d00'; x.beginPath(); x.ellipse(w / 2, h / 2, w / 4, h / 8, 0, 0, 7); x.stroke();
-    return c;
-  };
-  const sizes = [['stranica 1650×2333', 1650, 2333], ['slika 2400×1800', 2400, 1800], ['sličica 480×640', 480, 640]];
-  lines[1] = 'izvor: ' + (src ? 'tvoja slika' : 'boje');
-  for(const [name, w, h] of sizes){
-    const r = [];
-    try{
-      let c = make(w, h), t = T();
-      await new Promise((res, rej)=>c.toBlob(b=>b ? res(b) : rej(new Error('x')), 'image/jpeg', 0.9)); r.push('sad ' + sec(T() - t)); c.width = 0;
-      c = make(w, h); t = T();
-      try{ const bm = await createImageBitmap(c); const oc = new OffscreenCanvas(w, h); oc.getContext('2d').drawImage(bm, 0, 0); bm.close(); await oc.convertToBlob({type:'image/jpeg', quality:0.9}); r.push('kopija→Offscreen ' + sec(T() - t)); }catch(e){ r.push('Offscreen ne'); }
-      c.width = 0;
-      c = make(w, h, {willReadFrequently:true}); t = T();
-      await new Promise((res, rej)=>c.toBlob(b=>b ? res(b) : rej(new Error('x')), 'image/jpeg', 0.9)); r.push('CPU platno ' + sec(T() - t)); c.width = 0;
-      c = make(w, h); t = T();
-      try{ await viaWorker(c, 0.9); r.push('radnik ' + sec(T() - t)); }catch(e){ r.push('radnik ne'); }
-      c.width = 0;
-    }catch(e){ r.push('greška ' + (e && e.message)); }
-    lines.push(name + ': ' + r.join(' · '));
-    show();
-  }
-  lines.push('GOTOVO — pošalji snimak ekrana');
-  show();
-  setTimeout(()=>box.remove(), 120000);
-  try{ wk && wk.terminate(); src && src.close && src.close(); }catch(e){}
-}
 function pdfWarmUp(){
   if(!window.pdfLibP || window.__pdfLibErr || !items.some(i=>i.type === 'pdf')) return;
   setTimeout(()=>{ window.pdfLibP.then(()=>pdfWorker()).catch(()=>{}); }, 2000);
@@ -30384,7 +30359,7 @@ async function pdfRenderEdited(m, edits, title, pins){
     await page.render({canvasContext:ctx, viewport:vp}).promise;
     edits.filter(e=>m.lines[e.li].p === p).forEach(e=>pdfDrawEdit(ctx, page, vp, m, e));
     (pins || []).filter(x=>x.p === p).forEach(x=>pinDraw(ctx, x, vp));   /* v230: dopisan tekst */
-    const jb = await new Promise(res=>cv.toBlob(res, 'image/jpeg', 0.9));
+    const jb = await canvasBlob(cv, 'image/jpeg', 0.9).catch(()=>null);
     if(!jb) throw new Error('JPEG');
     if(!p){ try{ const t0 = await makeThumb(jb); thumb = t0.tblob || null; }catch(e){ console.error(e); } }
     pages.push(await pdfPageData(jb));
