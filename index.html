@@ -30066,11 +30066,11 @@ function pdfOpen(bytes){
 /* v397 PRIVREMENO (Zoran 8.12.): merenje pravljenja JPEG-a iz platna na pravom telefonu (Označi, isecanje, sličice, AI stranice).
    v395 je pokazala: toBlob JPEG 13 s, OffscreenCanvas 0,9 s. Ovde se meri isti posao na tri veličine, četiri načina. Ukloniti posle. */
 async function jpBench(){
+  if(navigator.webdriver) return;   /* ne u testovima */
   const box = document.createElement('div');
-  box.style.cssText = 'position:fixed;left:6px;right:6px;top:calc(env(safe-area-inset-top) + 6px);z-index:9999;font:11px/1.35 monospace;color:#ffd27a;background:rgba(0,0,0,.88);padding:6px 8px;border-radius:6px;white-space:pre-wrap';
-  box.onclick = ()=>box.remove();
+  box.style.cssText = 'position:fixed;left:6px;right:6px;top:calc(env(safe-area-inset-top) + 6px);z-index:9999;font:11px/1.35 monospace;color:#ffd27a;background:rgba(0,0,0,.88);padding:6px 8px;border-radius:6px;white-space:pre-wrap;pointer-events:none';
   document.body.appendChild(box);
-  const lines = ['MERENJE JPEG (v397) — dodir sklanja', 'radi se… (ne diraj aplikaciju ~1 min)'];
+  const lines = ['MERENJE JPEG (v397) — traka nestaje sama 2 min posle kraja', 'radi se… (ne diraj aplikaciju ~1 min)'];
   const show = ()=>{ box.textContent = lines.join('\n'); };
   show();
   const T = ()=>performance.now(), sec = (x)=>(x / 1000).toFixed(1);
@@ -30111,6 +30111,7 @@ async function jpBench(){
   }
   lines.push('GOTOVO — pošalji snimak ekrana');
   show();
+  setTimeout(()=>box.remove(), 120000);
   try{ wk && wk.terminate(); src && src.close && src.close(); }catch(e){}
 }
 function pdfWarmUp(){
