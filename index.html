@@ -19075,6 +19075,7 @@ function showModalPdf(item, page){
       modalImg.src = u;
       load.hidden = true;
       pdD(pdfFileId(item), 'prik');
+      setTimeout(()=>pdBench(item, pg), 300);
       dfPdfAfterShow();   /* v307 */
       if(pg + 1 < n) pdfPageUrl(item, pg + 1).catch(()=>{});   /* sledeća stranica unapred */
     }, err=>{
@@ -21968,7 +21969,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 394;
+const APP_VERSION = 395;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -30073,13 +30074,39 @@ function pdDiagStart(item){
     const s = (k)=> (k in d) ? (d[k] / 1000).toFixed(1) : '…';
     let port = '?'; try{ port = (_pdfWorker && _pdfWorker.port && _pdfWorker.port.constructor) ? _pdfWorker.port.constructor.name : '-'; }catch(e){}
     el.hidden = false;
-    el.textContent = 'MERENJE PDF (v394)  sada ' + ((performance.now() - d.t0) / 1000).toFixed(1) + ' s\n' +
+    el.textContent = 'MERENJE PDF (v395)  sada ' + ((performance.now() - d.t0) / 1000).toFixed(1) + ' s\n' +
       'u memoriji: ' + (d.kes ? 'da' : 'ne') + ' · radnik: ' + d.rad + ' (' + port + ') · drugi PDF poslovi: ' + d.posl + ' sada, ' + d.posl60 + ' u 60 s\n' +
       'fajl ' + s('fajl') + ' · bajtovi ' + s('bajt') + ' (' + (d.mb || '?') + ' MB) · biblioteka ' + s('lib') + ' · radnik ' + s('rad1') + ' · otvoren ' + s('otv') + '\n' +
-      'strana ' + s('str') + ' · nacrtana ' + s('crt') + ' · slika ' + s('jpg') + ' · prikazana ' + s('prik') + ' · platno ' + (d.pl || '?');
-    if('prik' in d) clearInterval(_pdDiagT);
+      'strana ' + s('str') + ' · nacrtana ' + s('crt') + ' · slika ' + s('jpg') + ' · prikazana ' + s('prik') + ' · platno ' + (d.pl || '?') +
+      (d.bench ? '\nPROBA (s): ' + d.bench : ('prik' in d ? '\nPROBA načina: radi se… (ne zatvaraj)' : ''));
+    if(d.bench) clearInterval(_pdDiagT);
   };
   draw(); _pdDiagT = setInterval(draw, 300);
+}
+/* v395 PRIVREMENO: na istoj stranici meri drugačije načine pravljenja slike (v394 na telefonu: crtanje 0,5 s, JPEG 13 s) */
+async function pdBench(it, n){
+  const d = _pdfDiag; if(!d || d.benchOn) return; d.benchOn = true;
+  const T = ()=>performance.now(), r = [];
+  const sec = (x)=>(x / 1000).toFixed(1);
+  const toB = (c, type, q)=>new Promise((res, rej)=>c.toBlob(b=>b ? res(b) : rej(new Error('x')), type, q));
+  try{
+    const doc = await pdfDocFor(it); const page = await doc.getPage(n + 1);
+    const base = page.getViewport({scale:1}), dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const vp = page.getViewport({scale: Math.min((window.innerWidth * dpr * 1.5) / base.width, 3000 / Math.max(base.width, base.height), 6)});
+    const W = Math.floor(vp.width), H = Math.floor(vp.height);
+    const mk = async (opt)=>{ const c = document.createElement('canvas'); c.width = W; c.height = H; await page.render({canvasContext: c.getContext('2d', opt), viewport: vp}).promise; return c; };
+    let t = T(), c = await mk({willReadFrequently:true}); const a1 = T() - t; t = T(); const b1 = await toB(c, 'image/jpeg', 0.92); r.push('CPU platno: crt ' + sec(a1) + ' jpeg ' + sec(T() - t) + ' (' + Math.round(b1.size / 1024) + ' KB)'); c.width = 0;
+    t = T(); c = await mk(); const a2 = T() - t;
+    t = T(); c.getContext('2d').getImageData(0, 0, W, H); r.push('obično: crt ' + sec(a2) + ' čitanje ' + sec(T() - t));
+    t = T(); c = await mk(); t = T(); await toB(c, 'image/webp', 0.9).then(()=>r.push('webp ' + sec(T() - t)), ()=>r.push('webp ne'));
+    t = T(); c = await mk(); t = T(); await toB(c, 'image/png').then(()=>r.push('png ' + sec(T() - t)), ()=>r.push('png ne'));
+    if(window.OffscreenCanvas){
+      t = T(); const oc = new OffscreenCanvas(W, H); await page.render({canvasContext: oc.getContext('2d'), viewport: vp}).promise; const a3 = T() - t;
+      t = T(); await oc.convertToBlob({type:'image/jpeg', quality:0.92}); r.push('Offscreen: crt ' + sec(a3) + ' jpeg ' + sec(T() - t));
+    }else r.push('Offscreen nema');
+    c.width = 0; page.cleanup();
+  }catch(e){ r.push('greška ' + (e && e.message)); }
+  d.bench = r.join(' · ');
 }
 function pdfWorker(){
   if(!_pdfWorker || _pdfWorker.destroyed){
