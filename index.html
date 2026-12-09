@@ -3140,8 +3140,8 @@ header, body.in-album header{ margin-bottom:0; }
 .sys-panel{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); margin:12px 0 0; border-radius:14px; overflow:hidden; box-sizing:border-box;
   background:linear-gradient(90deg, color-mix(in srgb, var(--brass) 14%, var(--surface-2)), var(--surface-2) 70%);
   border:1px solid color-mix(in srgb, var(--brass) 45%, var(--line)); --sys-sep:color-mix(in srgb, var(--line) 85%, transparent); }
-.sys-cell{ position:relative; min-width:0; height:48px; display:flex; align-items:center; justify-content:flex-start; gap:7px; padding:0 4px 0 14px; margin:0;   /* v262: ikonice u kolonama, jedna ispod druge */
-  border:0; border-radius:0; background:none; color:var(--ink); font-family:var(--font-ui); font-size:13.5px; font-weight:600; line-height:1.12; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.sys-cell{ position:relative; min-width:0; height:48px; display:flex; align-items:center; justify-content:flex-start; gap:var(--sys-gap, 7px); padding:0 4px 0 var(--sys-pl, 14px); margin:0;   /* v262: ikonice u kolonama, jedna ispod druge */
+  border:0; border-radius:0; background:none; color:var(--ink); font-family:var(--font-ui); font-size:var(--sys-fs, 13.5px); font-weight:600; line-height:1.12; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .sys-cell:not(:nth-child(3n+1)){ border-left:1px solid var(--sys-sep); }
 .sys-cell:nth-child(n+4){ border-top:1px solid var(--sys-sep); }
 .sys-cell:active{ background:var(--brass-glow); }
@@ -18225,8 +18225,22 @@ function buildSysPanel(closer){
     };
     nav.appendChild(b);
   });
+  requestAnimationFrame(()=>fitSysPanel(nav));
   return nav;
 }
+/* v407: natpis ne sme da izađe iz polja (engleski „Screenshots“ na telefonu 393 px) — ceo panel jednako manjim slovima,
+   prvo manji levi razmak, pa slova najviše do 10,5 px; reči sa razmakom i dalje idu u dva reda kao do sada */
+function fitSysPanel(nav){
+  if(!nav || !nav.isConnected) return;
+  ['--sys-fs', '--sys-pl', '--sys-gap'].forEach(v=>nav.style.removeProperty(v));
+  const tx = [...nav.querySelectorAll('.sys-tx')], over = ()=>tx.some(e=>e.scrollWidth > e.clientWidth + 0.5);
+  if(!over()) return;
+  nav.style.setProperty('--sys-pl', '9px'); nav.style.setProperty('--sys-gap', '5px');   /* prvo manje praznog prostora, pa tek onda manja slova */
+  let fs = 13.5;
+  while(fs > 10.5 && over()){ fs -= 0.5; nav.style.setProperty('--sys-fs', fs + 'px'); }
+}
+window.addEventListener('resize', rafOnce(()=>document.querySelectorAll('.sys-panel').forEach(fitSysPanel)));
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>document.querySelectorAll('.sys-panel').forEach(fitSysPanel));
 
 function openAlbumContext(catId){
   albumContextTarget = catId;
@@ -21999,7 +22013,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 406;
+const APP_VERSION = 407;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
