@@ -3159,6 +3159,13 @@ html[data-theme="klasicna"] .sys-panel{ background:#fff; border:1px solid var(--
 html[data-theme="klasicna"] .sys-cell{ color:var(--ink); }
 html[data-theme="klasicna"] .sys-ic{ color:var(--accent); }
 html[data-theme="klasicna"] .sys-cell:active{ background:var(--brass-glow); }
+/* v406 (Zoran): „Bez albuma“ diskretno istaknut (vraćeno iz v178, izgubljeno u v261) — tanka linija sleva, blaga podloga, deblja slova; boja = boja ikonica teme */
+html[data-theme="banka"] .sys-panel{ --sys-hl:#A8873F; }
+html[data-theme="koza"] .sys-panel{ --sys-hl:#1F3A2E; }
+html[data-theme="klasicna"] .sys-panel{ --sys-hl:var(--accent); }
+html .sys-cell[data-sys="inbox"]{ background:linear-gradient(90deg, color-mix(in srgb, var(--sys-hl, var(--brass)) 18%, transparent), color-mix(in srgb, var(--sys-hl, var(--brass)) 4%, transparent));
+  box-shadow:inset 3px 0 0 var(--sys-hl, var(--brass)); font-weight:700; }
+html .sys-cell[data-sys="inbox"]:active{ background:var(--brass-glow); }
 .sys-info{ margin:8px 0 2px; }
 /* v261: u sistemskom folderu ne seče se naziv: kad red putanje ne staje, prvo se skloni broj stavki */
 #pathZone .path-bar.cnt-short .path-count .pc-w{ display:none; }
@@ -21987,7 +21994,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 405;
+const APP_VERSION = 406;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
