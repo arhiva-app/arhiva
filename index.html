@@ -18689,7 +18689,7 @@ function buildCard(item, indexNumber){
 /* v303 (K9): veliki spisak (album, pretraga) crta se u delovima — prvih LZ_FIRST kartica odmah, ostalo kad se lista približi kraju
    (IntersectionObserver). Ranije se crtalo sve odjednom: 5.000 stavki, pretraga jednog slova ~12 s na sporijem telefonu.
    Ko traži karticu koje još nema (otkrij stavku, istakni premeštene, dug pritisak) zove lzAll(). currentGalleryItems je uvek ceo spisak. */
-const LZ_FIRST = 120, LZ_STEP = 120;
+const LZ_FIRST = 120, LZ_STEP = 40;   /* v409 (D1 N2): dopuna po 40 (ranije 120) — pri brzom listanju zastoj ~77 ms umesto ~190 ms (CPU ×4, 5.000 stavki) */
 let _lz = null;
 function lzStop(){ if(_lz && _lz.io) _lz.io.disconnect(); if(_lz && _lz.sent) _lz.sent.remove(); _lz = null; }
 function lzStart(wrap, gen){
@@ -22026,7 +22026,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 408;
+const APP_VERSION = 409;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
