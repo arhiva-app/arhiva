@@ -56,7 +56,7 @@
     window.ARHIVA_PRECICA = {
       podrzano: function(){ return Pr.podrzano(); },
       napravi: function(o){ return Pr.napravi(o); },
-      prikvacena: function(id){ return Pr.prikvacena({ id: id }); },   /* v197; stariji APK: greška → Arhiva ne proverava */
+      prikvacena: function(id, album){ return Pr.prikvacena({ id: id, album: !!album }); },   /* v411: album */   /* v197; stariji APK: greška → Arhiva ne proverava */
       dozvole: function(){ return Pr.dozvole(); },
       poslednji: function(lista){ try{ return Pr.poslednji({ lista: lista }).catch(function(e){ console.error('arhiva-native poslednji', e); }); }catch(e){ return Promise.resolve(); } },
       cekaj: function(){ return Pr.cekaj(); },
