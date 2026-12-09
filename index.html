@@ -4473,7 +4473,7 @@ const I18N = {
     barShortcut: 'Prečica', scOnlyOne: 'Prečica se pravi za jednu stavku: izaberi samo jednu.',
     scNoName: 'Bez naziva', scSent: 'Prečica je poslata na početni ekran.', scFail: 'Prečica nije napravljena.',
     scNoSupport: 'Ovaj telefon ne dozvoljava prečice na početnom ekranu.', scInTrash: 'Stavka sa ove prečice je u korpi (Podešavanja → Korpa).',
-    scGone: 'Stavka sa ove prečice je obrisana iz Life Archive.', scMade: 'Prečica je napravljena.', scChecking: 'Pravim prečicu…', scNoTitle: 'Prečica nije napravljena',
+    scGone: 'Stavka sa ove prečice je obrisana iz Life Archive.', scDisabledMsg: 'Ovaj dokument je obrisan iz Life Archive.', scMade: 'Prečica je napravljena.', scChecking: 'Pravim prečicu…', scNoTitle: 'Prečica nije napravljena',
     scNoXi: 'Telefon nije dodao prečicu. Xiaomi traži da aplikaciji Life Archive dozvoliš prečice: dodirni „Otvori dozvole“, pa u podešavanjima Life Archive uključi „Prečice na početnom ekranu“ (obično pod „Ostale dozvole“). Zatim ponovo dodirni „Prečica“.',
     scNoOther: 'Telefon nije dodao prečicu. Dodirni „Otvori dozvole“ i proveri dozvole Life Archive, pa ponovo dodirni „Prečica“.',
     scOpenPerm: 'Otvori dozvole', mbUnlock: 'Otključaj', renMoreHint: 'Novi naziv stavke',
@@ -5298,7 +5298,7 @@ const I18N = {
     barShortcut: 'Shortcut', scOnlyOne: 'A shortcut is made for one item: select just one.',
     scNoName: 'Untitled', scSent: 'The shortcut was sent to the home screen.', scFail: 'The shortcut was not created.',
     scNoSupport: 'This phone does not allow home screen shortcuts.', scInTrash: 'The item of this shortcut is in the trash (Settings → Trash).',
-    scGone: 'The item of this shortcut was deleted from Life Archive.', scMade: 'The shortcut was created.', scChecking: 'Creating the shortcut…', scNoTitle: 'The shortcut was not created',
+    scGone: 'The item of this shortcut was deleted from Life Archive.', scDisabledMsg: 'This document was deleted from Life Archive.', scMade: 'The shortcut was created.', scChecking: 'Creating the shortcut…', scNoTitle: 'The shortcut was not created',
     scNoXi: 'The phone did not add the shortcut. Xiaomi requires you to allow shortcuts for Life Archive: tap “Open permissions”, then in Life Archive’s settings turn on “Home screen shortcuts” (usually under “Other permissions”). Then tap “Shortcut” again.',
     scNoOther: 'The phone did not add the shortcut. Tap “Open permissions” and check Life Archive’s permissions, then tap “Shortcut” again.',
     scOpenPerm: 'Open permissions', mbUnlock: 'Unlock', renMoreHint: 'A new name for the item',
@@ -6406,6 +6406,7 @@ I18N.de = {
 "scNoSupport": "Dieses Telefon erlaubt keine Verknüpfungen auf dem Startbildschirm.",
 "scInTrash": "Das Element dieser Verknüpfung liegt im Papierkorb (Einstellungen → Papierkorb).",
 "scGone": "Das Element dieser Verknüpfung wurde aus Life Archive gelöscht.",
+"scDisabledMsg": "Dieses Dokument wurde aus Life Archive gelöscht.",
 "scMade": "Die Verknüpfung wurde erstellt.",
 "scChecking": "Verknüpfung wird erstellt…",
 "scNoTitle": "Die Verknüpfung wurde nicht erstellt",
@@ -8186,6 +8187,7 @@ I18N.es = {
 "scNoSupport": "Este teléfono no permite accesos directos en la pantalla de inicio.",
 "scInTrash": "El elemento de este acceso directo está en la papelera (Ajustes → Papelera).",
 "scGone": "El elemento de este acceso directo se eliminó de Life Archive.",
+"scDisabledMsg": "Este documento se eliminó de Life Archive.",
 "scMade": "Se creó el acceso directo.",
 "scChecking": "Creando el acceso directo…",
 "scNoTitle": "No se creó el acceso directo",
@@ -9966,6 +9968,7 @@ I18N.fr = {
 "scNoSupport": "Ce téléphone n’autorise pas les raccourcis sur l’écran d’accueil.",
 "scInTrash": "L’élément de ce raccourci est dans la corbeille (Réglages → Corbeille).",
 "scGone": "L’élément de ce raccourci a été supprimé de Life Archive.",
+"scDisabledMsg": "Ce document a été supprimé de Life Archive.",
 "scMade": "Le raccourci a été créé.",
 "scChecking": "Création du raccourci…",
 "scNoTitle": "Le raccourci n’a pas été créé",
@@ -11746,6 +11749,7 @@ I18N.it = {
 "scNoSupport": "Questo telefono non consente scorciatoie nella schermata Home.",
 "scInTrash": "L’elemento di questa scorciatoia è nel cestino (Impostazioni → Cestino).",
 "scGone": "L’elemento di questa scorciatoia è stato eliminato da Life Archive.",
+"scDisabledMsg": "Questo documento è stato eliminato da Life Archive.",
 "scMade": "La scorciatoia è stata creata.",
 "scChecking": "Creazione della scorciatoia…",
 "scNoTitle": "La scorciatoia non è stata creata",
@@ -13494,6 +13498,7 @@ I18N.hr = {
 "scNoSupport": "Ovaj telefon ne dopušta prečace na početnom zaslonu.",
 "scInTrash": "Stavka s ovog prečaca je u košu (Postavke → Koš).",
 "scGone": "Stavka s ovog prečaca izbrisana je iz Life Archive.",
+"scDisabledMsg": "Ovaj dokument izbrisan je iz Life Archive.",
 "scMade": "Prečac je izrađen.",
 "scChecking": "Izrađujem prečac…",
 "scNoTitle": "Prečac nije izrađen",
@@ -17922,7 +17927,8 @@ function appendAlbumGroups(container, cats, onOpen){
    a merenje putanje natera Chrome da izračuna stranicu, pa ekran skoči na vrh. Posle osvežavanja ekran se vraća gde je bio. */
 let _rView = null, _swKeep = null;
 function render(){
-  if(_bkLoaded) bkSinceTouch();   /* v207: dan prve stavke (za traku-podsetnik), tek kad su podaci učitani */
+  if(_bkLoaded) bkSinceTouch();
+  scSyncSoon();   /* v410: prečice na početnom ekranu (posle preimenovanja, brisanja…) */   /* v207: dan prve stavke (za traku-podsetnik), tek kad su podaci učitani */
   const y = window.scrollY, view = String(currentFolder) + '|' + (searchOpen ? 1 : 0);
   _renderView();
   const now = String(currentFolder) + '|' + (searchOpen ? 1 : 0);
@@ -22026,7 +22032,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 409;
+const APP_VERSION = 410;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -33568,7 +33574,7 @@ async function scPin(item){
   const xi = /xiaomi|redmi|poco/i.test(info.proizvodjac || '');
   let r = {};
   if(info.podrzano !== false){
-    try{ r = (await n.napravi({id:item.id, naziv:itemShownName(item) || t('scNoName'), slika:await scIcon(item)})) || {}; }
+    try{ r = (await n.napravi({id:item.id, naziv:itemShownName(item) || t('scNoName'), slika:await scIcon(item), f:(item.pages[0] && item.pages[0].file) || ''})) || {}; }
     catch(e){ console.error('precica', e); r = {ok:false}; }
   }
   toastPersist(t('scChecking'));   /* v198: odmah se vidi da se nešto dešava */
@@ -33699,12 +33705,38 @@ async function scFromShortcut(){
   if(item){ openFromSearch(item); return; }
   showNote(trash.some(x=>x.id === r.id) ? t('scInTrash') : t('scGone'), 6000);
 }
+/* v410 (D1 N5): prečice na početnom ekranu prate Arhivu — preimenovan dokument ili nova prva strana → nov naziv i sličica;
+   trajno obrisan → prečica posivi i pri dodiru Android pokaže poruku (ukloniti je može samo korisnik); u korpi ostaje kakva je
+   (dodir → „u korpi“); vraćen (korpa, kopija) → ponovo radi. Proverava se posle izmena (render), samo dok se Arhiva vidi. */
+var _scSyncT = 0, _scSyncBusy = false;   /* var: render() ga zove i pre ovog dela skripte */
+function scSyncSoon(){ if(!scNative()) return; clearTimeout(_scSyncT); _scSyncT = setTimeout(scSync, 2500); }
+function scLab(s){ s = String(s || '').trim() || 'Life Archive'; return s.length > 25 ? s.slice(0, 25) : s; }   /* kao u dodatku (setShortLabel) */
+async function scSync(){
+  const n = scNative();
+  if(!n || !n.prikvacene || !itemsReady || _scSyncBusy || document.hidden) return;
+  _scSyncBusy = true;
+  try{
+    const r = await n.prikvacene(), lista = (r && Array.isArray(r.lista)) ? r.lista : [];
+    const osvezi = [], ugasi = [];
+    for(const p of lista){
+      const it = items.find(i=>i.id === p.id);
+      if(it){
+        const naziv = itemShownName(it) || t('scNoName'), f = (it.pages[0] && it.pages[0].file) || '';
+        if(!p.ukljucena || p.naziv !== scLab(naziv) || (p.f || '') !== f) osvezi.push({id:it.id, naziv, slika:await scIcon(it), f});
+      }else if(p.ukljucena && !trash.some(x=>x.id === p.id)) ugasi.push(p.id);
+    }
+    if(osvezi.length || ugasi.length) await n.uskladi({osvezi, ugasi, poruka:t('scDisabledMsg')});
+  }catch(e){ console.error('precice uskladi', e); }   /* stariji APK nema prikvacene/uskladi */
+  finally{ _scSyncBusy = false; }
+}
 function scBoot(){
   const n = scNative();
   if(!n) return;
   n.naStavku(()=>scFromShortcut());
   scFromShortcut();
   scRecentPush();
+  scSyncSoon();
+  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'visible') scSyncSoon(); });
   /* odlazak iz Arhive (npr. na početni ekran): spisak na ikonici usklađen (brisanja, zaključavanje) */
   document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'hidden') scRecentPush(); });
 }

@@ -60,6 +60,8 @@
       dozvole: function(){ return Pr.dozvole(); },
       poslednji: function(lista){ try{ return Pr.poslednji({ lista: lista }).catch(function(e){ console.error('arhiva-native poslednji', e); }); }catch(e){ return Promise.resolve(); } },
       cekaj: function(){ return Pr.cekaj(); },
+      prikvacene: function(){ return Pr.prikvacene(); },   /* v410: stariji APK — greška, Arhiva ne usklađuje */
+      uskladi: function(o){ return Pr.uskladi(o); },
       naStavku: function(fn){ try{ Pr.addListener('stavka', fn); }catch(e){ console.error('arhiva-native stavka', e); } }
     };
   }
