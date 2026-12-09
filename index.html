@@ -16389,8 +16389,9 @@ function itemFromRecord(r){
     type: (r.kind === 'image' || !r.kind) && Array.isArray(r.pages) && r.pages[0] && /^video\//i.test(r.pages[0].mime || '') ? 'video' : (r.kind || 'image'),   /* v322: popravka videa koji je stigao kao „slika“ */
     pages: Array.isArray(r.pages) ? r.pages : [], ts: r.createdAt || 0, updatedAt: r.updatedAt || 0,
     validUntil: r.validUntil || null, validNote: r.validNote || null, remind: remClean(r.remind), lang: r.lang || null, derivedFrom: r.derivedFrom || null,
-    sourceSig: r.sourceSig || null, hasText: !!r.hasText, thumb: ''
+    sourceSig: r.sourceSig || null, hasText: !!r.hasText
   };
+  Object.defineProperty(it, 'thumb', TH_PROP);   /* v408: bez sličice dok setThumbUrl ne dobije blob */
   if(r.ext) it.ext = r.ext;
   if(r.gps) it.gps = r.gps;
   if(r.marks) it.marks = mkMarksClean(r.marks);   /* v363 */
@@ -16402,10 +16403,22 @@ function itemFromRecord(r){
   if(Array.isArray(r.sources) && r.sources.length) it.sources = r.sources.slice();
   return it;
 }
+/* v408 (D1 N1): adresa sličice (blob:) pravi se tek kad je nešto prvi put zatraži (kartica na ekranu, korica, pregled).
+   Ranije se pri pokretanju pravila za SVAKU stavku: 5.000 stavki = ~4 s od ~5,4 s pokretanja (CPU ×4).
+   `it.thumb` ostaje isti string kao do sada (getter, nije nabrojiv → ne ide u kopije objekta ni JSON); provera bez pravljenja adrese: hasThumb(). */
+const _thBlob = new WeakMap(), _thUrl = new WeakMap();
+const TH_PROP = {configurable:true, enumerable:false,
+  get(){ let u = _thUrl.get(this); if(u) return u; const b = _thBlob.get(this); if(!b) return ''; u = URL.createObjectURL(b); _thUrl.set(this, u); return u; },
+  set(v){ if(!v) setThumbUrl(this, null); }};
 function setThumbUrl(item, blob){
-  if(item.thumb){ try{ URL.revokeObjectURL(item.thumb); }catch(e){} }
-  item.thumb = blob ? URL.createObjectURL(blob) : '';
+  const old = _thUrl.get(item); if(old){ try{ URL.revokeObjectURL(old); }catch(e){} }
+  _thUrl.delete(item);
+  if(blob) _thBlob.set(item, blob); else _thBlob.delete(item);
+  const d = Object.getOwnPropertyDescriptor(item, 'thumb');
+  if(!d || !d.get) Object.defineProperty(item, 'thumb', TH_PROP);
 }
+function hasThumb(it){ return _thBlob.has(it); }
+function thumbBlobOf(it){ return _thBlob.get(it) || null; }
 /* Čuvanje podataka o dokumentu (ime, album, korpa…). Ime ostaje zbog postojećih poziva. */
 async function idbPut(item){
   item.updatedAt = Date.now();
@@ -16662,7 +16675,7 @@ async function ensureMissingThumbs(){
   if(_thumbFixRunning) return;
   _thumbFixRunning = true;
   try{
-    const todo = items.concat(trash).filter(it=>(it.type === 'image' || it.type === 'video') && !it.thumb && it.pages[0] && !it._thumbFailed);
+    const todo = items.concat(trash).filter(it=>(it.type === 'image' || it.type === 'video') && !hasThumb(it) && it.pages[0] && !it._thumbFailed);
     for(const it of todo){
       try{
         const blob = await getFileBlob(it);
@@ -16679,10 +16692,10 @@ async function ensureMissingThumbs(){
     /* v268: postojeće crne sličice videa (napravljene pre v268) — jednom po pokretanju se provere i, ako ima svetlijeg kadra, zamene */
     /* v300 (K7): proverene se pamte na ovom uređaju (po fajlu videa) — ranije se SVAKI video proveravao pri SVAKOM pokretanju */
     let fixed = 0, done = vtDoneSet(), added = 0;
-    for(const it of items.filter(i=>i.type === 'video' && i.thumb && i.pages[0] && !_vtChecked.has(i.id) && !done.has(i.pages[0].file))){
+    for(const it of items.filter(i=>i.type === 'video' && hasThumb(i) && i.pages[0] && !_vtChecked.has(i.id) && !done.has(i.pages[0].file))){
       _vtChecked.add(it.id);
       try{
-        if(await blobDark(await (await fetch(it.thumb)).blob())){
+        if(await blobDark(thumbBlobOf(it))){
           const r = await videoThumb(await getFileBlob(it));
           if(r && !r.dark){ await Skladiste.upisi({thumbs:[{id:it.pages[0].file, blob:r.tblob}]}); setThumbUrl(it, r.tblob); fixed++; }
         }
@@ -16730,7 +16743,7 @@ async function pdfThumbBlob(it){
 let pdfDelay = 3000;
 async function pdfThumbsMissing(delay){
   const wait = (ms)=>new Promise(r=>setTimeout(r, ms));
-  const todo = ()=>items.concat(trash).find(it=>it.type === 'pdf' && !it.thumb && it.pages[0] && !pdfNoThumbSet().has(it.pages[0].file));
+  const todo = ()=>items.concat(trash).find(it=>it.type === 'pdf' && !hasThumb(it) && it.pages[0] && !pdfNoThumbSet().has(it.pages[0].file));
   if(!todo() || !window.pdfLibP) return;
   if(delay) await wait(delay);
   pdfDelay = 300;
@@ -16742,7 +16755,7 @@ async function pdfThumbsMissing(delay){
     try{
       const blob = await pdfThumbBlob(it);
       await Skladiste.upisi({thumbs:[{id:f, blob}]});
-      if(!it.thumb) setThumbUrl(it, blob);
+      if(!hasThumb(it)) setThumbUrl(it, blob);
       n++;
       clearTimeout(rt); rt = setTimeout(render, 500);
     }catch(e){
@@ -22013,7 +22026,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 407;
+const APP_VERSION = 408;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
