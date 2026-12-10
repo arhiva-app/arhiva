@@ -62,6 +62,11 @@
       cekaj: function(){ return Pr.cekaj(); },
       prikvacene: function(){ return Pr.prikvacene(); },   /* v410: stariji APK — greška, Arhiva ne usklađuje */
       uskladi: function(o){ return Pr.uskladi(o); },
+      /* v413: kamera (pre „Slikaj“) i mirovanje neaktivne aplikacije; stariji APK — greška, Arhiva radi kao pre */
+      stanjeKamere: function(){ return Pr.checkPermissions().then(function(r){ return (r && r.kamera) || 'prompt'; }); },
+      dozvolaKamere: function(){ return Pr.dozvolaKamere(); },
+      mirovanje: function(){ return Pr.mirovanje().then(function(r){ return (r && r.stanje) || 'nema'; }); },
+      mirovanjeIskljuci: function(){ return Pr.mirovanjeIskljuci().then(function(r){ return (r && r.stanje) || 'nema'; }); },
       naStavku: function(fn){ try{ Pr.addListener('stavka', fn); }catch(e){ console.error('arhiva-native stavka', e); } }
     };
   }
