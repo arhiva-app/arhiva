@@ -22517,7 +22517,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 419;
+const APP_VERSION = 420;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -23520,7 +23520,7 @@ function openSettingsSub(which){
       '<div class="settings-hint">'+escapeHtml(t('expSetHint1'))+'</div>'+
       (obNative() ? '<div id="obSet">'+obSettingsHtml()+'</div>' : '<div class="settings-hint">'+escapeHtml(t('expSetHint2'))+'</div>');
   }else if(which === 'ai'){
-    title = t('aiTile'); _aiStage = 'main';
+    title = t('aiTile'); _aiStage = 'main'; _aiSetup = false;   /* v420: svaki ulazak = sadašnje stanje, ne zaostala „Promeni ključ“ */
     body = aiSettingsHtml();
   }else if(which === 'guide'){
     title = t('guideTile');
@@ -33534,9 +33534,12 @@ async function aiTryKey(v){
     aiConsentGive();
   }
   aiLsSet(AI_LS_KEY, v);
-  _aiSetup = false; _aiStage = 'main';
+  const wasSetup = _aiSetup;
+  _aiStage = 'main';
   toast(t('aiKeyOn'));
-  if(_aiFrom){ requestClose(); return; }   /* došao iz AI radnje: nazad tamo, AI sad radi */
+  if(_aiFrom){ _aiSetup = false; requestClose(); return; }   /* došao iz AI radnje: nazad tamo, AI sad radi */
+  if(wasSetup){ requestClose(); return; }   /* v420: skida korak „Promeni ključ“ → „AI je uključen“ */
+  _aiSetup = false;
   aiRefreshSettings();
 }
 async function aiTierInfo(){
@@ -33572,8 +33575,10 @@ function aiWireSettings(){
     aiTryKey(v);
   };
   if($('aiTierRow')) $('aiTierRow').onclick = aiTierInfo;
-  if($('aiKeepKey')) $('aiKeepKey').onclick = ()=>{ _aiSetup = false; _aiStage = 'main'; aiRefreshSettings(); };
-  if($('aiKeyChange')) $('aiKeyChange').onclick = ()=>{ _aiSetup = true; _aiStage = 'main'; aiRefreshSettings(); };
+  if($('aiKeepKey')) $('aiKeepKey').onclick = ()=>requestClose();   /* skida korak „Promeni ključ“ */
+  /* v420 (Zoran 11.12.): „Promeni ključ“ je svoj korak nazad — Nazad (‹ ili telefon) i „Zadrži sadašnji ključ“ vraćaju na „AI je uključen“ */
+  if($('aiKeyChange')) $('aiKeyChange').onclick = ()=>{ _aiSetup = true; _aiStage = 'main'; aiRefreshSettings(); settingsScreen.scrollTop = 0;
+    pushBack(()=>{ if(!_aiSetup) return; _aiSetup = false; _aiStage = 'main'; const h = settingsPanel.querySelector('.set-title'); if(h) h.textContent = t('aiTile'); aiRefreshSettings(); }); };
   if($('aiKeyShared')) $('aiKeyShared').onclick = ()=>{ const v = aiSharedKey(); if(v) aiTryKey(v); };
   if($('aiKeyDel')) $('aiKeyDel').onclick = async ()=>{
     const yes = await askConfirm({icon:'🗑️', title:t('aiDelT'), text:t('aiDelTx'), okIcon:'🗑️', okLabel:t('aiSetDelete')});
