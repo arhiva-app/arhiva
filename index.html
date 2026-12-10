@@ -22054,7 +22054,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 411;
+const APP_VERSION = 412;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -33743,6 +33743,8 @@ async function scFromShortcut(){
   if(r.vrsta === 'vidzet-uredi' || (r.vrsta === 'vidzet' && r.id === '-')){ vzOpenEdit(true); return; }   /* v216: „Uredi ›“ sa prozora vidžeta */
   if(r.vrsta === 'album'){   /* v411: prečica albuma (posle PIN-a) */
     const cat = catById(r.id);
+    /* v412 (Zoran 10.12.): već si u tom albumu (i u slici iz njega) → ostaje sve kako je; ranije je zatvaralo otvorenu sliku */
+    if(cat && currentFolder === cat.id) return;
     if(cat) navToAlbum(cat.id); else showNote(t('scAlbGone'), 6000);
     return;
   }
@@ -33751,6 +33753,7 @@ async function scFromShortcut(){
     if(it){ vzOpenWidgetDoc(it); return; }
   }
   const item = items.find(i=>i.id === r.id);
+  if(item && modalBg.classList.contains('open') && modalItemId === item.id) return;   /* v412: ta stavka je već otvorena — ostaje na istom mestu (ista strana, uvećanje) */
   if(item){ openFromSearch(item); return; }
   showNote(trash.some(x=>x.id === r.id) ? t('scInTrash') : t('scGone'), 6000);
 }
