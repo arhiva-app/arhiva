@@ -16,7 +16,8 @@
    12) v272 praćene fascikle (dodatak Fascikle; blok FASCIKLE u Arhivi)
    13) v315 skener dokumenata (dodatak Skener; skScan u Arhivi)
    14) v316 tekst iz slike (dodatak Tekst; blok TEKST IZ SLIKE u Arhivi)
-   15) v339 tip mreže za „Drive samo preko Wi-Fi“ (dodatak Network) */
+   15) v339 tip mreže za „Drive samo preko Wi-Fi“ (dodatak Network)
+   16) v415 AI ključ: otvori AI Studio, nalepi ključ (dodatak Spoljno) */
 (function(){
   var C = window.Capacitor;
   if(!(C && C.isNativePlatform && C.isNativePlatform())) return;
@@ -119,6 +120,15 @@
         await uKes(blob, putanja);
         return await Tk.procitaj({ putanja: putanja });
       }
+    };
+  }
+
+  /* 16) v415 AI ključ: otvori Google AI Studio u pregledaču telefona, pročitaj ključ iz privremene memorije na dodir „Nalepi ključ“ */
+  if(C.isPluginAvailable && C.isPluginAvailable('Spoljno')){
+    var Sp = reg('Spoljno');
+    window.ARHIVA_SPOLJNO = {
+      otvori: function(url){ return Sp.otvori({ url: url }); },
+      nalepi: function(){ return Sp.nalepi().then(function(r){ return (r && r.tekst) || ''; }); }
     };
   }
 
