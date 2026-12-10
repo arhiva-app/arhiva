@@ -798,6 +798,11 @@ html .searchbar .deep-search-toggle{ min-height:40px; font-size:13px; padding:0 
 .ai-on{ padding:14px; }
 .ai-on-t{ font:600 18px var(--font-title); color:var(--accent); }
 .ai-on-s{ font-size:14px; color:var(--ink-dim); margin-top:4px; }
+.ai-how-link{ margin-top:10px; background:none; border:none; padding:6px 0; color:var(--accent); font:600 15px var(--font-ui); cursor:pointer; text-align:left; }
+.ai-how{ display:flex; flex-direction:column; gap:16px; margin:4px 0 14px; }
+.ai-how-f{ margin:0; }
+.ai-how-f img{ display:block; width:100%; max-width:420px; border-radius:12px; border:1px solid var(--line); }
+.ai-how-f figcaption{ font-size:14.5px; line-height:1.4; color:var(--ink); margin-bottom:8px; text-align:left; }
 .settings-field{ padding:12px 14px; border-bottom:1px solid var(--line); }
 .settings-field:last-child{ border-bottom:none; }
 .set-num-card{ display:flex; align-items:center; }
@@ -4789,16 +4794,16 @@ const I18N = {
     aiHaveKey: "Već imam ključ — upiši ga",
     aiTierRow: "Besplatan ili plaćeni ključ?",
     aiClipEmpty: "Nije pronađen ključ za nalepljivanje. Kopiraj ga u Google AI Studio ili ga upiši ovde.",
-    aiKeyOkT: "Ključ radi ✓",
+    aiKeyOkT: "Ključ radi",
     aiKeyOkDoc: "Ključ ••••{k} · {m}",
     aiKeyOkBtn: "Prihvatam — uključi AI",
     aiKeyOn: "AI je uključen.",
-    aiOnT: "✓ AI je uključen",
+    aiOnT: "AI je uključen",
     aiOnSub: "Ključ ••••{k} · {m}",
     aiChange: "Promeni ključ",
     aiChangeKeep: "Zadrži sadašnji ključ",
     aiDelT: "Obrisati ključ?",
-    aiDelTx: "AI neće raditi dok ne nalepiš nov ključ. Obrade i trošak ostaju zapisani.",
+    aiDelTx: "AI neće raditi dok ne nalepiš ključ. Ključ ostaje u tvom Google AI Studio — kad ti zatreba, kopiraj ga ponovo i nalepi. Obrade i trošak ostaju zapisani.",
     aiTierT: "Besplatan ili plaćeni ključ",
     aiTierFreeH: "Besplatan",
     aiTierFree: "Ništa ne košta. Google ograničava broj obrada i sme da koristi poslato za unapređenje svojih proizvoda; to mogu da čitaju i ljudi.",
@@ -4808,6 +4813,12 @@ const I18N = {
     aiTierSame: "Prelazak na plaćeni nivo ne menja ključ — u Life Archive ne treba ništa da menjaš.",
     aiTierSeeH: "Gde se vidi nivo",
     aiTierSee: "Life Archive ne može da vidi koji nivo imaš. To piše u Google AI Studio, na stranici „Projects“.",
+    aiHowRow: "Pogledaj kako (slike)",
+    aiHowT: "Kako se pravi ključ",
+    aiHow1: "Dodirni „Create API key“.",
+    aiHow2: "Dodirni „Create key“ — ime i projekat ostavi kako jesu.",
+    aiHow3: "Dodirni ikonicu za kopiranje pored „API Key“. Ništa se ne vidi — ključ je ipak kopiran.",
+    aiHow4: "Dodirni ✕ gore levo da se vratiš u Life Archive, pa „Nalepi ključ“.",
     guideTile: 'Uputstvo',
     errTitle: 'Dnevnik grešaka',
     errLead: 'Greške koje su se desile na ovom telefonu. Kad nešto ne radi kako treba, dodirni „kopiraj dnevnik“ i nalepi tekst u čet sa Claude-om.',
@@ -5647,16 +5658,16 @@ const I18N = {
     aiHaveKey: "I already have a key — enter it",
     aiTierRow: "Free or paid key?",
     aiClipEmpty: "No key found to paste. Copy it in Google AI Studio or enter it here.",
-    aiKeyOkT: "The key works ✓",
+    aiKeyOkT: "The key works",
     aiKeyOkDoc: "Key ••••{k} · {m}",
     aiKeyOkBtn: "I agree — turn on AI",
     aiKeyOn: "AI is on.",
-    aiOnT: "✓ AI is on",
+    aiOnT: "AI is on",
     aiOnSub: "Key ••••{k} · {m}",
     aiChange: "Change key",
     aiChangeKeep: "Keep the current key",
     aiDelT: "Delete the key?",
-    aiDelTx: "AI will not work until you paste a new key. Processing history and cost stay recorded.",
+    aiDelTx: "AI will not work until you paste a key. The key stays in your Google AI Studio — when you need it, copy it again and paste it. Processing history and cost stay recorded.",
     aiTierT: "Free or paid key",
     aiTierFreeH: "Free",
     aiTierFree: "Costs nothing. Google limits the number of requests and may use what you send to improve its products; people may also read it.",
@@ -5666,6 +5677,12 @@ const I18N = {
     aiTierSame: "Switching to the paid tier does not change the key — nothing to change in Life Archive.",
     aiTierSeeH: "Where to see your tier",
     aiTierSee: "Life Archive cannot see which tier you have. It is shown in Google AI Studio, on the “Projects” page.",
+    aiHowRow: "See how (pictures)",
+    aiHowT: "How to create a key",
+    aiHow1: "Tap “Create API key”.",
+    aiHow2: "Tap “Create key” — leave the name and project as they are.",
+    aiHow3: "Tap the copy icon next to “API Key”. Nothing visible happens — the key is copied anyway.",
+    aiHow4: "Tap ✕ at the top left to return to Life Archive, then “Paste key”.",
     guideTile: 'Guide',
     errTitle: 'Error log',
     errLead: 'Errors that happened on this phone. When something does not work right, tap “copy log” and paste the text into the chat with Claude.',
@@ -7035,16 +7052,16 @@ I18N.de = {
 "aiHaveKey": "Ich habe schon einen Schlüssel – eingeben",
 "aiTierRow": "Kostenloser oder kostenpflichtiger Schlüssel?",
 "aiClipEmpty": "Kein Schlüssel zum Einfügen gefunden. Kopiere ihn in Google AI Studio oder gib ihn hier ein.",
-"aiKeyOkT": "Der Schlüssel funktioniert ✓",
+"aiKeyOkT": "Der Schlüssel funktioniert",
 "aiKeyOkDoc": "Schlüssel ••••{k} · {m}",
 "aiKeyOkBtn": "Ich stimme zu – KI einschalten",
 "aiKeyOn": "Die KI ist eingeschaltet.",
-"aiOnT": "✓ KI ist eingeschaltet",
+"aiOnT": "KI ist eingeschaltet",
 "aiOnSub": "Schlüssel ••••{k} · {m}",
 "aiChange": "Schlüssel ändern",
 "aiChangeKeep": "Aktuellen Schlüssel behalten",
 "aiDelT": "Schlüssel löschen?",
-"aiDelTx": "Die KI funktioniert erst wieder, wenn du einen neuen Schlüssel einfügst. Verlauf und Kosten bleiben gespeichert.",
+"aiDelTx": "Die KI funktioniert erst wieder, wenn du einen Schlüssel einfügst. Der Schlüssel bleibt in deinem Google AI Studio – wenn du ihn brauchst, kopiere ihn erneut und füge ihn ein. Verlauf und Kosten bleiben gespeichert.",
 "aiTierT": "Kostenloser oder kostenpflichtiger Schlüssel",
 "aiTierFreeH": "Kostenlos",
 "aiTierFree": "Kostet nichts. Google begrenzt die Zahl der Anfragen und darf Gesendetes zur Verbesserung seiner Produkte verwenden; auch Menschen können es lesen.",
@@ -7054,6 +7071,12 @@ I18N.de = {
 "aiTierSame": "Der Wechsel zur kostenpflichtigen Stufe ändert den Schlüssel nicht – in Life Archive musst du nichts ändern.",
 "aiTierSeeH": "Wo du die Stufe siehst",
 "aiTierSee": "Life Archive kann nicht sehen, welche Stufe du hast. Das steht in Google AI Studio auf der Seite „Projects“.",
+"aiHowRow": "So geht’s (Bilder)",
+"aiHowT": "So erstellst du einen Schlüssel",
+"aiHow1": "Tippe auf „Create API key“.",
+"aiHow2": "Tippe auf „Create key“ – Name und Projekt bleiben, wie sie sind.",
+"aiHow3": "Tippe auf das Kopiersymbol neben „API Key“. Sichtbar passiert nichts – der Schlüssel ist trotzdem kopiert.",
+"aiHow4": "Tippe oben links auf ✕, um zu Life Archive zurückzukehren, dann auf „Schlüssel einfügen“.",
 "guideTile": "Anleitung",
 "errTitle": "Fehlerprotokoll",
 "errLead": "Fehler, die auf diesem Telefon aufgetreten sind. Wenn etwas nicht richtig funktioniert, tippe auf „Protokoll kopieren“ und füge den Text in den Chat mit Claude ein.",
@@ -8861,16 +8884,16 @@ I18N.es = {
 "aiHaveKey": "Ya tengo una clave: escribirla",
 "aiTierRow": "¿Clave gratuita o de pago?",
 "aiClipEmpty": "No se encontró ninguna clave para pegar. Cópiala en Google AI Studio o escríbela aquí.",
-"aiKeyOkT": "La clave funciona ✓",
+"aiKeyOkT": "La clave funciona",
 "aiKeyOkDoc": "Clave ••••{k} · {m}",
 "aiKeyOkBtn": "Acepto: activar la IA",
 "aiKeyOn": "La IA está activada.",
-"aiOnT": "✓ La IA está activada",
+"aiOnT": "La IA está activada",
 "aiOnSub": "Clave ••••{k} · {m}",
 "aiChange": "Cambiar clave",
 "aiChangeKeep": "Conservar la clave actual",
 "aiDelT": "¿Eliminar la clave?",
-"aiDelTx": "La IA no funcionará hasta que pegues una clave nueva. El historial y el coste se conservan.",
+"aiDelTx": "La IA no funcionará hasta que pegues una clave. La clave sigue en tu Google AI Studio: cuando la necesites, cópiala de nuevo y pégala. El historial y el coste se conservan.",
 "aiTierT": "Clave gratuita o de pago",
 "aiTierFreeH": "Gratuita",
 "aiTierFree": "No cuesta nada. Google limita el número de solicitudes y puede usar lo que envías para mejorar sus productos; también pueden leerlo personas.",
@@ -8880,6 +8903,12 @@ I18N.es = {
 "aiTierSame": "Pasar al nivel de pago no cambia la clave: no tienes que cambiar nada en Life Archive.",
 "aiTierSeeH": "Dónde ver tu nivel",
 "aiTierSee": "Life Archive no puede ver qué nivel tienes. Aparece en Google AI Studio, en la página “Projects”.",
+"aiHowRow": "Ver cómo (imágenes)",
+"aiHowT": "Cómo crear una clave",
+"aiHow1": "Toca “Create API key”.",
+"aiHow2": "Toca “Create key”: deja el nombre y el proyecto como están.",
+"aiHow3": "Toca el icono de copiar junto a “API Key”. No se ve nada, pero la clave ya está copiada.",
+"aiHow4": "Toca ✕ arriba a la izquierda para volver a Life Archive y luego “Pegar clave”.",
 "guideTile": "Guía",
 "errTitle": "Registro de errores",
 "errLead": "Errores ocurridos en este teléfono. Cuando algo no funcione bien, toca “copiar registro” y pega el texto en el chat con Claude.",
@@ -10687,16 +10716,16 @@ I18N.fr = {
 "aiHaveKey": "J’ai déjà une clé — la saisir",
 "aiTierRow": "Clé gratuite ou payante ?",
 "aiClipEmpty": "Aucune clé à coller. Copie-la dans Google AI Studio ou saisis-la ici.",
-"aiKeyOkT": "La clé fonctionne ✓",
+"aiKeyOkT": "La clé fonctionne",
 "aiKeyOkDoc": "Clé ••••{k} · {m}",
 "aiKeyOkBtn": "J’accepte — activer l’IA",
 "aiKeyOn": "L’IA est activée.",
-"aiOnT": "✓ L’IA est activée",
+"aiOnT": "L’IA est activée",
 "aiOnSub": "Clé ••••{k} · {m}",
 "aiChange": "Changer de clé",
 "aiChangeKeep": "Garder la clé actuelle",
 "aiDelT": "Supprimer la clé ?",
-"aiDelTx": "L’IA ne fonctionnera plus tant que tu n’auras pas collé une nouvelle clé. L’historique et le coût restent enregistrés.",
+"aiDelTx": "L’IA ne fonctionnera plus tant que tu n’auras pas collé une clé. La clé reste dans ton Google AI Studio — quand tu en as besoin, copie-la à nouveau et colle-la. L’historique et le coût restent enregistrés.",
 "aiTierT": "Clé gratuite ou payante",
 "aiTierFreeH": "Gratuite",
 "aiTierFree": "Ne coûte rien. Google limite le nombre de requêtes et peut utiliser ce que tu envoies pour améliorer ses produits ; des personnes peuvent aussi le lire.",
@@ -10706,6 +10735,12 @@ I18N.fr = {
 "aiTierSame": "Passer à l’offre payante ne change pas la clé : rien à modifier dans Life Archive.",
 "aiTierSeeH": "Où voir ton offre",
 "aiTierSee": "Life Archive ne peut pas voir quelle offre tu as. Elle s’affiche dans Google AI Studio, sur la page « Projects ».",
+"aiHowRow": "Voir comment (images)",
+"aiHowT": "Comment créer une clé",
+"aiHow1": "Touche « Create API key ».",
+"aiHow2": "Touche « Create key » — laisse le nom et le projet tels quels.",
+"aiHow3": "Touche l’icône de copie à côté de « API Key ». Rien ne s’affiche — la clé est quand même copiée.",
+"aiHow4": "Touche ✕ en haut à gauche pour revenir à Life Archive, puis « Coller la clé ».",
 "guideTile": "Guide",
 "errTitle": "Journal des erreurs",
 "errLead": "Erreurs survenues sur ce téléphone. Quand quelque chose ne fonctionne pas bien, touche « copier le journal » et colle le texte dans la conversation avec Claude.",
@@ -12513,16 +12548,16 @@ I18N.it = {
 "aiHaveKey": "Ho già una chiave — inseriscila",
 "aiTierRow": "Chiave gratuita o a pagamento?",
 "aiClipEmpty": "Nessuna chiave da incollare. Copiala in Google AI Studio o inseriscila qui.",
-"aiKeyOkT": "La chiave funziona ✓",
+"aiKeyOkT": "La chiave funziona",
 "aiKeyOkDoc": "Chiave ••••{k} · {m}",
 "aiKeyOkBtn": "Accetto — attiva l’IA",
 "aiKeyOn": "L’IA è attiva.",
-"aiOnT": "✓ L’IA è attiva",
+"aiOnT": "L’IA è attiva",
 "aiOnSub": "Chiave ••••{k} · {m}",
 "aiChange": "Cambia chiave",
 "aiChangeKeep": "Tieni la chiave attuale",
 "aiDelT": "Eliminare la chiave?",
-"aiDelTx": "L’IA non funzionerà finché non incolli una nuova chiave. Storico e costi restano registrati.",
+"aiDelTx": "L’IA non funzionerà finché non incolli una chiave. La chiave resta nel tuo Google AI Studio: quando ti serve, copiala di nuovo e incollala. Storico e costi restano registrati.",
 "aiTierT": "Chiave gratuita o a pagamento",
 "aiTierFreeH": "Gratuita",
 "aiTierFree": "Non costa nulla. Google limita il numero di richieste e può usare ciò che invii per migliorare i suoi prodotti; possono leggerlo anche delle persone.",
@@ -12532,6 +12567,12 @@ I18N.it = {
 "aiTierSame": "Passare al piano a pagamento non cambia la chiave: in Life Archive non devi cambiare nulla.",
 "aiTierSeeH": "Dove vedere il piano",
 "aiTierSee": "Life Archive non può vedere quale piano hai. Lo trovi in Google AI Studio, nella pagina “Projects”.",
+"aiHowRow": "Guarda come (immagini)",
+"aiHowT": "Come creare una chiave",
+"aiHow1": "Tocca “Create API key”.",
+"aiHow2": "Tocca “Create key”: lascia nome e progetto come sono.",
+"aiHow3": "Tocca l’icona di copia accanto a “API Key”. Non si vede nulla, ma la chiave è copiata.",
+"aiHow4": "Tocca ✕ in alto a sinistra per tornare a Life Archive, poi “Incolla chiave”.",
 "guideTile": "Guida",
 "errTitle": "Registro errori",
 "errLead": "Errori avvenuti su questo telefono. Quando qualcosa non funziona bene, tocca “copia registro” e incolla il testo nella chat con Claude.",
@@ -14307,16 +14348,16 @@ I18N.hr = {
 "aiHaveKey": "Već imam ključ — upiši ga",
 "aiTierRow": "Besplatan ili plaćeni ključ?",
 "aiClipEmpty": "Nije pronađen ključ za lijepljenje. Kopiraj ga u Google AI Studiju ili ga upiši ovdje.",
-"aiKeyOkT": "Ključ radi ✓",
+"aiKeyOkT": "Ključ radi",
 "aiKeyOkDoc": "Ključ ••••{k} · {m}",
 "aiKeyOkBtn": "Prihvaćam — uključi AI",
 "aiKeyOn": "AI je uključen.",
-"aiOnT": "✓ AI je uključen",
+"aiOnT": "AI je uključen",
 "aiOnSub": "Ključ ••••{k} · {m}",
 "aiChange": "Promijeni ključ",
 "aiChangeKeep": "Zadrži sadašnji ključ",
 "aiDelT": "Izbrisati ključ?",
-"aiDelTx": "AI neće raditi dok ne zalijepiš novi ključ. Obrade i trošak ostaju zapisani.",
+"aiDelTx": "AI neće raditi dok ne zalijepiš ključ. Ključ ostaje u tvom Google AI Studiju — kad ti zatreba, kopiraj ga ponovno i zalijepi. Obrade i trošak ostaju zapisani.",
 "aiTierT": "Besplatan ili plaćeni ključ",
 "aiTierFreeH": "Besplatan",
 "aiTierFree": "Ništa ne košta. Google ograničava broj obrada i smije koristiti poslano za poboljšanje svojih proizvoda; to mogu čitati i ljudi.",
@@ -14326,6 +14367,12 @@ I18N.hr = {
 "aiTierSame": "Prelazak na plaćenu razinu ne mijenja ključ — u Life Archiveu ne trebaš ništa mijenjati.",
 "aiTierSeeH": "Gdje se vidi razina",
 "aiTierSee": "Life Archive ne može vidjeti koju razinu imaš. To piše u Google AI Studiju, na stranici „Projects”.",
+"aiHowRow": "Pogledaj kako (slike)",
+"aiHowT": "Kako se izrađuje ključ",
+"aiHow1": "Dodirni „Create API key”.",
+"aiHow2": "Dodirni „Create key” — ime i projekt ostavi kakvi jesu.",
+"aiHow3": "Dodirni ikonu za kopiranje pored „API Key”. Ništa se ne vidi — ključ je ipak kopiran.",
+"aiHow4": "Dodirni ✕ gore lijevo da se vratiš u Life Archive, pa „Zalijepi ključ”.",
 "guideTile": "Upute",
 "errTitle": "Dnevnik pogrešaka",
 "errLead": "Pogreške koje su se dogodile na ovom telefonu. Kad nešto ne radi kako treba, dodirni „kopiraj dnevnik” i zalijepi tekst u razgovor s Claudeom.",
@@ -22379,7 +22426,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 416;
+const APP_VERSION = 417;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -27561,7 +27608,7 @@ function ihOpenCh(id){
   if(!e) return;
   let scr = document.getElementById('ihChScr');
   if(!scr){ scr = document.createElement('div'); scr.id = 'ihChScr'; scr.className = 'set-screen'; document.body.appendChild(scr); }
-  scr.innerHTML = settingsHeader(e.title) + '<div class="set-body ih-ch-body">' + e.paras.map(p=>'<div class="gd-p">' + guideParaHtml(p) + '</div>').join('') + '</div>';
+  scr.innerHTML = settingsHeader(e.title) + '<div class="set-body ih-ch-body">' + e.paras.map(p=>'<div class="gd-p">' + guideParaHtml(p) + '</div>').join('') + guideExtraHtml(e) + '</div>';
   scr.classList.add('open');
   scr.scrollTop = 0;
   pushBack(()=>scr.classList.remove('open'));
@@ -33262,15 +33309,33 @@ function aiNeedKey(){
   openSettingsSub('ai');
   pushBack(()=>{ _aiFrom = false; settingsSubOpen = false; settingsScreen.classList.remove('open'); });
 }
-function aiStepHtml(n, title, sub, btnId, btnLbl){
+function aiStepHtml(n, title, sub, btnId, btnLbl, link){
   return '<div class="settings-card ai-step"><div class="ai-step-r"><div class="ai-step-n">' + n + '</div><div class="ai-step-tx"><div class="ai-step-t">' +
     escapeHtml(title) + '</div><div class="ai-step-s">' + escapeHtml(sub) + '</div></div></div>' +
-    (btnId ? '<button type="button" class="sheet-cta ai-step-b" id="' + btnId + '">' + escapeHtml(btnLbl) + '</button>' : '') + '</div>';
+    (btnId ? '<button type="button" class="sheet-cta ai-step-b" id="' + btnId + '">' + escapeHtml(btnLbl) + '</button>' : '') +
+    (link ? '<button type="button" class="ai-how-link" id="aiHowBtn">' + escapeHtml(t('aiHowRow')) + ' ›</button>' : '') + '</div>';
+}
+const AI_ON_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+/* v417: slike puta u AI Studio-u (engleski original, lični podaci prekriveni) — kljuc/1–4.jpg; i u uputstvu (poglavlje AI#5) */
+function aiHowHtml(){
+  return '<div class="ai-how">' + [1, 2, 3, 4].map(n=>'<figure class="ai-how-f"><figcaption><b>' + n + '.</b> ' + escapeHtml(t('aiHow' + n)) + '</figcaption>' +
+    '<img src="kljuc/' + n + '.jpg?v=' + APP_VERSION + '" alt="" loading="lazy"></figure>').join('') + '</div>';
+}
+function aiHowSheet(){
+  const sh = document.getElementById('pvSheet');
+  document.getElementById('pvSheetT').textContent = t('aiHowT');
+  document.getElementById('pvSheetB').innerHTML = aiHowHtml() + '<button type="button" class="sheet-cta" id="pvSheetOk">' + escapeHtml(t('aiClose')) + '</button>';
+  const closer = ()=>{ sh.classList.remove('open'); };
+  document.getElementById('pvSheetOk').onclick = ()=>requestClose();
+  document.getElementById('pvSheetBack').onclick = ()=>requestClose();
+  sh.onclick = (e)=>{ if(e.target === sh) requestClose(); };
+  sh.classList.add('open'); sh.querySelector('.sheet').scrollTop = 0;
+  pushBack(closer);
 }
 function aiGuideHtml(k, sh){
   return '<div class="ai-guide-hd"><div class="ai-guide-t">✨ ' + escapeHtml(t('aiGuideT')) + '</div><div class="ai-guide-lead">' + escapeHtml(t('aiGuideLead')) + '</div></div>' +
     aiStepHtml(1, t('aiStep1T'), t('aiStep1S'), 'aiOpenStudio', t('aiStep1B') + '  ↗') +
-    aiStepHtml(2, t('aiStep2T'), t('aiStep2S')) +
+    aiStepHtml(2, t('aiStep2T'), t('aiStep2S'), null, null, true) +
     aiStepHtml(3, t('aiStep3T'), t(window.ARHIVA_SPOLJNO ? 'aiStep3S' : 'aiStep3SWeb'), 'aiPaste', '📋 ' + t('aiStep3B')) +
     '<div class="settings-hint ai-key-state" id="aiKeyState"></div>' +
     '<div class="settings-card">' + aiSetRow('aiManualRow', '⌨️', t('aiHaveKey')) +
@@ -33287,7 +33352,7 @@ function aiSettingsHtml(){
   const u = aiUsageLoad();
   const cm = u.months[todayYmd().slice(0, 7)] || {n:0, inp:0, out:0, usd:0};
   const useRow = (o)=>t('aiSetUsageRow', {n:fmtInt(o.n || 0), tok:fmtInt((o.inp || 0) + (o.out || 0)), usd:fmtUsd(o.usd || 0)});
-  let h = '<div class="settings-card ai-on"><div class="ai-on-t">' + escapeHtml(t('aiOnT')) + '</div><div class="ai-on-s">' +
+  let h = '<div class="settings-card ai-on"><div class="ai-on-t">' + AI_ON_SVG + escapeHtml(t('aiOnT')) + '</div><div class="ai-on-s">' +
     escapeHtml(t('aiOnSub', {k:k.slice(-4), m:m.name})) + '</div></div>' +
     '<div class="settings-card" style="margin-top:12px;">' + aiSetRow('aiKeyCheck', '✔️', t('aiSetCheck')) + aiSetRow('aiKeyChange', '🔁', t('aiChange')) +
     (sh && sh !== k ? aiSetRow('aiKeyShared', '🔗', t('aiSetUseShared')) : '') +
@@ -33379,6 +33444,7 @@ function aiWireSettings(){
     aiTryKey(v);
   };
   if($('aiTierRow')) $('aiTierRow').onclick = aiTierInfo;
+  if($('aiHowBtn')) $('aiHowBtn').onclick = aiHowSheet;
   if($('aiKeepKey')) $('aiKeepKey').onclick = ()=>{ _aiSetup = false; aiRefreshSettings(); };
   if($('aiKeyChange')) $('aiKeyChange').onclick = ()=>{ _aiSetup = true; aiRefreshSettings(); };
   if($('aiKeyShared')) $('aiKeyShared').onclick = ()=>{ const v = aiSharedKey(); if(v) aiTryKey(v); };
@@ -33462,7 +33528,9 @@ function guideParaHtml(p){
 }
 function guideEntryHtml(e, open){
   return '<details class="guide-item"' + (open ? ' open' : '') + ' data-gid="' + escapeHtml(e.id) + '"><summary><span>' + escapeHtml(e.title) +
-    '</span><i class="guide-chev">›</i></summary><div class="gd-body">' + e.paras.map(p=>'<div class="gd-p">' + guideParaHtml(p) + '</div>').join('') + '</div></details>';
+    '</span><i class="guide-chev">›</i></summary><div class="gd-body">' + e.paras.map(p=>'<div class="gd-p">' + guideParaHtml(p) + '</div>').join('') + guideExtraHtml(e) + '</div></details>';
+}
+function guideExtraHtml(e){ return e && e.id === 'AI#5' ? '<div class="gd-p"><p class="gd-s"><b>' + escapeHtml(t('aiHowT')) + '</b></p>' + aiHowHtml() + '</div>' : '';   /* v417 slike ključa */
 }
 function guideHtml(){
   return '<button type="button" class="sheet-cta secondary intro-again" onclick="introOpen()">'+escapeHtml(t('introAgain'))+'</button>'+
