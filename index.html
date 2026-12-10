@@ -806,6 +806,18 @@ html .searchbar .deep-search-toggle{ min-height:40px; font-size:13px; padding:0 
 .ai-how-n{ flex:none; width:32px; height:32px; border-radius:50%; background:var(--accent); color:var(--on-accent); font:700 17px var(--font-title); display:flex; align-items:center; justify-content:center; margin-top:-3px; }
 .ai-how-f img{ max-width:none; }
 .ai-big{ border-radius:12px; padding:18px; font-size:18px; margin-top:6px; }
+.ai-pg{ display:flex; flex-direction:column; min-height:320px; }
+.ai-pg-trk{ flex:1; min-height:0; display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; }
+.ai-pg-trk::-webkit-scrollbar{ display:none; }
+.ai-pg-sl{ flex:none; width:100%; scroll-snap-align:start; display:flex; flex-direction:column; min-height:0; }
+.ai-pg-of{ font-size:13px; color:var(--ink-dim); letter-spacing:.04em; margin-bottom:4px; }
+.ai-pg-tx{ font-size:16px; line-height:1.4; color:var(--ink); margin-bottom:12px; text-align:left; }
+.ai-pg-im{ flex:1; min-height:0; display:flex; justify-content:center; align-items:flex-start; }
+.ai-pg-im img{ max-height:100%; max-width:100%; border-radius:12px; border:1px solid var(--line); object-fit:contain; }
+.ai-pg-ft{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:14px; }
+.ai-pg-dots i{ display:inline-block; width:8px; height:8px; border-radius:4px; margin-right:6px; background:var(--line); cursor:pointer; transition:width .2s; }
+.ai-pg-dots i.on{ width:22px; background:var(--accent); }
+.ai-pg-next{ width:auto; padding:14px 22px; border-radius:12px; }
 .ai-read{ width:100%; text-align:left; border:2px solid var(--accent); background:var(--surface); border-radius:14px; padding:18px 16px; display:flex; gap:14px; align-items:center; font-family:inherit; cursor:pointer; }
 .ai-read-ic{ font-size:34px; flex:none; }
 .ai-read-tx{ flex:1; min-width:0; }
@@ -4831,6 +4843,7 @@ const I18N = {
     aiBackS: "Ako si kopirao ključ, dodirni dugme. Life Archive sam proveri ključ i uključi AI.",
     aiAgainGuide: "Pogledaj uputstvo ponovo",
     aiAgainOpen: "Otvori Google AI Studio ponovo",
+    aiStepOf: "KORAK {n} OD {m}",
     aiHowRow: "Pogledaj kako (slike)",
     aiHowT: "Kako se pravi ključ",
     aiHow1: "Dodirni „Create API key“.",
@@ -5704,6 +5717,7 @@ const I18N = {
     aiBackS: "If you copied the key, tap the button. Life Archive checks the key and turns AI on.",
     aiAgainGuide: "See the guide again",
     aiAgainOpen: "Open Google AI Studio again",
+    aiStepOf: "STEP {n} OF {m}",
     aiHowRow: "See how (pictures)",
     aiHowT: "How to create a key",
     aiHow1: "Tap “Create API key”.",
@@ -7107,6 +7121,7 @@ I18N.de = {
 "aiBackS": "Wenn du den Schlüssel kopiert hast, tippe auf die Schaltfläche. Life Archive prüft ihn und schaltet die KI ein.",
 "aiAgainGuide": "Anleitung erneut ansehen",
 "aiAgainOpen": "Google AI Studio erneut öffnen",
+"aiStepOf": "SCHRITT {n} VON {m}",
 "aiHowRow": "So geht’s (Bilder)",
 "aiHowT": "So erstellst du einen Schlüssel",
 "aiHow1": "Tippe auf „Create API key“.",
@@ -8948,6 +8963,7 @@ I18N.es = {
 "aiBackS": "Si copiaste la clave, toca el botón. Life Archive la comprueba y activa la IA.",
 "aiAgainGuide": "Ver la guía otra vez",
 "aiAgainOpen": "Abrir Google AI Studio otra vez",
+"aiStepOf": "PASO {n} DE {m}",
 "aiHowRow": "Ver cómo (imágenes)",
 "aiHowT": "Cómo crear una clave",
 "aiHow1": "Toca “Create API key”.",
@@ -10789,6 +10805,7 @@ I18N.fr = {
 "aiBackS": "Si tu as copié la clé, touche le bouton. Life Archive la vérifie et active l’IA.",
 "aiAgainGuide": "Revoir le guide",
 "aiAgainOpen": "Rouvrir Google AI Studio",
+"aiStepOf": "ÉTAPE {n} SUR {m}",
 "aiHowRow": "Voir comment (images)",
 "aiHowT": "Comment créer une clé",
 "aiHow1": "Touche « Create API key ».",
@@ -12630,6 +12647,7 @@ I18N.it = {
 "aiBackS": "Se hai copiato la chiave, tocca il pulsante. Life Archive la verifica e attiva l’IA.",
 "aiAgainGuide": "Rivedi la guida",
 "aiAgainOpen": "Riapri Google AI Studio",
+"aiStepOf": "PASSO {n} DI {m}",
 "aiHowRow": "Guarda come (immagini)",
 "aiHowT": "Come creare una chiave",
 "aiHow1": "Tocca “Create API key”.",
@@ -14439,6 +14457,7 @@ I18N.hr = {
 "aiBackS": "Ako si kopirao ključ, dodirni gumb. Life Archive sam provjeri ključ i uključi AI.",
 "aiAgainGuide": "Pogledaj upute ponovno",
 "aiAgainOpen": "Ponovno otvori Google AI Studio",
+"aiStepOf": "KORAK {n} OD {m}",
 "aiHowRow": "Pogledaj kako (slike)",
 "aiHowT": "Kako se izrađuje ključ",
 "aiHow1": "Dodirni „Create API key”.",
@@ -22498,7 +22517,7 @@ const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill=
 /* MODUL dnevnik-gresaka v1 — prilagođeno Arhivi: ključ galerija:errlog, tekstovi kroz t() (sr, en), značka u .set-build,
    ekran openSettingsSub('errlog'), potvrda askConfirm, poruke toast. Upisuju: JS greške, AI greške (aiRequest), neuspelo čuvanje.
    Poslednjih 20, ne ide u rezervnu kopiju; upis tih (bez upozorenja), da dnevnik ne pravi nove greške. */
-const APP_VERSION = 418;
+const APP_VERSION = 419;
 const ERRLOG_KEY = 'galerija:errlog', ERRLOG_MAX = 20;
 function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function logError(where, msg){
@@ -33397,8 +33416,14 @@ function aiManualHtml(){
     aiSetRow('aiKeySave', '💾', t('aiSetSave')) + '</div>';
 }
 function aiGuideHtml(k, sh){
-  if(_aiStage === 'guide') return '<div class="ai-guide-lead" style="margin:0 2px 16px;">' + escapeHtml(t('aiGuideIntro')) + '</div>' + aiHowHtml() +
-    '<button type="button" class="sheet-cta ai-big" id="aiGuideGo">' + escapeHtml(t('aiStep1B')) + '  ↗</button>';
+  if(_aiStage === 'guide'){   /* v419 (Zoran 11.12.): koraci kao slike levo-desno; Dalje, tačkice; na poslednjem dugme za Google */
+    const q = (x)=>escapeHtml(x).replace(/(„|“|« ?|« )([^„“”«»]{1,48}?)( ?»| »|“|”)/g, '$1<b>$2</b>$3');
+    return '<div class="ai-pg" id="aiPg"><div class="ai-pg-trk" id="aiPgTrk">' + [1, 2, 3].map(n=>'<div class="ai-pg-sl"><div class="ai-pg-of">' +
+      escapeHtml(t('aiStepOf', {n, m:3})) + '</div><div class="ai-pg-tx">' + q(t('aiHow' + n)) + '</div><div class="ai-pg-im"><img src="kljuc/' + n + '.jpg?v=' + APP_VERSION + '" alt=""></div></div>').join('') +
+      '</div><div class="ai-pg-ft"><span class="ai-pg-dots" id="aiPgDots">' + [0, 1, 2].map(i=>'<i' + (i ? '' : ' class="on"') + '></i>').join('') + '</span>' +
+      '<button type="button" class="sheet-cta ai-pg-next" id="aiPgNext">' + escapeHtml(t('introNext')) + ' ›</button>' +
+      '<button type="button" class="sheet-cta ai-pg-next" id="aiGuideGo" hidden>' + escapeHtml(t('aiStep1B')) + ' ↗</button></div></div>';
+  }
   if(_aiStage === 'back') return '<div class="ai-guide-hd"><div class="ai-guide-t">' + escapeHtml(t('aiBackT')) + '</div><div class="ai-guide-lead">' + escapeHtml(t('aiBackS')) + '</div></div>' +
     '<button type="button" class="sheet-cta ai-big" id="aiPaste">📋 ' + escapeHtml(t('aiStep3B')) + '</button>' +
     '<div class="settings-hint ai-key-state" id="aiKeyState"></div>' +
@@ -33411,6 +33436,25 @@ function aiGuideHtml(k, sh){
     aiSetRow('aiTierRow', 'ⓘ', t('aiTierRow')) +
     (sh && sh !== k ? aiSetRow('aiKeyShared', '🔗', t('aiSetUseShared')) : '') +
     (k ? aiSetRow('aiKeepKey', '↩️', t('aiChangeKeep')) : '') + '</div>';
+}
+function aiPagerFit(){
+  const pg = document.getElementById('aiPg'); if(!pg) return;
+  const top = pg.getBoundingClientRect().top + settingsScreen.scrollTop;
+  const padS = parseFloat(getComputedStyle(settingsScreen).paddingBottom) || 0, padB = parseFloat(getComputedStyle(pg.parentElement).paddingBottom) || 0;
+  pg.style.height = Math.max(320, Math.floor(window.innerHeight - top - padS - padB)) + 'px';
+}
+function aiPagerWire(){
+  const trk = document.getElementById('aiPgTrk'), dots = [...document.querySelectorAll('#aiPgDots i')];
+  const nx = document.getElementById('aiPgNext'), go = document.getElementById('aiGuideGo');
+  const step = ()=>trk.clientWidth + 16;
+  const cur = ()=>Math.max(0, Math.min(2, Math.round(trk.scrollLeft / step())));
+  const upd = ()=>{ const k = cur(); dots.forEach((d, i)=>d.classList.toggle('on', i === k)); nx.hidden = k === 2; go.hidden = k !== 2; };
+  trk.addEventListener('scroll', upd, {passive:true});
+  nx.onclick = ()=>trk.scrollTo({left:(cur() + 1) * step(), behavior:'smooth'});
+  dots.forEach((d, i)=>{ d.onclick = ()=>trk.scrollTo({left:i * step(), behavior:'smooth'}); });
+  aiPagerFit();
+  if(!window._aiPgRs){ window._aiPgRs = true; window.addEventListener('resize', ()=>aiPagerFit()); }
+  upd();
 }
 function aiShowGuide(){
   _aiStage = 'guide';
@@ -33512,6 +33556,7 @@ function aiWireSettings(){
   if($('aiGuideTile')) $('aiGuideTile').onclick = aiShowGuide;
   if($('aiGuideAgain')) $('aiGuideAgain').onclick = aiShowGuide;
   if($('aiGuideGo')) $('aiGuideGo').onclick = aiGo;
+  if($('aiPg')) aiPagerWire();
   if($('aiKnow')) $('aiKnow').onclick = aiGo;
   if($('aiOpenAgain')) $('aiOpenAgain').onclick = aiGo;
   if($('aiPaste')) $('aiPaste').onclick = async ()=>{
