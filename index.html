@@ -35894,7 +35894,7 @@ function drNoNet(){ return !!_dr.err && (_dr.err === 'net' || navigator.onLine =
 function drHdrState(){
   if(!_dr.on) return 'off';
   if(_drPull || (_drProg && _drProg.total)) return 'ok';
-  if(!_dr.need && (drNoNet() || _dr.err === 'wifi')) return 'wait';   /* v413: čeka internet / Wi-Fi — bez upozorenja */
+  if(!_dr.need && drNoNet()) return 'wait';   /* v413: bez interneta — bez upozorenja (čeka Wi-Fi ostaje narandžasto, v382) */
   if(_dr.need || _dr.err || (_dr.last && Date.now() - _dr.last > 7 * 86400000)) return 'warn';
   return 'ok';
 }
